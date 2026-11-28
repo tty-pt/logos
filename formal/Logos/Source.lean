@@ -4381,9 +4381,9 @@ theorem direct_cosmological_fork_non_vacuity_witness :
 
 /-!
 ================================================================================
-SECTION VIII: THE EIGHTEEN CANONICAL CREMATIONS OF COMPETING PHILOSOPHIES
+SECTION VIII: THE NINETEEN CANONICAL CREMATIONS OF COMPETING PHILOSOPHIES
 ================================================================================
-Formalizes the explicit deductive deaths and boundary limits of the eighteen major
+Formalizes the explicit deductive deaths and boundary limits of the nineteen major
 rival ontological positions:
 C1. Normative Nihilism / Skepticism
 C2. Physicalist Mechanism / Hard Determinism
@@ -4403,6 +4403,7 @@ C15. Padded-Sandbox / Capped-Evil Utopia (Decreasing Evil Strictly Decreases All
 C16. Intra-Systemic Rule/Arena Fallacy (Calculating State B from State A Cannot Ground S or Rules)
 C17. Blind Chance / Stochastic "Luck" Grounding (Luck Is Localized Brute Fact, Not Life)
 C18. Metaphysical Infinitism / Infinite Borrowed-Actuality Regress (Infinity ≠ Grounding, No WF Needed)
+C19. Natural-Evil / Magic-Physics Utopia (No Embodied Law-Governed Life Without Natural Hazard)
 ================================================================================
 -/
 
@@ -4713,5 +4714,20 @@ theorem cremation_c18_infinite_borrowed_actuality
     False :=
   (infinite_borrowed_chain_cannot_ground_totality_without_external_ground
     S IsOnticGround RegressStep C).2.2 hBrute hGrounded
+
+/-- CREMATION C19 (Natural-Evil / Magic-Physics Embodied Utopia):
+    Demanding embodied living observers under uniform non-magical physical law while
+    forbidding all natural physical hazard (`NaturalEvilFreeEmbodiedUtopiaProgram`) derives
+    `False` (`⊥`): the exact same physical regularity (thermodynamics, chemistry, gravity,
+    biology) that constitutes embodied life carries natural hazard vulnerability
+    (`no_embodied_life_without_natural_hazard_vulnerability`,
+    `embodied_existence_or_non_existence_fork`, `capping_natural_hazard_caps_physical_complexity`).
+    Honest scope fence: anti-natalism (preferring non-existence) and debates over rare
+    selective miracles remain external value/threshold questions rather than formal `⊥`.
+    Terminator: ⊥ CONTRADICTION. -/
+theorem cremation_c19_natural_evil_magic_utopia
+    (P : NaturalEvilFreeEmbodiedUtopiaProgram.{u}) :
+    False :=
+  no_embodied_life_without_natural_hazard_vulnerability P
 
 end Logos.OntologicalIncompleteness

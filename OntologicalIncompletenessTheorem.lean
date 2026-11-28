@@ -688,3 +688,41 @@ theorem infinite_borrowed_actuality_witness_metatheorem :
         T.GroundsConcreteActuality T.ground S.actualWorld →
         ∃ e' : T.ExtEntity, T.ground = GroundIdentity.external e') :=
   infinite_borrowed_actuality_non_vacuity_witness
+
+/-- C19 METATHEOREM (No Embodied Law-Governed Life Without Natural Hazard Vulnerability, 0 Axioms):
+    Any natural-evil-free embodied utopia program (`NaturalEvilFreeEmbodiedUtopiaProgram`)
+    combining embodied observers + uniform non-magical physical law + zero natural hazard
+    collapses to `False` (`⊥`). (Honest scope fence: anti-natalism and rare selective
+    miracles remain external value/threshold questions rather than logical `⊥`.) -/
+theorem no_embodied_life_without_natural_hazard_metatheorem
+    (P : NaturalEvilFreeEmbodiedUtopiaProgram.{u}) :
+    False :=
+  cremation_c19_natural_evil_magic_utopia P
+
+/-- C19 SCALE-COUPLING METATHEOREM (Capping Natural Hazard Strictly Caps Physical Complexity, 0 Axioms): -/
+theorem no_reduced_natural_hazard_without_reduced_complexity_metatheorem
+    (P : ReducedNaturalHazardWithoutReducedComplexityProgram.{u}) :
+    False :=
+  no_reduced_natural_hazard_without_reduced_complexity P
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS OF NATURAL-LAW HAZARD & PHYSICAL-COMPLEXITY COUPLING (`C19`): -/
+theorem natural_law_hazard_coupling_witness_metatheorem
+    (simple complex : Nat)
+    (hLt : simple < complex) :
+    ∃ (S : ConcreteSystem.{0})
+      (LawHoldsAt : S.World → Prop)
+      (EmbodiedObserver : S.Node → Prop)
+      (PhysicalComplexityStake : S.Node → Nat)
+      (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop)
+      (n_simple n_complex : S.Node),
+      EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver ∧
+      UniformLawCarriesProportionalHazard S LawHoldsAt EmbodiedObserver PhysicalComplexityStake NaturalHarmAtDepth ∧
+      PhysicalLawRegularity S LawHoldsAt ∧
+      PhysicalComplexityStake n_simple = simple ∧
+      PhysicalComplexityStake n_complex = complex ∧
+      EmbodiedObserver n_simple ∧
+      EmbodiedObserver n_complex ∧
+      NaturalHarmPermittedAtDepth S NaturalHarmAtDepth simple ∧
+      NaturalHarmPermittedAtDepth S NaturalHarmAtDepth complex ∧
+      (∀ maxHazard : Nat, maxHazard < complex → ¬ NaturalHarmCappedAt S NaturalHarmAtDepth maxHazard) :=
+  natural_law_hazard_coupling_non_vacuity_witness simple complex hLt

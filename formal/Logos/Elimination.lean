@@ -3834,5 +3834,320 @@ theorem infinite_borrowed_actuality_non_vacuity_witness :
   exact ⟨S, IsOnticGround, RegressStep, C, T_ext, (), hCont, hNotWf, rfl, rfl, ⟨rfl, rfl⟩,
     hRes.1, hRes.2.1⟩
 
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-I: NATURAL-LAW / PHYSICAL-SUBSTRATE EVIL & EMBODIED EXISTENCE (C19)
+--------------------------------------------------------------------------------
+Complements moral-agency coupling (`C12`, `C14`, `C15`) with the non-agential physical
+substrate ("Would you be here without uniform physical laws and material stakes? Or do
+you prefer non-existence?").
+
+1. **Double-Effect Law Symmetry (`EmbodiedLifeRequiresUniformLaw` + `UniformLawCarriesNaturalHazard`):**
+   The exact same uniform physical regularity (`PhysicalLawRegularity` — thermodynamics,
+   gravity, chemistry, cellular replication, tectonic stability) that constitutes embodied
+   living observers (`EmbodiedObserver`) also admits instantiated boundary states where
+   that regularity produces natural harm (`NaturalSufferingPermitted`).
+2. **Cremation C19 (`no_embodied_life_without_natural_hazard_vulnerability`):**
+   Any utopia program claiming embodied observers + uniform non-magical physical law +
+   zero natural hazard (`NaturalEvilFreeEmbodiedUtopiaProgram`) derives `False` (`⊥`).
+3. **Embodied Existence vs. Non-Existence / Lawless Magic Fork (`embodied_existence_or_non_existence_fork`):**
+   Forbidding all natural hazard forces either forfeiting embodied existence altogether
+   (`¬ ∃ n, EmbodiedObserver n`) or abolishing uniform physical law (`¬ PhysicalLawRegularity`).
+4. **Monotonic Physical-Complexity Coupling (`capping_natural_hazard_caps_physical_complexity`,
+   `no_reduced_natural_hazard_without_reduced_complexity`):**
+   Parallel to `C15`, imposing any ceiling `maxHazard` on natural hazard depth forces
+   `PhysicalComplexityStake n ≤ maxHazard` for every embodied observer `n`: shrinking
+   maximum natural hazard strictly shrinks allowed embodied biological/physical complexity.
+5. **Honest Scope Fence (Zero Overclaiming):**
+   - **Closed (`⊥`):** Embodied observers + uniform non-magical physics + zero natural hazard
+     (or hazard capped strictly below the embodied observer's physical complexity stake).
+   - **Explicitly fenced (outside pure deductive `⊥`):** (a) *Anti-natalism* (choosing
+     non-existence `¬ ∃ n, EmbodiedObserver n` is a value choice, not a contradiction);
+     (b) *Rare selective miracles* (debating whether occasional localized suspensions could
+     leave day-to-day physical regularity intact).
+--------------------------------------------------------------------------------
+-/
+
+/-- Uniform, Non-Magical Physical Regularity Across Instantiated Worlds in `S`:
+    The governing physical law predicate `LawHoldsAt` holds in `actualWorld` and in every
+    accessible instantiated world (no lawless occasionalist magic sandbox). -/
+def PhysicalLawRegularity
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop) : Prop :=
+  LawHoldsAt S.actualWorld ∧
+  ∀ w : S.World, S.Accessible S.actualWorld w → S.InstantiatedIn w → LawHoldsAt w
+
+/-- Non-Agential / Natural Suffering or Physical Hazard Permitted in `S`:
+    There exists a realizable instantiated world `w` and a locus `m` experiencing natural
+    physical harm (`NaturalHarmAt w m`). -/
+def NaturalSufferingPermitted
+    (S : ConcreteSystem.{u})
+    (NaturalHarmAt : S.World → S.Node → Prop) : Prop :=
+  ∃ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) ∧
+    S.InstantiatedIn w ∧
+    NaturalHarmAt w m
+
+/-- Absolute Prohibition of All Natural Physical Harm in `S`:
+    No locus ever experiences natural physical harm in `actualWorld` or any accessible
+    instantiated world. -/
+def NaturalSufferingForbidden
+    (S : ConcreteSystem.{u})
+    (NaturalHarmAt : S.World → S.Node → Prop) : Prop :=
+  ∀ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    ¬ NaturalHarmAt w m
+
+/-- Embodied Life Requires Uniform Physical Law:
+    Hosting any embodied living observer (`∃ n, EmbodiedObserver n`) constitutively requires
+    a uniform, non-magical law-governed physical substrate (`PhysicalLawRegularity`). -/
+def EmbodiedLifeRequiresUniformLaw
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop) : Prop :=
+  (∃ n : S.Node, EmbodiedObserver n) → PhysicalLawRegularity S LawHoldsAt
+
+/-- Double-Effect Law Symmetry (Uniform Law Carries Natural Hazard Vulnerability):
+    Any uniform physical law rich enough to constitute embodied living observers admits at
+    least one realizable instantiated boundary world where that same regularity produces
+    natural harm (`NaturalSufferingPermitted`). -/
+def UniformLawCarriesNaturalHazard
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop)
+    (NaturalHarmAt : S.World → S.Node → Prop) : Prop :=
+  PhysicalLawRegularity S LawHoldsAt →
+  (∃ n : S.Node, EmbodiedObserver n) →
+  NaturalSufferingPermitted S NaturalHarmAt
+
+/-- Formal Specification of a Natural-Evil-Free Embodied Reality Utopia (`C19`):
+    Claims to combine:
+    (1) Embodied observers require uniform physical law (`EmbodiedLifeRequiresUniformLaw`);
+    (2) Uniform physical law hosting embodied observers carries natural hazard vulnerability
+        (`UniformLawCarriesNaturalHazard`);
+    (3) At least one embodied living observer exists (`∃ n, EmbodiedObserver n`);
+    (4) Absolute prohibition of all natural harm (`NaturalSufferingForbidden`). -/
+structure NaturalEvilFreeEmbodiedUtopiaProgram where
+  S : ConcreteSystem.{u}
+  LawHoldsAt : S.World → Prop
+  EmbodiedObserver : S.Node → Prop
+  NaturalHarmAt : S.World → S.Node → Prop
+  embodied_requires_law : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver
+  uniform_law_has_hazard : UniformLawCarriesNaturalHazard S LawHoldsAt EmbodiedObserver NaturalHarmAt
+  observer_exists : ∃ n : S.Node, EmbodiedObserver n
+  no_natural_harm_ever : NaturalSufferingForbidden S NaturalHarmAt
+
+/-- CREMATION CORE C19 (No Embodied Law-Governed Life Without Natural Hazard Vulnerability):
+    `NaturalEvilFreeEmbodiedUtopiaProgram` is logically uninhabited (`False`). (0 axioms). -/
+theorem no_embodied_life_without_natural_hazard_vulnerability
+    (P : NaturalEvilFreeEmbodiedUtopiaProgram.{u}) :
+    False := by
+  have hLaw := P.embodied_requires_law P.observer_exists
+  obtain ⟨w, m, hW, hInst, hHarm⟩ := P.uniform_law_has_hazard hLaw P.observer_exists
+  exact P.no_natural_harm_ever w m hW hInst hHarm
+
+/-- FORBIDDING NATURAL HAZARD FORCES NON-EXISTENCE OF EMBODIED OBSERVERS (0 Axioms):
+    Under `EmbodiedLifeRequiresUniformLaw` and `UniformLawCarriesNaturalHazard`:
+    (1) Any existing embodied observer entails BOTH uniform physical law AND vulnerability
+        to natural hazard;
+    (2) Forbidding all natural hazard strictly forces non-existence of embodied observers
+        (`¬ ∃ n, EmbodiedObserver n`)—or breaking uniform physical law. -/
+theorem forbidding_natural_hazard_forces_non_existence_or_lawlessness
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop)
+    (NaturalHarmAt : S.World → S.Node → Prop)
+    (hLawReq : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver)
+    (hHazard : UniformLawCarriesNaturalHazard S LawHoldsAt EmbodiedObserver NaturalHarmAt) :
+    ((∃ n : S.Node, EmbodiedObserver n) →
+      PhysicalLawRegularity S LawHoldsAt ∧ NaturalSufferingPermitted S NaturalHarmAt) ∧
+    (NaturalSufferingForbidden S NaturalHarmAt →
+      ¬ ∃ n : S.Node, EmbodiedObserver n) ∧
+    (NaturalSufferingForbidden S NaturalHarmAt →
+      (∃ n : S.Node, EmbodiedObserver n) →
+      ¬ PhysicalLawRegularity S LawHoldsAt) := by
+  refine ⟨fun hObs => ⟨hLawReq hObs, hHazard (hLawReq hObs) hObs⟩, ?_, ?_⟩
+  · intro hForbid hObs
+    obtain ⟨w, m, hW, hInst, hHarm⟩ := hHazard (hLawReq hObs) hObs
+    exact hForbid w m hW hInst hHarm
+  · intro hForbid hObs hLaw
+    obtain ⟨w, m, hW, hInst, hHarm⟩ := hHazard hLaw hObs
+    exact hForbid w m hW hInst hHarm
+
+/-- EMBODIED EXISTENCE VS. NON-EXISTENCE FORK ("Would You Be Here, Or Prefer Non-Existence?"):
+    Exhaustively separates the two coherent options under double-effect physical law:
+    - **Branch 1 (Embodied Existence):** An embodied observer exists under uniform physical
+      law and natural hazard vulnerability;
+    - **Branch 2 (Non-Existence / Anti-Natalist Choice):** No embodied observer exists at all.
+    (0 declared axioms). -/
+theorem embodied_existence_or_non_existence_fork
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop)
+    (NaturalHarmAt : S.World → S.Node → Prop)
+    (hLawReq : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver)
+    (hHazard : UniformLawCarriesNaturalHazard S LawHoldsAt EmbodiedObserver NaturalHarmAt) :
+    ((∃ n : S.Node, EmbodiedObserver n) ∧
+      PhysicalLawRegularity S LawHoldsAt ∧
+      NaturalSufferingPermitted S NaturalHarmAt) ∨
+    (¬ ∃ n : S.Node, EmbodiedObserver n) := by
+  by_cases hObs : ∃ n : S.Node, EmbodiedObserver n
+  · left
+    have hLaw := hLawReq hObs
+    exact ⟨hObs, hLaw, hHazard hLaw hObs⟩
+  · exact Or.inr hObs
+
+/-- Graded Natural Hazard Permitted at Depth `d` (Parallel to `C15` for Physical Complexity): -/
+def NaturalHarmPermittedAtDepth
+    (S : ConcreteSystem.{u})
+    (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop)
+    (d : Nat) : Prop :=
+  ∃ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) ∧
+    S.InstantiatedIn w ∧
+    NaturalHarmAtDepth w m d
+
+/-- Graded Natural Hazard Ceiling (`maxHazard`):
+    No instantiated world ever experiences natural physical harm of depth strictly exceeding
+    `maxHazard`. -/
+def NaturalHarmCappedAt
+    (S : ConcreteSystem.{u})
+    (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop)
+    (maxHazard : Nat) : Prop :=
+  ∀ (w : S.World) (m : S.Node) (d : Nat),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    NaturalHarmAtDepth w m d →
+    d ≤ maxHazard
+
+/-- Proportional Physical-Complexity Law Symmetry:
+    Under uniform physical law, sustaining an embodied observer `n` of physical/biological
+    complexity stake `PhysicalComplexityStake n` exposes the substrate to natural hazard of
+    matching depth `PhysicalComplexityStake n`. -/
+def UniformLawCarriesProportionalHazard
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop)
+    (PhysicalComplexityStake : S.Node → Nat)
+    (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop) : Prop :=
+  PhysicalLawRegularity S LawHoldsAt →
+  ∀ n : S.Node, EmbodiedObserver n →
+    NaturalHarmPermittedAtDepth S NaturalHarmAtDepth (PhysicalComplexityStake n)
+
+/-- Formal Specification of a Capped-Natural-Hazard / Full-Complexity Utopia:
+    Claims to cap natural hazard at `maxHazard` while keeping an embodied observer
+    `complexObserver` whose physical complexity stake strictly exceeds `maxHazard`. -/
+structure ReducedNaturalHazardWithoutReducedComplexityProgram where
+  S : ConcreteSystem.{u}
+  LawHoldsAt : S.World → Prop
+  EmbodiedObserver : S.Node → Prop
+  PhysicalComplexityStake : S.Node → Nat
+  NaturalHarmAtDepth : S.World → S.Node → Nat → Prop
+  maxHazard : Nat
+  complexObserver : S.Node
+  embodied_requires_law : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver
+  proportional_hazard :
+    UniformLawCarriesProportionalHazard S LawHoldsAt EmbodiedObserver PhysicalComplexityStake NaturalHarmAtDepth
+  hazard_capped : NaturalHarmCappedAt S NaturalHarmAtDepth maxHazard
+  exceeds_cap : maxHazard < PhysicalComplexityStake complexObserver
+  preserves_complex_observer : EmbodiedObserver complexObserver
+
+/-- MONOTONIC PHYSICAL-COMPLEXITY COUPLING (0 Axioms):
+    Capping natural hazard depth at `maxHazard` forces `PhysicalComplexityStake n ≤ maxHazard`
+    for every embodied observer `n` and excludes every higher-complexity observer. -/
+theorem capping_natural_hazard_caps_physical_complexity
+    (S : ConcreteSystem.{u})
+    (LawHoldsAt : S.World → Prop)
+    (EmbodiedObserver : S.Node → Prop)
+    (PhysicalComplexityStake : S.Node → Nat)
+    (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop)
+    (maxHazard : Nat)
+    (hLawReq : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver)
+    (hProp : UniformLawCarriesProportionalHazard S LawHoldsAt EmbodiedObserver PhysicalComplexityStake NaturalHarmAtDepth)
+    (hCap : NaturalHarmCappedAt S NaturalHarmAtDepth maxHazard) :
+    (∀ n : S.Node, maxHazard < PhysicalComplexityStake n → ¬ EmbodiedObserver n) ∧
+    (∀ n : S.Node, EmbodiedObserver n → PhysicalComplexityStake n ≤ maxHazard) := by
+  have hAbove : ∀ n : S.Node, maxHazard < PhysicalComplexityStake n → ¬ EmbodiedObserver n := by
+    intro n hGt hObs
+    have hLaw := hLawReq ⟨n, hObs⟩
+    obtain ⟨w, m, hW, hInst, hHarm⟩ := hProp hLaw n hObs
+    exact Nat.not_le_of_gt hGt (hCap w m (PhysicalComplexityStake n) hW hInst hHarm)
+  refine ⟨hAbove, ?_⟩
+  intro n hObs
+  have hLaw := hLawReq ⟨n, hObs⟩
+  obtain ⟨w, m, hW, hInst, hHarm⟩ := hProp hLaw n hObs
+  exact hCap w m (PhysicalComplexityStake n) hW hInst hHarm
+
+/-- IMPOSSIBILITY OF REDUCING NATURAL HAZARD WITHOUT REDUCING PHYSICAL COMPLEXITY (0 Axioms):
+    `ReducedNaturalHazardWithoutReducedComplexityProgram → False`. -/
+theorem no_reduced_natural_hazard_without_reduced_complexity
+    (P : ReducedNaturalHazardWithoutReducedComplexityProgram.{u}) :
+    False :=
+  (capping_natural_hazard_caps_physical_complexity
+    P.S P.LawHoldsAt P.EmbodiedObserver P.PhysicalComplexityStake P.NaturalHarmAtDepth P.maxHazard
+    P.embodied_requires_law P.proportional_hazard P.hazard_capped).1
+    P.complexObserver P.exceeds_cap P.preserves_complex_observer
+
+/-- CONSTRUCTIVE 0-AXIOM NON-VACUITY WITNESS FOR NATURAL-LAW HAZARD COUPLING (`C19`):
+    For ANY two physical complexity scales `simple < complex : Nat`, constructs a concrete
+    two-world law-governed system (`true` = stable flourishing world, `false` = natural-hazard
+    boundary world under the exact same uniform law `LawHoldsAt := fun _ => True`) hosting
+    both a `simple` embodied observer (`false`) and a `complex` embodied observer (`true`),
+    proving:
+    (1) `PhysicalLawRegularity` holds across all instantiated worlds;
+    (2) Both simple and complex natural hazards are permitted;
+    (3) No cap `maxHazard < complex` can coexist with preserving the `complex` observer.
+    (Purely constructive `[]` — 0 axioms). -/
+theorem natural_law_hazard_coupling_non_vacuity_witness
+    (simple complex : Nat)
+    (hLt : simple < complex) :
+    ∃ (S : ConcreteSystem.{0})
+      (LawHoldsAt : S.World → Prop)
+      (EmbodiedObserver : S.Node → Prop)
+      (PhysicalComplexityStake : S.Node → Nat)
+      (NaturalHarmAtDepth : S.World → S.Node → Nat → Prop)
+      (n_simple n_complex : S.Node),
+      EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver ∧
+      UniformLawCarriesProportionalHazard S LawHoldsAt EmbodiedObserver PhysicalComplexityStake NaturalHarmAtDepth ∧
+      PhysicalLawRegularity S LawHoldsAt ∧
+      PhysicalComplexityStake n_simple = simple ∧
+      PhysicalComplexityStake n_complex = complex ∧
+      EmbodiedObserver n_simple ∧
+      EmbodiedObserver n_complex ∧
+      NaturalHarmPermittedAtDepth S NaturalHarmAtDepth simple ∧
+      NaturalHarmPermittedAtDepth S NaturalHarmAtDepth complex ∧
+      (∀ maxHazard : Nat, maxHazard < complex → ¬ NaturalHarmCappedAt S NaturalHarmAtDepth maxHazard) := by
+  let S : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Bool
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun _ => True
+    ConfigurationIn := fun w _ => w
+  }
+  let LawHoldsAt : Bool → Prop := fun _ => True
+  let EmbodiedObserver : Bool → Prop := fun _ => True
+  let Stake : Bool → Nat := fun n => if n then complex else simple
+  let NaturalHarmAtDepth : Bool → Bool → Nat → Prop :=
+    fun w n d => w = false ∧ d = Stake n
+  have hLaw : PhysicalLawRegularity S LawHoldsAt := ⟨trivial, fun _ _ _ => trivial⟩
+  have hLawReq : EmbodiedLifeRequiresUniformLaw S LawHoldsAt EmbodiedObserver :=
+    fun _ => hLaw
+  have hProp : UniformLawCarriesProportionalHazard S LawHoldsAt EmbodiedObserver Stake NaturalHarmAtDepth :=
+    fun _ n _ => ⟨false, n, Or.inr trivial, trivial, rfl, rfl⟩
+  have _ := hLt
+  refine ⟨S, LawHoldsAt, EmbodiedObserver, Stake, NaturalHarmAtDepth, false, true,
+    hLawReq, hProp, hLaw, rfl, rfl, trivial, trivial,
+    hProp hLaw false trivial, hProp hLaw true trivial, ?_⟩
+  intro maxHazard hGt hCap
+  exact (capping_natural_hazard_caps_physical_complexity
+    S LawHoldsAt EmbodiedObserver Stake NaturalHarmAtDepth maxHazard hLawReq hProp hCap).1
+    true hGt trivial
+
 end OntologicalIncompleteness
 end Logos

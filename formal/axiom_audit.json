@@ -384,6 +384,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.EmbodiedLifeRequiresUniformLaw": [],
+  "EmbodiedLifeRequiresUniformLaw": [],
   "Logos.OntologicalIncompleteness.EvilForbiddenForCreature": [],
   "EvilForbiddenForCreature": [],
   "Logos.OntologicalIncompleteness.EvilPermittedForCreature": [],
@@ -588,6 +590,16 @@
     "Logos.Agency.Means",
     "Logos.Agency.Subject"
   ],
+  "Logos.OntologicalIncompleteness.NaturalEvilFreeEmbodiedUtopiaProgram": [],
+  "NaturalEvilFreeEmbodiedUtopiaProgram": [],
+  "Logos.OntologicalIncompleteness.NaturalHarmCappedAt": [],
+  "NaturalHarmCappedAt": [],
+  "Logos.OntologicalIncompleteness.NaturalHarmPermittedAtDepth": [],
+  "NaturalHarmPermittedAtDepth": [],
+  "Logos.OntologicalIncompleteness.NaturalSufferingForbidden": [],
+  "NaturalSufferingForbidden": [],
+  "Logos.OntologicalIncompleteness.NaturalSufferingPermitted": [],
+  "NaturalSufferingPermitted": [],
   "Logos.OntologicalIncompleteness.NatureInvariant": [],
   "NatureInvariant": [],
   "Logos.OntologicalIncompleteness.NecessitatingMode": [],
@@ -664,6 +676,8 @@
   "PerfectRationalGoodness": [],
   "Logos.OntologicalIncompleteness.PersonalAseityPreservesNature": [],
   "PersonalAseityPreservesNature": [],
+  "Logos.OntologicalIncompleteness.PhysicalLawRegularity": [],
+  "PhysicalLawRegularity": [],
   "Logos.OntologicalIncompleteness.PluralGroundChoiceTrilemma": [
     "propext",
     "Classical.choice",
@@ -702,6 +716,8 @@
   "RealLivingSystem": [],
   "Logos.OntologicalIncompleteness.ReducedEvilWithoutReducedLifeProgram": [],
   "ReducedEvilWithoutReducedLifeProgram": [],
+  "Logos.OntologicalIncompleteness.ReducedNaturalHazardWithoutReducedComplexityProgram": [],
+  "ReducedNaturalHazardWithoutReducedComplexityProgram": [],
   "Logos.OntologicalIncompleteness.RepresentsAlternativeOutcome": [
     "propext",
     "Classical.choice",
@@ -904,6 +920,10 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.UniformLawCarriesNaturalHazard": [],
+  "UniformLawCarriesNaturalHazard": [],
+  "Logos.OntologicalIncompleteness.UniformLawCarriesProportionalHazard": [],
+  "UniformLawCarriesProportionalHazard": [],
   "Logos.OntologicalIncompleteness.UniversalExplanatoryGroundingAtAlternatives": [
     "propext",
     "Classical.choice",
@@ -1230,6 +1250,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.capping_natural_hazard_caps_physical_complexity": [],
+  "capping_natural_hazard_caps_physical_complexity": [],
   "Logos.OntologicalIncompleteness.capping_suffering_caps_allowed_evil_and_life": [
     "propext",
     "Classical.choice",
@@ -1734,6 +1756,8 @@
   ],
   "Logos.OntologicalIncompleteness.cremation_c18_infinite_borrowed_actuality": [],
   "cremation_c18_infinite_borrowed_actuality": [],
+  "Logos.OntologicalIncompleteness.cremation_c19_natural_evil_magic_utopia": [],
+  "cremation_c19_natural_evil_magic_utopia": [],
   "Logos.OntologicalIncompleteness.cremation_c1_normative_nihilism": [],
   "cremation_c1_normative_nihilism": [],
   "Logos.OntologicalIncompleteness.cremation_c2_physicalist_mechanism": [
@@ -2282,6 +2306,16 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
   ],
+  "Logos.OntologicalIncompleteness.embodied_existence_or_non_existence_fork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "embodied_existence_or_non_existence_fork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.emptyBoolWf": [],
   "emptyBoolWf": [],
   "Logos.OntologicalIncompleteness.emptyUnitWf": [],
@@ -2356,6 +2390,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.forbidding_natural_hazard_forces_non_existence_or_lawlessness": [],
+  "forbidding_natural_hazard_forces_non_existence_or_lawlessness": [],
   "Logos.OntologicalIncompleteness.forbidding_suffering_destroys_freedom_and_life": [
     "propext",
     "Classical.choice",
@@ -2842,6 +2878,8 @@
     "Logos.Agency.Means",
     "Logos.Agency.Subject"
   ],
+  "Logos.OntologicalIncompleteness.natural_law_hazard_coupling_non_vacuity_witness": [],
+  "natural_law_hazard_coupling_non_vacuity_witness": [],
   "Logos.OntologicalIncompleteness.natural_reason_dialectical_derives_free_personal_source": [
     "propext",
     "Classical.choice",
@@ -2860,6 +2898,8 @@
   "necessary_ground_cannot_rigidly_necessitate_contingent_system": [],
   "Logos.OntologicalIncompleteness.necessary_impersonal_ground_contradicts_contingency": [],
   "necessary_impersonal_ground_contradicts_contingency": [],
+  "Logos.OntologicalIncompleteness.no_embodied_life_without_natural_hazard_vulnerability": [],
+  "no_embodied_life_without_natural_hazard_vulnerability": [],
   "Logos.OntologicalIncompleteness.no_programmed_reality_allows_life_without_suffering": [
     "propext",
     "Classical.choice",
@@ -2880,6 +2920,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.no_reduced_natural_hazard_without_reduced_complexity": [],
+  "no_reduced_natural_hazard_without_reduced_complexity": [],
   "Logos.OntologicalIncompleteness.node_has_ancestral_ultimate_source": [
     "propext",
     "Classical.choice",
