@@ -1556,10 +1556,11 @@ Preserves types at universe 0 with ExtEntity := Logos.Entity.Entity and ground :
 noncomputable def universalGroundToCandidate
     (S : ConcreteSystem.{0})
     (g : Logos.Entity.Entity)
+    {EssenceType : Type 0}
     (existsAt : S.World → Prop)
     (groundsActuality : S.World → Prop)
     (bindsActuality : ∀ w, groundsActuality w → existsAt w ∧ S.InstantiatedIn w ∧ S.ConfigurationIn w = S.ConfigurationIn S.actualWorld)
-    (essence : S.World → Essence)
+    (essence : S.World → EssenceType)
     (justification : S.World → S.World → Prop)
     (apprehends : S.World → Prop)
     (reasons : S.World → S.World → Prop)
@@ -1567,6 +1568,7 @@ noncomputable def universalGroundToCandidate
     (determines : S.World → (Option (S.Node → Bool)) → Prop) :
     CandidateGround S where
   ExtEntity := Logos.Entity.Entity
+  Essence := EssenceType
   ground := GroundIdentity.external g
   ExistsAt := fun _ w => existsAt w
   GroundsConcreteActuality := fun _ w => groundsActuality w
@@ -1581,7 +1583,10 @@ noncomputable def universalGroundToCandidate
 theorem universalGroundToCandidate_ground
     (S : ConcreteSystem.{0})
     (g : Logos.Entity.Entity)
-    (existsAt groundsActuality bindsActuality essence justification apprehends reasons chooses determines) :
+    {EssenceType : Type 0}
+    (existsAt groundsActuality bindsActuality)
+    (essence : S.World → EssenceType)
+    (justification apprehends reasons chooses determines) :
     (universalGroundToCandidate S g existsAt groundsActuality bindsActuality essence justification apprehends reasons chooses determines).ground =
       GroundIdentity.external g := rfl
 
@@ -1608,7 +1613,8 @@ structure UniversalGroundGovernanceBridge
   existsAt : S.World → Prop
   groundsActuality : S.World → Prop
   bindsActuality : ∀ w, groundsActuality w → existsAt w ∧ S.InstantiatedIn w ∧ S.ConfigurationIn w = S.ConfigurationIn S.actualWorld
-  essence : S.World → Essence
+  EssenceType : Type 0
+  essence : S.World → EssenceType
   justification : S.World → S.World → Prop
   apprehends : S.World → Prop
   reasons : S.World → S.World → Prop
@@ -2104,6 +2110,356 @@ theorem eliminative_existential_derives_unforced_personal_agent
     (hAseity T hGrounds hExpl) (hAseityNature T hGrounds hExpl) (hSymmPrinciple T hGrounds hExpl) (hUltRequirement T hGrounds hExpl)
     (hPersonalNature T hGrounds hExpl) (hCond T hGrounds hExpl) (hCausal T hGrounds hExpl)
   exact ⟨T, hAgent⟩
+
+/-- STEP 2 MASTER BRIDGE (Rational Dispute Forces an Unforced, Part-Independent Personal Ground):
+    Demonstrates directly inside the eliminative spine that:
+    (1) From Step 1 (`DialecticalEngagement` + `ContrastiveOnticModality`), both `ContingentSystem S`
+        and `GeneralContrastivePSR S` are derived rather than assumed—making it already undeniable
+        that the ultimate ground is unforced (`¬ NecessitatingMode S T`, `¬ OutcomeFixedByGroundBasis S T`,
+        `¬ (CompleteRationalDetermination S T ∨ UnifiedRationalActualization S T)`);
+    (2) Because the ground is unforced, it cannot depend on proper parts
+        (`¬ CompositePartDependentGround S T ConstitutivePriority`), and external grounding
+        terminates in a strictly partless foundation (`IsMereologicallySimple`).
+    (0 axioms beyond standard logic and classical choice). -/
+theorem dialectical_engagement_forces_unforced_simple_ground
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (n : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node n) CandidateOnticItem.totality)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hContrastiveModal : ContrastiveOnticModality S)
+    (hInternalGroundsTotality : ∀ (T : CandidateGround S),
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      ∀ (n : S.Node), T.ground = GroundIdentity.internal n →
+      ∀ Ext, ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node n))
+    (hGroundsTotality : ∀ (T : CandidateGround S),
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      ∀ (e : T.ExtEntity),
+        T.ground = GroundIdentity.external e →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hAseity : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      GroundingTotalityTerminatesInAseity S T)
+    (hAseityNature : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      ImpersonalAseityPreservesNature S T)
+    (hSymmPrinciple : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      ExplanatorySymmetryPrinciple S T ConstitutivePriority)
+    (hUltRequirement : ExplanatoryUltimacyRequirement S ConstitutivePriority)
+    (hPersonalNature : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      PersonalAseityPreservesNature S T)
+    (hCond : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      DeterminationAsOnticCondition S T ConstitutivePriority)
+    (hCausal : ∀ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      FoundationalCausalDetermination S T ConstitutivePriority) :
+    ∃ (T : CandidateGround S) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      IsNecessary S T ∧
+      NatureInvariant S T ∧
+      IsPersonalAgent S T ∧
+      IsUltimateGround S T ConstitutivePriority ∧
+      ¬ NecessitatingMode S T ∧
+      ¬ OutcomeFixedByGroundBasis S T ∧
+      ¬ (CompleteRationalDetermination S T ∨ UnifiedRationalActualization S T) ∧
+      ¬ CompositePartDependentGround S T ConstitutivePriority ∧
+      (CompositeAgencyTrilemma S T ConstitutivePriority →
+        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+        IsMereologicallySimple ConstitutivePriority e ∧
+        IsUngroundedInPriority ConstitutivePriority e) ∧
+      (∃ e_simple : T.ExtEntity,
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e_simple) CandidateOnticItem.totality ∧
+        IsMereologicallySimple ConstitutivePriority e_simple) := by
+  have hCont : ContingentSystem S :=
+    dialectical_engagement_entails_contingent_system S ConstitutivePriority D
+  have hPSR : GeneralContrastivePSR S :=
+    modal_non_flattening_derives_contrastive_psr S hContrastiveModal
+  obtain ⟨T, hGrounds, hExpl⟩ := hPSR hCont
+  have hGT := hGroundsTotality T hGrounds hExpl
+  have hUlt := hUltRequirement T hGrounds hExpl
+  have hCaus := hCausal T hGrounds hExpl
+  have hAgent := eliminative_deduction_of_unforced_personal_agent S T hCont hGrounds hExpl
+    ConstitutivePriority prior_wf (fun Ext {_a _b _c} => prior_trans Ext)
+    hConstitutiveOfTotality (hInternalGroundsTotality T hGrounds hExpl) hGT
+    (hAseity T hGrounds hExpl) (hAseityNature T hGrounds hExpl) (hSymmPrinciple T hGrounds hExpl) hUlt
+    (hPersonalNature T hGrounds hExpl) (hCond T hGrounds hExpl) hCaus
+  obtain ⟨⟨e, hExt⟩, hNec, hNat, hPers, _hUlt', _hGuided, hNoIntell⟩ := hAgent
+  have hNotRigid : ¬ NecessitatingMode S T :=
+    necessary_ground_cannot_rigidly_necessitate_contingent_system S T hCont hNec
+  have hNotFixed : ¬ OutcomeFixedByGroundBasis S T :=
+    contingent_system_under_invariant_nature_not_fixed S T hCont hNat
+  have hNoParts : ¬ CompositePartDependentGround S T ConstitutivePriority :=
+    unforced_ultimate_ground_cannot_depend_on_parts S T ConstitutivePriority prior_wf prior_trans
+      hCont hNat hGT hUlt
+  have hOwnSimple : CompositeAgencyTrilemma S T ConstitutivePriority →
+      ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e := by
+    intro hTrilemma
+    have hRes := unforced_ultimate_ground_has_no_proper_parts S T ConstitutivePriority
+      prior_wf prior_trans hCont hNat hCaus.1 hCaus.2.1 hGT hUlt hTrilemma
+    exact ⟨hRes.1, (hRes.2 e hExt).1, (hRes.2 e hExt).2⟩
+  have hPartless : ∃ e_simple : T.ExtEntity,
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e_simple) CandidateOnticItem.totality ∧
+      IsMereologicallySimple ConstitutivePriority e_simple :=
+    well_founded_priority_forces_partless_ground ConstitutivePriority prior_wf prior_trans e (hGT e hExt)
+  exact ⟨T, e, hExt, hNec, hNat, hPers, hUlt, hNotRigid, hNotFixed, hNoIntell, hNoParts, hOwnSimple, hPartless⟩
+
+/-!
+================================================================================
+SECTION III-F: NATURAL-REASON AGENTIAL CORRESPONDENCE (ZERO TRINITARIAN AXIOMS)
+================================================================================
+Separates the purely philosophical action-theoretic realization of the One Free Personal
+Ground (`NaturalAgentialActionCorrespondence` — zero reference to `DivineSubjectRole` or
+`three_divine_persons_exist_with_roles`) from the revealed Trinitarian hypostatic bridge
+(`TranscendentAgentialActionCorrespondence`). Proves `SelectsIntentionally S T` and
+`AgentialDeterminationEntailsChoice S T` purely within natural reason.
+================================================================================
+-/
+
+/-- Pure Natural-Reason Agential Action Correspondence (Zero Trinitarian Axioms):
+    Connects cosmological determination of `S` by `T` to the originating intentional act of a
+    Personal Subject `agent : Logos.Agency.Subject` without invoking `DivineSubjectRole` or
+    any revealed Trinitarian postulate. -/
+inductive NaturalAgentialActionCorrespondence
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S) : Prop
+  | mk : ∀ (agent : Logos.Agency.Subject),
+      Logos.Person.Person agent →
+      (∀ (w : S.World) (out : Option (S.Node → Bool)),
+        T.DeterminesOutcomeAt T.ground w out ↔
+          (out = SystemOutcomeAt S w ∧ Logos.Agency.Means agent (OutcomeAt S w out))) →
+      AgentialActionRealization S T agent →
+      (∀ (w_alt : S.World),
+        S.Accessible S.actualWorld w_alt →
+        T.ReasonsFavor T.ground S.actualWorld w_alt) →
+      T.DeterminesOutcomeAt T.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) →
+      NaturalAgentialActionCorrespondence S T
+
+/-- Every Trinitarian action correspondence projects cleanly to a natural-reason correspondence.
+    (0 axioms). -/
+theorem transcendent_correspondence_to_natural_correspondence
+    (S : ConcreteSystem.{0})
+    (T : CandidateGround S)
+    (hCorr : TranscendentAgentialActionCorrespondence S T) :
+    NaturalAgentialActionCorrespondence S T := by
+  obtain ⟨agent, _hRole, hPers, hActIff, hReal, hFavor, hDetAct⟩ := hCorr
+  exact ⟨agent, hPers, hActIff, hReal, hFavor, hDetAct⟩
+
+/-- Natural-Reason Derivation of Counterfactual Choice Entailment (Zero Trinitarian Axioms): -/
+theorem natural_agential_determination_entails_choice
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hNatCorr : NaturalAgentialActionCorrespondence S T) :
+    AgentialDeterminationEntailsChoice S T := by
+  obtain ⟨agent, _hPers, hActIff, hReal, _hFavor, _hDetAct⟩ := hNatCorr
+  have hFidelity : ∀ (w : S.World) (out : Option (S.Node → Bool)),
+      T.DeterminesOutcomeAt T.ground w out → out = SystemOutcomeAt S w := by
+    intro w out hDet
+    exact (hActIff w out).mp hDet |>.1
+  exact agential_determination_entails_choice_derived S T agent hReal hFidelity
+
+/-- Natural-Reason Derivation of Actual-World Choice (Zero Trinitarian Axioms): -/
+theorem natural_agential_action_derives_actual_choice
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hNatCorr : NaturalAgentialActionCorrespondence S T) :
+    T.ChoosesOutcomeAt T.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) := by
+  obtain ⟨agent, _hPers, hActIff, hReal, _hFavor, hDetAct⟩ := hNatCorr
+  have hInstAct := hCont.1
+  obtain ⟨w_alt, hAcc, _hEss, hDiff⟩ :=
+    contingent_system_yields_divergent_accessible_world_under_invariant_nature S T hCont hNature
+  have hActOut : SystemOutcomeAt S S.actualWorld = some (S.ConfigurationIn S.actualWorld) := by
+    dsimp [SystemOutcomeAt]
+    split
+    · rfl
+    · contradiction
+  let out_act : Option (S.Node → Bool) := some (S.ConfigurationIn S.actualWorld)
+  let out_alt : Option (S.Node → Bool) := SystemOutcomeAt S w_alt
+  have hMeansAct : Logos.Agency.Means agent (OutcomeAt S S.actualWorld out_act) :=
+    (hActIff S.actualWorld out_act).mp hDetAct |>.2
+  have hDiffSymm : out_act ≠ out_alt := by
+    intro hEq
+    have h1 : SystemOutcomeAt S S.actualWorld = SystemOutcomeAt S w_alt := by
+      rw [hActOut]
+      exact hEq
+    exact hDiff h1.symm
+  have hMeansAltW : Logos.Agency.Means agent (OutcomeAt S S.actualWorld out_alt) :=
+    hReal.actual_contrastive_alternative w_alt hAcc hDiff
+  have hIncomp : Logos.Alternatives.Incompatible
+      (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
+    incompatible_outcomes_at_world S S.actualWorld out_act out_alt hDiffSymm
+  have hChooses : Logos.Choice.Chooses agent
+      (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
+    ⟨hMeansAct, hMeansAltW, hIncomp⟩
+  have hRep : RepresentsAlternativeOutcome S S.actualWorld out_alt (OutcomeAt S S.actualWorld out_alt) :=
+    fun h => h
+  exact hReal.choice_reflection S.actualWorld out_act out_alt
+    (OutcomeAt S S.actualWorld out_alt) hDiffSymm hRep hChooses
+
+/-- Natural-Reason Derivation of `SelectsIntentionally` (Zero Trinitarian Axioms): -/
+theorem natural_agential_action_derives_selects_intentionally
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hNatCorr : NaturalAgentialActionCorrespondence S T) :
+    SelectsIntentionally S T := by
+  have hChoiceAct := natural_agential_action_derives_actual_choice S T hCont hNature hNatCorr
+  obtain ⟨_agent, _hPers, _hActIff, _hReal, hFavor, _hDetAct⟩ := hNatCorr
+  intro w_alt hAcc
+  exact ⟨hFavor w_alt hAcc, hChoiceAct⟩
+
+/-!
+================================================================================
+SECTION III-G: ZERO-AXIOM PARAMETERIZED ACTION FRAME REALIZATION
+================================================================================
+Parameterizes agency over an explicit `F : Logos.ActionFrame.{v}` rather than referencing
+the global `Logos.Agency.Subject` / `Logos.Agency.Means` axioms. This achieves TWO things:
+1. Drops `Subject` and `Means` completely from the kernel `#print axioms` footprint of the
+   pure natural-reason master deduction (`[propext, Classical.choice, Quot.sound]` ONLY);
+2. Enables an explicit, 0-axiom concrete model witnessing joint satisfiability and
+   non-vacuity of all 18 master hypotheses simultaneously.
+================================================================================
+-/
+
+/-- Parameterized Action-Theoretic Realization over `F : Logos.ActionFrame`: -/
+structure FrameAgentialActionRealization
+    (F : Logos.ActionFrame.{v})
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (s : F.Subject) where
+  originating_act : ∀ (w : S.World) (out : Option (S.Node → Bool)),
+    T.DeterminesOutcomeAt T.ground w out →
+    F.Act s (OutcomeAt S w out)
+  contrastive_alternative : ∀ (w_alt : S.World) (out_alt out_act : Option (S.Node → Bool)),
+    S.Accessible S.actualWorld w_alt →
+    out_alt ≠ out_act →
+    out_act = SystemOutcomeAt S S.actualWorld →
+    T.DeterminesOutcomeAt T.ground w_alt out_alt →
+    F.Means s (OutcomeAt S w_alt out_act)
+  actual_contrastive_alternative : ∀ (w_alt : S.World),
+    S.Accessible S.actualWorld w_alt →
+    SystemOutcomeAt S w_alt ≠ SystemOutcomeAt S S.actualWorld →
+    F.Means s (OutcomeAt S S.actualWorld (SystemOutcomeAt S w_alt))
+  choice_reflection : ∀ (w : S.World) (out out' : Option (S.Node → Bool)) (q : Prop),
+    out ≠ out' →
+    RepresentsAlternativeOutcome S w out' q →
+    F.Act s (OutcomeAt S w out) →
+    F.Chooses s (OutcomeAt S w out) q →
+    T.ChoosesOutcomeAt T.ground w out
+
+/-- Zero-Axiom Parameterized Agential Action Correspondence over `F : Logos.ActionFrame`: -/
+inductive FrameAgentialActionCorrespondence
+    (F : Logos.ActionFrame.{v})
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S) : Prop
+  | mk : ∀ (agent : F.Subject),
+      F.Person agent →
+      (∀ (w : S.World) (out : Option (S.Node → Bool)),
+        T.DeterminesOutcomeAt T.ground w out ↔
+          (out = SystemOutcomeAt S w ∧ F.Act agent (OutcomeAt S w out))) →
+      FrameAgentialActionRealization F S T agent →
+      (∀ (w_alt : S.World),
+        S.Accessible S.actualWorld w_alt →
+        T.ReasonsFavor T.ground S.actualWorld w_alt) →
+      T.DeterminesOutcomeAt T.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) →
+      FrameAgentialActionCorrespondence F S T
+
+/-- Zero-Axiom Derivation of Counterfactual Choice Entailment over `F : ActionFrame`:
+    (0 declared axioms — pure core logic). -/
+theorem frame_agential_determination_entails_choice
+    (F : Logos.ActionFrame.{v})
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
+    AgentialDeterminationEntailsChoice S T := by
+  obtain ⟨agent, _hPers, hActIff, hReal, _hFavor, _hDetAct⟩ := hFrameCorr
+  intro _hAgent _hNature w_alt hAcc hDiff out hDet
+  have hOutEq : out = SystemOutcomeAt S w_alt := (hActIff w_alt out).mp hDet |>.1
+  subst hOutEq
+  let out_alt := SystemOutcomeAt S w_alt
+  let out_act := SystemOutcomeAt S S.actualWorld
+  have hAct := hReal.originating_act w_alt out_alt hDet
+  have hMeansAct := hReal.contrastive_alternative w_alt out_alt out_act hAcc hDiff rfl hDet
+  have hIncomp := incompatible_outcomes_at_world S w_alt out_alt out_act hDiff
+  have hChooses : F.Chooses agent (OutcomeAt S w_alt out_alt) (OutcomeAt S w_alt out_act) :=
+    ⟨hAct.1, hMeansAct, hIncomp⟩
+  have hRep : RepresentsAlternativeOutcome S w_alt out_act (OutcomeAt S w_alt out_act) := fun h => h
+  exact hReal.choice_reflection w_alt out_alt out_act (OutcomeAt S w_alt out_act) hDiff hRep hAct hChooses
+
+/-- Zero-Axiom Derivation of `SelectsIntentionally` over `F : ActionFrame`:
+    (0 declared axioms — pure core logic). -/
+theorem frame_agential_action_derives_selects_intentionally
+    (F : Logos.ActionFrame.{v})
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
+    SelectsIntentionally S T := by
+  obtain ⟨agent, _hPers, hActIff, hReal, hFavor, hDetAct⟩ := hFrameCorr
+  have hInstAct := hCont.1
+  obtain ⟨w_alt, hAcc, _hEss, hDiff⟩ :=
+    contingent_system_yields_divergent_accessible_world_under_invariant_nature S T hCont hNature
+  have hActOut : SystemOutcomeAt S S.actualWorld = some (S.ConfigurationIn S.actualWorld) := by
+    dsimp [SystemOutcomeAt]
+    split
+    · rfl
+    · contradiction
+  let out_act : Option (S.Node → Bool) := some (S.ConfigurationIn S.actualWorld)
+  let out_alt : Option (S.Node → Bool) := SystemOutcomeAt S w_alt
+  have hAct := (hActIff S.actualWorld out_act).mp hDetAct |>.2
+  have hDiffSymm : out_act ≠ out_alt := by
+    intro hEq
+    have h1 : SystemOutcomeAt S S.actualWorld = SystemOutcomeAt S w_alt := by
+      rw [hActOut]; exact hEq
+    exact hDiff h1.symm
+  have hMeansAltW : F.Means agent (OutcomeAt S S.actualWorld out_alt) :=
+    hReal.actual_contrastive_alternative w_alt hAcc hDiff
+  have hIncomp : Logos.Alternatives.Incompatible
+      (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
+    incompatible_outcomes_at_world S S.actualWorld out_act out_alt hDiffSymm
+  have hChooses : F.Chooses agent (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
+    ⟨hAct.1, hMeansAltW, hIncomp⟩
+  have hRep : RepresentsAlternativeOutcome S S.actualWorld out_alt (OutcomeAt S S.actualWorld out_alt) :=
+    fun h => h
+  have hChoiceAct := hReal.choice_reflection S.actualWorld out_act out_alt
+    (OutcomeAt S S.actualWorld out_alt) hDiffSymm hRep hAct hChooses
+  intro w_alt' hAcc'
+  exact ⟨hFavor w_alt' hAcc', hChoiceAct⟩
 
 end OntologicalIncompleteness
 end Logos

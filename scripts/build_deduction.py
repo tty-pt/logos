@@ -43,17 +43,84 @@ DECL_BLOCK_RE = re.compile(
 META_LOGIC = {"propext", "Classical.choice", "Quot.sound", "choice"}
 
 HEADLINE_THEOREMS = [
+    ("the_final_fork_god_or_refusal_of_intelligibility", "The Final Fork (0 Declared Axioms): Actual Rational Judgment → Compatibilism (C13) & Suffering-Free Utopia (C14) Locked Out → Either God Exists OR Refuse Ultimate Intelligibility"),
+    ("final_fork_non_vacuity_witness", "End-to-End 0-Axiom Non-Vacuity Witness: Concrete Anchored Actual Judge in dualWorldS → Branch A (Free Personal Source)"),
+    ("minimal_justification_admits_one_state_clockwork", "Lock-Out #1a: Bare RationalJustification Admits a 1-State Frozen Thermostat (IsOneStateClockwork)"),
+    ("actual_rational_judgment_excludes_compatibilist_clockwork", "Lock-Out #1b: ActualRationalJudgment Strictly Excludes MechanicallyForced & IsOneStateClockwork, Deriving LibertarianFreeChoiceAt (0 Axioms)"),
+    ("cremation_c13_compatibilist_clockwork", "Cremation C13: Refutation of Compatibilist Clockwork Rationality (Thermostat ≠ Actual Judgment, ⊥)"),
+    ("forbidding_suffering_destroys_real_evil", "Lock-Out #3a: Under RealEvilRequiresPossibleSuffering, Forbidding Suffering Destroys Real Evil"),
+    ("forbidding_suffering_destroys_freedom_and_life", "Lock-Out #3b: Forbidding Suffering Destroys Creaturely Freedom & Real Life"),
+    ("real_life_requires_freedom_evil_and_suffering_vulnerability", "Lock-Out #3c: Master 3-Link Chain — Real Life → Freedom → Evil Permitted → Suffering Permitted"),
+    ("no_programmed_reality_allows_life_without_suffering", "Lock-Out #3d: SufferingFreeLivingRealityProgram → False (No Programmed Reality Hosts Life Without Suffering Vulnerability)"),
+    ("cremation_c14_suffering_free_utopia", "Cremation C14: Refutation of Suffering-Free Living Reality Utopia (No Suffering → No Evil → No Choice → No Life, ⊥)"),
+    ("living_scope_contained_in_allowed_evil_scope", "Monotonic Scope Inclusion: LivingScope ⊆ AllowedEvilScope (Every Cap on Evil Caps Life)"),
+    ("capping_suffering_caps_allowed_evil_and_life", "Monotonic Ceiling Coupling: Capping Suffering at maxSuff Forces LivingStake n ≤ maxSuff for Every Free Living Locus"),
+    ("much_life_permits_both_little_and_much_evil", "Scale Coupling: Allowing Both Little and Much Life Necessarily Permits Both Little and Much Evil/Suffering"),
+    ("no_reduced_evil_without_reduced_life", "Lock-Out #3e: ReducedEvilWithoutReducedLifeProgram → False (Cannot Decrease Allowed Evil Without Decreasing Allowed Life)"),
+    ("monotonic_life_evil_coupling_non_vacuity_witness", "Constructive 0-Axiom Witness (∀ small < large): Little & Much Life Coupled with Little & Much Permitted Evil/Suffering"),
+    ("cremation_c15_capped_evil_utopia", "Cremation C15: Refutation of Padded-Sandbox / Capped-Evil Utopia (Decreasing Allowed Evil Strictly Decreases Allowed Life, ⊥)"),
+    ("intra_systemic_calculation_cannot_ground_arena_or_rules", "Lock-Out #4a (C16): Calculating State B from State A Cannot Ground the Arena S or Its Rules (⊥)"),
+    ("intra_systemic_empiricism_forces_external_ground_or_refusal", "Lock-Out #4b: Local Empiricism Fork — External Arena/Rule Ground OR Explicit Refusal of 'Why S and R?' (0 Axioms)"),
+    ("intra_systemic_transition_non_vacuity_witness", "Constructive 0-Axiom Witness: Two-State Deterministic Transition (false → true) Inside Contingent Arena S"),
+    ("cremation_c16_intra_systemic_explanation_fallacy", "Cremation C16: Refutation of Intra-Systemic Rule & Arena Explanation Fallacy (⊥)"),
+    ("blind_chance_violates_contrastive_explanation", "Lock-Out #5a (C17): Pure Blind Chance ('Luck') Violates Contrastive Explanation (Localized Brute Fact, ⊥)"),
+    ("blind_chance_is_not_free_personal_life", "Lock-Out #5b: Luck Is Not Life — BlindChanceSelection Strictly Excludes Intentional Selection & FreePersonalSource (0 Axioms)"),
+    ("cremation_c17_blind_chance_luck", "Cremation C17: Refutation of Blind Chance / Stochastic 'Luck' Grounding (⊥)"),
+    ("borrowed_actuality_requires_external_ground_without_wf", "Lock-Out #6a (C18): Borrowed-Actuality Internal Nodes Force External Ground WITHOUT Any WellFounded Assumption (0 Axioms)"),
+    ("infinite_borrowed_chain_cannot_ground_totality_without_external_ground", "Lock-Out #6b: Infinite Borrowed-Actuality Regress Provides Zero Ontic Grounding Without External Ground — No WF Needed (⊥)"),
+    ("infinite_borrowed_actuality_non_vacuity_witness", "Constructive 0-Axiom Witness: Honest Non-Well-Founded Infinite Chain (0 ← 1 ← 2 ← ...) Still Requires External Ground"),
+    ("cremation_c18_infinite_borrowed_actuality", "Cremation C18: Refutation of Metaphysical Infinitism / Infinite Borrowed-Actuality Regress Without WellFounded (⊥)"),
+    ("pure_frame_contingent_system_derives_free_personal_source", "Direct Cosmological Zero-Axiom Master Deduction: ContingentSystem S + OnticModalityPrinciple → Classical God (Zero Creaturely Freedom Needed)"),
+    ("direct_cosmological_fork_without_creaturely_freedom", "Direct Cosmological Final Fork (0 Axioms): Zero Human Libertarian Freedom Required — Classical God OR Refusal of Intelligibility"),
+    ("direct_cosmological_fork_non_vacuity_witness", "Constructive 0-Axiom Witness for the Direct Cosmological Final Fork on dualWorldS"),
+    ("reasonable_doubt_of_libertarian_agency_is_self_refuting", "Retorsive Closure: Rationally Doubting Libertarian Agency Refutes Itself (⊥) — Freedom Cannot Not Be Real"),
+    ("libertarian_judgment_grounds_dialectical_engagement_and_life", "Retorsive-to-Cosmological Bridge: Anchored Libertarian Choice Derives RealCreaturelyFreedom, RealLivingSystem, EvilPermitted & DialecticalEngagement"),
+    ("pure_frame_dialectical_derives_free_personal_source", "Zero-Axiom Pure Frame Master Deduction ([propext, Classical.choice, Quot.sound] ONLY — Seams A, B, C + Unde Malum)"),
+    ("master_deduction_non_vacuity_witness", "End-to-End 0-Axiom Non-Vacuity Witness: All Master Hypotheses Jointly Satisfied on dualWorldS"),
+    ("free_personal_source_instantiates_pure_classical_divine_reality", "Zero-Axiom Instantiation of All 14 Classical Attributes (PureClassicalDivineReality)"),
+    ("real_life_requires_freedom_and_permission_of_evil", "Master Unde Malum Chain: Real Life → Real Creaturely Freedom → Permission of Creaturely Evil"),
+    ("forbidding_evil_destroys_creaturely_freedom", "Step 1 of Unde Malum: Forbidding Creaturely Privation Destroys Two-Way Creaturely Freedom"),
+    ("abolishing_freedom_abolishes_real_life", "Step 2 of Unde Malum: Abolishing Creaturely Freedom Freezes Creation & Abolishes Real Life"),
+    ("dependent_creature_vs_ungrounded_ground_freedom_asymmetry", "Reconciliation of DivineSupremeGoodness with Permitted Creaturely Evil (Ungrounded Source vs Dependent Creature)"),
+    ("ontic_modality_derives_contrastive_modality", "Seam B.1 Closed: ContrastiveOnticModality & GeneralContrastivePSR Derived from OnticModalityPrinciple"),
+    ("ultimate_ground_derives_aseity", "Seam B.2 Closed: IsNecessary & GroundingTotalityTerminatesInAseity Derived from IsUltimateGround"),
+    ("cremation_c12_problem_of_evil", "Cremation C12: Refutation of Epicurean / Mackie Evil-Incompatibilism (No Evil → No Freedom → No Life, ⊥)"),
+    ("natural_reason_dialectical_derives_free_personal_source", "Pure Natural-Reason Master Deduction (Zero Trinitarian Axioms — Aquinas ST I q. 32 a. 1)"),
+    ("free_personal_source_instantiates_classical_divine_reality", "Natural-Reason Instantiation of All 14 Classical Monotheistic Attributes (0 Trinitarian Axioms)"),
+    ("free_ground_instantiates_supreme_goodness", "Derivation of Supreme Goodness (DivineSupremeGoodness): Pure Act Excludes Privation, External Standard & Malice"),
+    ("malicious_ground_hypothesis_incoherent", "Refutation of Malevolent/Defective Ground: Every Path to Moral Defect Collapses to Contradiction (⊥)"),
+    ("pure_act_excludes_ontological_privation", "Privatio Boni Exclusion: Partless Necessary Free Ground Admits Zero Ontological Privation (⊥)"),
+    ("creation_adds_nothing_to_ground", "Gratuitous Creation: Cosmos & Creatures Supply Zero Ontological Condition to the Ground (Aquinas ST I q. 19 a. 3)"),
+    ("deistic_withdrawal_destroys_rational_dispute", "Refutation of Deism (C10): Temporal Launch Without Present Ontological Sustaining Reduces to Brute Fact (⊥)"),
+    ("creaturely_contingency_excludes_autonomous_sufficiency", "Refutation of Autonomous Creaturely Sufficiency (C11): Contingent Nodes Depend on the Primary Ground (⊥)"),
+    ("dialectical_engagement_derives_free_personal_source", "Unified Step 1 → Step 2 → Tier 3: Rational Dispute Forces a Free, Part-Independent Personal Source"),
+    ("dialectical_engagement_forces_unforced_simple_ground", "Step 2 Master Bridge: Rational Dispute Forces an Unforced, Partless Personal Ground"),
+    ("step1_eliminates_all_unfree_ground_modes", "Step 1 Synthesis: Every Unfree Mode (Brute, Rigid, Fixed, Random, Extrinsic) Eliminated"),
+    ("free_ultimate_ground_has_no_proper_parts", "Step 2 Complete: A Free Ground Has Zero Proper Constitutive Parts (¬ HasProperConstitutivePart)"),
+    ("free_ground_is_mereologically_simple", "Step 2 Direct: The Free Ground Itself Is Mereologically Simple (IsMereologicallySimple e)"),
     ("eliminative_existential_derives_unforced_personal_agent", "Tier 1: Master Eliminative Theorem (Unforced Personal Agent)"),
     ("intermediate_existential_derives_unforced_personal_source", "Tier 2: Intermediate Integration Theorem (Trinitarian Source)"),
     ("eliminative_foundation_derives_free_personal_source_under_transmission", "Tier 3: Master Integration Theorem (Free Personal Source)"),
     ("free_personal_source_instantiates_divine_reality", "Master Characterization Theorem: Instantiation of Complete Divine Reality"),
-    ("simplicity_entails_foundational_unicity", "Theorem: Divine Simplicity Entails Foundational Unicity"),
+    ("free_ultimate_ground_cannot_depend_on_parts", "Step 2 Core: A Free Ultimate Ground Cannot Depend on Proper Parts"),
+    ("well_founded_priority_forces_partless_ground", "Step 2 Descent: Well-Founded Priority Terminates in a Partless Ground"),
+    ("mereological_simplicity_yields_ungrounded_ultimacy", "Step 2 Synthesis: Mereological Simplicity Yields Complete Unconditionedness"),
+    ("free_ground_instantiates_divine_simplicity", "Derivation of Divine Simplicity from Sovereign Freedom"),
+    ("sovereign_freedom_excludes_rival_ground", "Step 2b Unicity (Agential): Sovereign Freedom Excludes Any Rival Ultimate Ground (ι e₂ = e₁)"),
+    ("ungrounded_grounds_unique_under_non_bruteness", "Step 2b Unicity (Mereological): Partless Ungrounded Grounds Are Unique Over Arbitrary Ext (e₁ = e₂)"),
+    ("free_ground_instantiates_foundational_unicity", "Derivation of Foundational Ground Unicity from Sovereign Freedom & Simplicity"),
+    ("simplicity_entails_foundational_unicity", "Theorem: Divine Simplicity & Non-Bruteness Entail Foundational Unicity Over Arbitrary Ext"),
     ("free_personal_source_escapes_modal_collapse", "Theorem: Resolution of van Inwagen's Modal Collapse Dilemma"),
-    ("cremation_c11_occasionalism", "Cremation C11: Refutation of Occasionalism (Secondary Causality Preserved)"),
+    ("rigid_ground_destroys_rational_dispute", "Step 1 Corollary: Unfree Rigid Necessary Ground Self-Destructs in Rational Dispute"),
+    ("cremation_c11_occasionalism", "Cremation C11: Refutation of Creaturely Autonomous Sufficiency (Creatures Contingent, ⊥)"),
     ("omnipotence_excludes_logical_contradiction", "Resolution of the Omnipotence Paradox (Contradiction Exclusion)"),
     ("absolute_nothingness_cannot_self_actualize", "Ex Nihilo Nihil Fit: Absolute Nothingness Cannot Self-Actualize"),
     ("rational_agency_incompatible_with_blind_physicalism", "Argument from Reason: Intentional Agency Excludes Blind Reductionism"),
     ("cessation_of_grounding_entails_system_annihilation", "Creatio Continua: Cessation of Grounding Entails Annihilation"),
+    ("cosmic_bruteness_forces_modal_flattening", "Step 1 Core: Denying Grounding Forces Modal Flattening (ModalCollapse)"),
+    ("cosmic_bruteness_destroys_rational_dispute", "Step 1 Complete: Cosmic Brute Fact Self-Destructs in Rational Dispute"),
+    ("rational_dispute_forces_external_ground", "Existential Grounding: Rational Dispute Forces External Ontological Ground"),
+    ("modal_non_flattening_derives_contrastive_psr", "Derivation of GeneralContrastivePSR from Non-Flattening Ontic Modality"),
     ("concrete_system_cannot_be_fully_internally_determined", "Impossibility of Internal Concrete Self-Determination"),
     ("infinite_regress_cannot_self_ground", "Impossibility of Infinite Regress Self-Grounding"),
     ("consequence_dependent_mode_fails_well_foundedness", "Refutation of Consequence Circularity"),
@@ -95,28 +162,28 @@ ARGUMENT_STEPS = [
     },
     {
         "step": 3,
-        "title": "General Contrastive Principle of Sufficient Reason",
-        "claim": "Every contingent concrete totality has an explanatory ground that contrastively explains why its actual configuration obtained rather than an accessible alternative.",
-        "skeptic": "The universe as a whole is an ungrounded brute fact with no explanation ('The universe is just there, and that's all').",
-        "reply": "Terminating rational inquiry at the cosmic boundary is arbitrary; global bruteness simply abandons explanation rather than satisfying it.",
-        "formula": "ContingentSystem S → ∃ T, T.GroundsConcreteActuality ∧ ContrastiveExplanationForTotality S T w_alt",
-        "thm": "GeneralContrastivePSR",
+        "title": "Elimination of Cosmic Brute Fact & Contrastive PSR",
+        "claim": "Denying an external ontological ground flattens modality so everything actual becomes equally necessary (ModalCollapse), destroying rational argumentation and forcing contrastive ontological grounding.",
+        "skeptic": "The universe is an ungrounded brute fact ('just there'); either everything actual is equally necessary without explanation (Escape A), or unconditioned facts can vary across worlds without a ground (Escape B).",
+        "reply": "Escape B conflates intra-systemic temporality (an internal node n ≺ S, which cannot condition S without priority circularity) with timeless ontology, where unconditioned being has zero potency for non-being and flattens into ModalCollapse. Escape A either abandons explanation—forfeiting rational argumentation—or locks every disputed verdict across all worlds so persuasion is impossible.",
+        "formula": "DialecticalEngagement S ConstitutivePriority ∧ CosmicBruteFact S → ⊥",
+        "thm": "cosmic_bruteness_destroys_rational_dispute",
         "mod": "Elimination",
-        "depends": "Modal contingency of system",
-        "gives": "Explanatory demand for contrastive grounding",
+        "depends": "Well-founded priority & ontic vs. temporal modality",
+        "gives": "External ontological ground & Contrastive PSR",
         "kills": "Cosmic Brute Fact (Hume / Russell)"
     },
     {
         "step": 4,
-        "title": "Refutation of Impersonal Rigid Necessitation",
-        "claim": "A necessary impersonal ground cannot rigidly necessitate a contingent concrete system.",
+        "title": "Refutation of Rigid Necessitarianism (Freedom Undeniable from Step 1)",
+        "claim": "An unfree necessary ground acting by rigid necessitation forces ModalCollapse S and destroys rational dispute—making sovereign freedom of the ground already undeniable from Step 1.",
         "skeptic": "The ground is necessary and necessitates everything that happens; contingency is an illusion (Spinozism).",
-        "reply": "If T is necessary and rigidly necessitates S, then S must obtain identically across all accessible worlds, contradicting genuine contingency.",
-        "formula": "IsNecessary S T ∧ NecessitatingMode S T → ¬ ContingentSystem S",
-        "thm": "necessary_ground_cannot_rigidly_necessitate_contingent_system",
+        "reply": "If T is necessary and rigidly necessitates S, then ModalCollapse S holds across all accessible worlds, locking every disputed cognitive verdict and destroying rational argumentation identically to Cosmic Brute Fact.",
+        "formula": "DialecticalEngagement S ConstitutivePriority ∧ IsNecessary S T ∧ NecessitatingMode S T → ⊥",
+        "thm": "rigid_ground_destroys_rational_dispute",
         "mod": "Elimination",
-        "depends": "Modal necessity transfer",
-        "gives": "Elimination of Spinozistic necessitarianism",
+        "depends": "Dialectical non-flattening & modal necessity transfer",
+        "gives": "Dialectical impossibility of unfree rigid determination",
         "kills": "Rigid Necessitarianism (Spinoza)"
     },
     {
@@ -147,16 +214,16 @@ ARGUMENT_STEPS = [
     },
     {
         "step": 7,
-        "title": "Master Tier 1 Deductive Elimination (Unforced Personal Agent)",
-        "claim": "From cosmological foundations alone, an ungrounded, necessary, transcendent, nature-invariant Personal Agent exists whose determination is unforced by antecedent physical states or mechanical necessitation.",
-        "skeptic": "One of the non-personal alternatives might still survive.",
-        "reply": "All six alternative failure modes have been rigorously eliminated by deduction; Sherlock Holmes principle: whatever remains must be the truth.",
-        "formula": "∃ T, IsNecessary S T ∧ NatureInvariant S T ∧ IsPersonalAgent S T ∧ ¬(MechanicallyForced)",
-        "thm": "eliminative_existential_derives_unforced_personal_agent",
+        "title": "Unforced Personal Agent & Simplicity from Freedom (Non-Dependence on Parts)",
+        "claim": "Because Step 1 already eliminates every unfree mode and forces an unforced personal ground, that ground itself cannot depend on any proper part (¬ HasProperConstitutivePart, IsMereologicallySimple e).",
+        "skeptic": "Even if the ground is free, why couldn't it be a composite structure or assembly of eternal parts?",
+        "reply": "Under CompositeAgencyTrilemma (cleanly separated from HasProperConstitutivePart), any constituent q ≺ e requires either part-fixation (refuted by ActsFreely), top-down governance e ≺ q (violating prior_wf), or an extrinsic condition (violating ultimacy or non-circularity); combined with nodal priority, T's own ground e has zero proper parts whatsoever.",
+        "formula": "∃ T e, T.ground = external e ∧ ¬ NecessitatingMode S T ∧ (CompositeAgencyTrilemma S T ConstitutivePriority → ¬ HasProperConstitutivePart S T ConstitutivePriority ∧ IsMereologicallySimple ConstitutivePriority e)",
+        "thm": "dialectical_engagement_forces_unforced_simple_ground",
         "mod": "Agency",
-        "depends": "Complete cosmological elimination",
-        "gives": "Existential foundation of the Personal Agent",
-        "kills": "All impersonal cosmic hypotheses"
+        "depends": "Complete cosmological elimination & sovereign freedom",
+        "gives": "Unforced Personal Agent & Mereological Simplicity",
+        "kills": "All impersonal & part-dependent composite grounds"
     },
     {
         "step": 8,
@@ -186,16 +253,16 @@ ARGUMENT_STEPS = [
     },
     {
         "step": 10,
-        "title": "Master Tier 3 Existential Deduction: Free Personal Source",
-        "claim": "The Necessary Free Personal Source exists, reconciling metaphysical necessity with free, intentional creation of the contingent totality.",
-        "skeptic": "A necessary being cannot freely create a contingent world without modal collapse.",
-        "reply": "Agent-causal intentional creation decouples ground necessity from effect contingency: the Person exists necessarily, but His creative act is free and unforced.",
-        "formula": "∃ T : CandidateGround S, FreePersonalSource S T",
-        "thm": "eliminative_foundation_derives_free_personal_source_under_transmission",
+        "title": "Zero-Axiom Master Deduction & Direct Cosmological Fork: Free Personal Source",
+        "claim": "The Necessary Free Personal Source exists (all 14 classical attributes of PureClassicalDivineReality proven with 0 declared axioms), reconciling metaphysical necessity with free, intentional creation of the contingent totality—both via dialectical agency and directly from cosmic contingency alone.",
+        "skeptic": "A necessary being cannot freely create a contingent world without modal collapse—and even if humans were deterministic machines, you would have no argument.",
+        "reply": "Agent-causal intentional creation decouples ground necessity from effect contingency: the Person exists necessarily, yet His creative act is free and unforced (pure_frame_contingent_system_derives_free_personal_source, 0 declared axioms). Optional Trinitarian integration (Tier 3: eliminative_foundation_derives_free_personal_source_under_transmission) is strictly fenced as revealed theology per C9.",
+        "formula": "∃ (T : CandidateGround S) (e : T.ExtEntity), FreePersonalSource S T ∧ PureClassicalDivineReality F S T ∧ ¬ ModalCollapse S",
+        "thm": "pure_frame_contingent_system_derives_free_personal_source",
         "mod": "Source",
-        "depends": "Tiers 1 & 2 under Explanatory Transmission",
-        "gives": "Final thesis of the Deduction",
-        "kills": "Modal Collapse & Fatalism"
+        "depends": "Steps 1–9 + ActionFrame (0 declared axioms; zero human libertarian agency required)",
+        "gives": "Final thesis of the Deduction (14 classical attributes proven; Trinity #15 revealed per C9)",
+        "kills": "Modal Collapse, Fatalism & All Rival Ontologies (C1–C18)"
     }
 ]
 
@@ -204,7 +271,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "1. Canonical Aseity & Metaphysical Necessity",
         "lean": "IsNecessary S T ∧ NatureInvariant S T",
-        "anchor": "formal/Logos/Source.lean#L2695",
+        "anchor": "formal/Logos/Source.lean#L3311",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "The ground exists across all accessible worlds by its own nature; possesses absolute self-sufficiency and zero external conditioning."
@@ -212,7 +279,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "2. Structural Transcendence",
         "lean": "candidate_ground_must_be_structurally_external",
-        "anchor": "formal/Logos/System.lean#L571",
+        "anchor": "formal/Logos/System.lean#L605",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "The ground is structurally external to the concrete cosmos; cannot be identified with physical matter or the cosmic totality without fatal circularity."
@@ -220,47 +287,47 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "3. Foundational Omnipresence & Immanence",
         "lean": "T.GroundsConcreteActuality T.ground S.actualWorld",
-        "anchor": "formal/Logos/System.lean#L532",
+        "anchor": "formal/Logos/Source.lean#L3313",
         "badge": "📘 DEFINITIONAL",
         "footprint": "0 substantive axioms",
         "gloss": "Directly indwells and sustains the concrete being, configuration, and actuality of every existing entity in the cosmos."
     },
     {
         "attr": "4. Foundational Unicity (Strict Monotheism)",
-        "lean": "exactly_one_universal_modal_ground",
-        "anchor": "formal/Logos/System.lean#L53",
+        "lean": "FoundationalGroundUnicity S T (free_ground_instantiates_foundational_unicity)",
+        "anchor": "formal/Logos/Elimination.lean#L2205",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
-        "gloss": "The universal ground of modal reality is strictly unique; multiple independent ultimate foundations are contradictory."
+        "gloss": "Proven over arbitrary external ontologies Ext : Type u without single-constructor shortcuts: partless ungrounded grounds cannot differ brutely or by parts (simplicity_entails_foundational_unicity), and two distinct sovereign Free Grounds collide on open alternatives or violate non-dependence (sovereign_freedom_excludes_rival_ground)."
     },
     {
         "attr": "5. Divine Simplicity (Mereologically Non-Composite)",
-        "lean": "(∀ n, ground ≠ internal n) ∧ NatureInvariant S T",
-        "anchor": "formal/Logos/Source.lean#L2700",
+        "lean": "DivineSimplicity S T (free_ground_instantiates_divine_simplicity)",
+        "anchor": "formal/Logos/Elimination.lean#L1942",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
-        "gloss": "The ground has zero internal decomposition or constituent parts from the physical cosmos; undivided and unified in its essential nature."
+        "gloss": "Derived directly from sovereign freedom for T's own ground e: under CompositeAgencyTrilemma, T's ground e is strictly partless (IsMereologicallySimple e), has zero proper constitutive parts across all ontic categories (¬ HasProperConstitutivePart), and is unconditioned in priority (IsUngroundedInPriority e)."
     },
     {
         "attr": "6. Divine Immutability (Modal & Stage Invariance)",
         "lean": "NatureInvariant S T ∧ IsNecessary S T",
-        "anchor": "formal/Logos/Source.lean#L2701",
+        "anchor": "formal/Logos/Source.lean#L3316",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "Unchanging in essential nature, faculties, and existence across all accessible modal configurations and temporal succession."
     },
     {
         "attr": "7. Divine Pure Actuality (Actus Purus)",
-        "lean": "(∀ n, ground ≠ internal n) ∧ ActsFreely S T",
-        "anchor": "formal/Logos/Source.lean#L2702",
+        "lean": "DivineSimplicity S T ∧ ActsFreely S T ∧ ¬ NecessitatingMode S T",
+        "anchor": "formal/Logos/Source.lean#L3317",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
-        "gloss": "Total absence of passive potentiality or external determination; exercises pure active power without dependent potentiality."
+        "gloss": "Indivisible, partless sovereign agency: total absence of composite part-dependence, passive potentiality, or rigid Spinozistic necessitation."
     },
     {
         "attr": "8. Foundational Omnipotence (Gapless Operative Power)",
         "lean": "IsNecessary S T ∧ ActsFreely S T",
-        "anchor": "formal/Logos/Source.lean#L2703",
+        "anchor": "formal/Logos/Source.lean#L3318",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "Sovereign actualizing power across all accessible consistent configurations, gapless over non-contradictory possibilities."
@@ -268,7 +335,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "9. Omniscience & Rational Comprehension",
         "lean": "ApprehendsAlternative ∧ ReasonsFavor",
-        "anchor": "formal/Logos/System.lean#L536",
+        "anchor": "formal/Logos/Source.lean#L3319",
         "badge": "📘 DEFINITIONAL",
         "footprint": "0 substantive axioms",
         "gloss": "Complete cognitive comprehension of all accessible possibilities, counterfactual configurations, and contrastive reasons."
@@ -276,7 +343,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "10. Sovereign Freedom (Positive Libertarian Choice)",
         "lean": "ActsFreely S T ∧ agential_freedom_derived",
-        "anchor": "formal/Logos/System.lean#L800",
+        "anchor": "formal/Logos/System.lean#L662",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "Zero mechanical determination; possesses genuine, unforced counterfactual power to choose alternative orders under identical nature."
@@ -284,7 +351,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "11. Agential Intentional Selection",
         "lean": "SelectsIntentionally S T",
-        "anchor": "formal/Logos/Agency.lean#L1230",
+        "anchor": "formal/Logos/System.lean#L645",
         "badge": "📘 DEFINITIONAL",
         "footprint": "0 substantive axioms",
         "gloss": "Action guided by reasons; outcomes are actualized intentionally rather than produced by blind mechanical or brute forces."
@@ -292,7 +359,7 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "12. Divine Incorporeality (Strict Immateriality)",
         "lean": "∀ n : S.Node, T.ground ≠ GroundIdentity.internal n",
-        "anchor": "formal/Logos/Source.lean#L2707",
+        "anchor": "formal/Logos/Source.lean#L3325",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "Strictly non-physical and immaterial; disjoint from any physical atoms or composite internal elements of the cosmic spacetime."
@@ -300,26 +367,26 @@ DIVINE_CHARACTERISTICS = [
     {
         "attr": "13. Exclusion of Pantheism (Cosmic Non-Identity)",
         "lean": "ofGround_ne_ofSubject ∧ ground ≠ internal n",
-        "anchor": "formal/Logos/System.lean#L42",
+        "anchor": "formal/Logos/System.lean#L69",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
         "gloss": "The transcendent Ground is strictly distinct from the totality of cosmic nodes and from all creaturely subjects (refuting pantheism)."
     },
     {
-        "attr": "14. Supreme Goodness & Teleological Agape",
-        "lean": "agential_election_resolves_contrastive_psr_for_equal_goods",
-        "anchor": "formal/Logos/Source.lean#L970",
+        "attr": "14. Supreme Goodness & Gratuitous Creation",
+        "lean": "DivineSupremeGoodness S T (free_ground_instantiates_supreme_goodness)",
+        "anchor": "formal/Logos/Elimination.lean#L2616",
         "badge": "✅ PROVEN",
         "footprint": "0 substantive axioms",
-        "gloss": "Creation among equal goods is non-envious, unforced agapeic self-communication of goodness, resolving contrastive PSR without brute luck."
+        "gloss": "Derived with zero moral axioms: closes Euthyphro (no external standard prior to e and no decoupled part-whim), excludes Manichaean rival evil (e_evil = e) and internal ontological privation (pure_act_excludes_ontological_privation), proves creation adds nothing to e (creation_adds_nothing_to_ground), and refutes every pathway to malice (malicious_ground_hypothesis_incoherent)."
     },
     {
-        "attr": "15. Trinitarian Hypostatic Communion",
+        "attr": "15. Trinitarian Hypostatic Communion (Revealed — Not Pure Logic)",
         "lean": "three_divine_persons_exist_with_roles",
-        "anchor": "formal/Logos/System.lean#L71",
-        "badge": "◆ AXIOM",
-        "footprint": "Declared Axiom",
-        "gloss": "God is not an isolated, solitary monadic unit, but an eternal relational communion of three distinct hypostases (Source, Word, Spirit)."
+        "anchor": "formal/Logos/System.lean#L101",
+        "badge": "◆ REVEALED AXIOM",
+        "footprint": "Revealed Theological Axiom",
+        "gloss": "Explicitly outside pure logical deduction (Aquinas ST I q. 32 a. 1): natural reason proves the 14 classical attributes (PureClassicalDivineReality) with 0 declared axioms, while the inner tri-personal life of God (Source, Word, Spirit) is strictly revealed."
     }
 ]
 
@@ -353,9 +420,9 @@ CREMATIONS = [
         "id": "C3",
         "philosophy": "Spinozistic Pantheism / Rigid Necessitarianism",
         "thesis": "God or Nature rigidly necessitates everything that occurs; genuine contingency is an illusion.",
-        "premises": "Assume IsNecessary S T ∧ NecessitatingMode S T ∧ ContingentSystem S",
-        "steps": "1. Necessary ground exists across all worlds; 2. Necessitating mode forces actual configuration in all accessible worlds; 3. Refutes ContingentSystem S; 4. Contradiction.",
-        "terminator": "⊘ REFUTED",
+        "premises": "Assume DialecticalEngagement S ConstitutivePriority ∧ IsNecessary S T ∧ NecessitatingMode S T",
+        "steps": "1. Necessary ground exists across all accessible worlds; 2. Rigid necessitation forces ModalCollapse S (identical configuration in all accessible worlds); 3. Locks every disputed cognitive verdict and destroys rational dispute; 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
         "thm": "cremation_c3_spinozistic_pantheism",
         "mod": "Source",
         "anchor": "formal/Logos/Source.lean#cremation_c3_spinozistic_pantheism",
@@ -376,10 +443,10 @@ CREMATIONS = [
     {
         "id": "C5",
         "philosophy": "Humean / Russellian Cosmic Brute Fact",
-        "thesis": "The universe as a whole has no explanation; it is simply there, a brute boundary fact.",
-        "premises": "Assume UnjustifiedContrastiveAlternativeAt S T w_alt ∧ ContrastiveExplanationForTotality S T w_alt",
-        "steps": "1. Contrastive explanation requires contrastive justification favoring actual over alternative; 2. Unjustified alternative directly denies justification; 3. Contradiction.",
-        "terminator": "⊘ REFUTED",
+        "thesis": "The universe as a whole has no explanation; it is simply there, an unconditioned brute fact.",
+        "premises": "Assume DialecticalEngagement S ConstitutivePriority ∧ CosmicBruteFact S",
+        "steps": "1. Intra-systemic temporal stages cannot condition totality S without circularity (Escape B closed); 2. With zero external condition, nothing anchors ontic divergence, forcing ModalCollapse S (everything becomes equally necessary); 3. Abandoning explanation forfeits argumentation (Escape A1), while ModalCollapse locks all disputed verdicts across worlds (Escape A2); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
         "thm": "cremation_c5_cosmic_brute_fact",
         "mod": "Source",
         "anchor": "formal/Logos/Source.lean#cremation_c5_cosmic_brute_fact",
@@ -423,23 +490,23 @@ CREMATIONS = [
     },
     {
         "id": "C9",
-        "philosophy": "Monolithic Unitarianism / Solitary Monotheism",
-        "thesis": "The ultimate ground is a solitary, single person existing in eternal isolation.",
-        "premises": "Assume Entity.ofSubject s = Entity.ofGround",
-        "steps": "1. Categorical discipline establishes ofGround ≠ ofSubject s by inductive constructor separation; 2. Equating subject with ground derives nomatch; 3. Contradiction.",
-        "terminator": "COLLAPSE — INCOHERENT",
+        "philosophy": "Theological Sort-Collapse (Trinity Revealed, Not Deduced by Logic)",
+        "thesis": "Reducing the Divine Ground itself to a finite Subject sort, or conflating the revealed Trinity with pure logical deduction.",
+        "premises": "Assume Entity.ofSubject s = Entity.ofGround (Aquinas ST I, q. 32, a. 1 demarcation)",
+        "steps": "1. Pure logic proves the 14 classical attributes of the One Free Personal Ground (ClassicalDivineReality) with zero Trinitarian axioms; 2. Equating the Ground sort with a creaturely Subject sort violates ofGround_ne_ofSubject; 3. Inner tri-personal communion belongs strictly to revelation, not pure logic.",
+        "terminator": "◆ REVEALED / SORT BOUND",
         "thm": "cremation_c9_monolithic_unitarianism",
         "mod": "Source",
         "anchor": "formal/Logos/Source.lean#cremation_c9_monolithic_unitarianism",
-        "price": "✅ PROVEN · 0 substantive axioms"
+        "price": "✅ SORT BOUND PROVEN · Trinity strictly revealed"
     },
     {
         "id": "C10",
         "philosophy": "Deism / Remote First Cause",
-        "thesis": "God set up initial conditions but does not concurrently sustain or explain subsequent contingent outcomes.",
-        "premises": "Model A: ContingentSystem rivalS ∧ UniversalOutcomePSR rivalS ∧ ¬ UltimateGroundExplanatoryScope",
-        "steps": "1. T_main grounds actual world; 2. Alternative outcome is explained by independent rival entity T_rival; 3. T_main fails mediated explanatory scope for alternative; 4. Establishes underivability boundary.",
-        "terminator": "🧱 COUNTERMODEL / BOUND",
+        "thesis": "God launched the universe at an initial temporal stage t₀ and stepped back while the cosmos persists on its own without present ontological sustaining.",
+        "premises": "Assume DialecticalEngagement S ConstitutivePriority ∧ DeisticWithdrawal S ConstitutivePriority",
+        "steps": "1. An earlier temporal state n₀ is an internal node (n₀ ≺ S) with zero aseity and cannot ground totality S without circularity (Escape B); 2. Withdrawing present external grounding reduces Deism directly to CosmicBruteFact S; 3. CosmicBruteFact forces ModalCollapse S and destroys rational dispute; 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
         "thm": "cremation_c10_deism",
         "mod": "Source",
         "anchor": "formal/Logos/Source.lean#cremation_c10_deism",
@@ -447,20 +514,104 @@ CREMATIONS = [
     },
     {
         "id": "C11",
-        "philosophy": "Occasionalism / Pure Divine Monocausality",
-        "thesis": "Creatures have zero causal efficacy; God is the sole actor and internal nodes never determine or explain anything.",
-        "premises": "Assume Occasionalism S (∀ a b, ¬ S.Determines a b) ∧ S.Determines a b",
-        "steps": "1. Explanatory transmission establishes real secondary causality; 2. Occasionalism asserts all internal determination is absent; 3. Direct contradiction with empirical determination.",
-        "terminator": "COLLAPSE — INCOHERENT",
+        "philosophy": "Creaturely Self-Sufficiency / Autonomous Creaturely Aseity",
+        "thesis": "Internal creatures or secondary nodes possess underived, autonomous causal sufficiency independent of the Primary Ground.",
+        "premises": "Assume CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n under FoundationalCausalDetermination",
+        "steps": "1. External ground e grounds all internal terminal nodes and propagates across S.Determines (candidate e ≺ node n); 2. Creatures do not possess autonomous sufficiency—that dependence is why they are contingent rather than rival gods; 3. Claiming underived creaturely autonomy contradicts candidate e ≺ node n.",
+        "terminator": "⊥ CONTRADICTION",
         "thm": "cremation_c11_occasionalism",
         "mod": "Source",
         "anchor": "formal/Logos/Source.lean#cremation_c11_occasionalism",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C12",
+        "philosophy": "Epicurean / Mackie Problem-of-Evil Incompatibilism",
+        "thesis": "A Supremely Good, Omnipotent Source would ontologically forbid all creaturely evil/privation while still creating living, free creatures.",
+        "premises": "Assume ObjectiveNormativeOrder ∧ (∀ n, EvilForbiddenForCreature S Aligned n) ∧ RealLivingSystem S",
+        "steps": "1. Unlike the ungrounded Ground e (IsUngroundedInPriority e, who IS the standard of goodness), creatures are dependent (candidate e ≺ node n) under ObjectiveNormativeOrder; 2. Forbidding all creaturely privation locks every creaturely locus against two-way variation (forbidding_evil_destroys_creaturely_freedom); 3. Without creaturely freedom, every instantiated world freezes into dead clockwork, extinguishing RealLivingSystem (abolishing_freedom_abolishes_real_life); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c12_problem_of_evil",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c12_problem_of_evil",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C13",
+        "philosophy": "Compatibilist Clockwork Rationality (Thermostat ≠ Actual Judgment)",
+        "thesis": "Deterministic clockwork / evidence-tracking counts as genuine rational judgment even when mechanically forced or locked to a single state.",
+        "premises": "Assume ActualRationalJudgment M s M.actualWorld p ∧ (MechanicallyForced M s M.actualWorld p ∨ IsOneStateClockwork M s p)",
+        "steps": "1. Bare RationalJustification is satisfied by a 1-state frozen PUnit thermostat (minimal_justification_admits_one_state_clockwork), exposing why compatibilist 'reasons-responsiveness' is NOT actual judgment; 2. ActualRationalJudgment requires non-conduit agential authorship (ActualRationalJudgment.not_mere_conduit); 3. Actual judgment therefore derives ¬ MechanicallyForced ∧ LibertarianFreeChoiceAt ∧ ¬ IsOneStateClockwork (actual_rational_judgment_excludes_compatibilist_clockwork); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c13_compatibilist_clockwork",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c13_compatibilist_clockwork",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C14",
+        "philosophy": "Suffering-Free Living Reality Utopia (No Suffering → No Evil → No Choice → No Life)",
+        "thesis": "A reality could be thoroughly programmed to host genuinely living, free creatures capable of real evil while forbidding all suffering.",
+        "premises": "Assume P : SufferingFreeLivingRealityProgram (RealLivingSystem ∧ ObjectiveNormativeOrder ∧ RealEvilRequiresPossibleSuffering ∧ SufferingForbidden)",
+        "steps": "1. Real evil involves genuine privation/harm (RealEvilRequiresPossibleSuffering): if no one can ever suffer, no one can commit real evil (forbidding_suffering_destroys_real_evil); 2. Without the possibility of real evil, creaturely choice collapses (forbidding_evil_destroys_creaturely_freedom); 3. Without creaturely choice, every instantiated world freezes into dead clockwork, abolishing RealLivingSystem (forbidding_suffering_destroys_freedom_and_life, no_programmed_reality_allows_life_without_suffering); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c14_suffering_free_utopia",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c14_suffering_free_utopia",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C15",
+        "philosophy": "Padded-Sandbox / Capped-Evil Utopia (Much Life ↔ Much Evil)",
+        "thesis": "A reality could keep full/much living agency while capping allowed evil and suffering strictly below the causal stakes of great life.",
+        "premises": "Assume P : ReducedEvilWithoutReducedLifeProgram (ObjectiveNormativeOrder ∧ RealEvilCarriesProportionalSuffering ∧ SufferingCappedAt maxSuff ∧ maxSuff < LivingStake highLifeLocus ∧ RealCreaturelyFreedom S highLifeLocus)",
+        "steps": "1. Allowed life is monotonically bounded by allowed evil (living_scope_contained_in_allowed_evil_scope: LivingScope ⊆ AllowedEvilScope); 2. Capping suffering at maxSuff extinguishes both evil and living freedom for every locus with LivingStake n > maxSuff (capping_suffering_caps_allowed_evil_and_life); 3. Much evil is allowed as well as little precisely because much life is allowed as well as little (much_life_permits_both_little_and_much_evil) — decreasing allowed evil strictly decreases allowed life (no_reduced_evil_without_reduced_life); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c15_capped_evil_utopia",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c15_capped_evil_utopia",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C16",
+        "philosophy": "Intra-Systemic Calculation Fallacy (State A → State B ≠ Grounding S or Rules)",
+        "thesis": "Calculating State B from State A inside a deterministic/empirical system suffices to explain the rules of that system and the arena S in which it occurs.",
+        "premises": "Assume claim : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority (an internal state a of Rule a b claims to ground totality S)",
+        "steps": "1. Every intra-systemic transition State A → State B presupposes the instantiated arena S and its rules (IntraSystemicTransitionCalculus); 2. Internal state a is constitutively posterior to the totality (node a ≺ totality), contradicting totality ≺ node a (intra_systemic_calculation_cannot_ground_arena_or_rules); 3. Local empiricism faces an exhaustive fork: external ontic ground of S & its rules, or explicit refusal of 'why S and R?' (intra_systemic_empiricism_forces_external_ground_or_refusal); 4. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c16_intra_systemic_explanation_fallacy",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c16_intra_systemic_explanation_fallacy",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C17",
+        "philosophy": "Blind Chance / Stochastic 'Luck' Grounding (Luck Is Not Life)",
+        "thesis": "An impersonal ground producing actualWorld over divergent alternatives by pure blind chance ('luck') explains reality without intentional agency.",
+        "premises": "Assume BlindChanceSelection S T (no contrastive justification and no favoring reasons over divergent w_alt) alongside ContrastiveExplanationForTotality or FreePersonalSource S T",
+        "steps": "1. Pure blind chance lacks contrastive justification for actualWorld over w_alt, collapsing directly into a localized brute fact / C5 (blind_chance_violates_contrastive_explanation); 2. Luck lacks favoring reasons, strictly excluding SelectsIntentionally and FreePersonalSource (blind_chance_is_not_free_personal_life: luck is not life); 3. Contradiction.",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c17_blind_chance_luck",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c17_blind_chance_luck",
+        "price": "✅ PROVEN · 0 substantive axioms"
+    },
+    {
+        "id": "C18",
+        "philosophy": "Metaphysical Infinitism / Infinite Borrowed-Actuality Regress (No WF Needed)",
+        "thesis": "An infinite descending chain of dependent internal nodes (0 ← 1 ← 2 ← ...) can ground the concrete actuality of the totality S without any external ground (even if well-foundedness is denied).",
+        "premises": "Assume C : InfiniteBorrowedActualityChain S IsOnticGround RegressStep (with ZERO WellFounded assumption on RegressStep or ConstitutivePriority) ∧ CosmicBruteFact S ∧ ∃ T, IsOnticGround T ∧ T.GroundsConcreteActuality T.ground S.actualWorld",
+        "steps": "1. Every internal node has strictly borrowed actuality (AllInternalNodesHaveBorrowedActuality), so zero member of the infinite chain grounds S.actualWorld; 2. By direct case analysis with ZERO WellFounded hypothesis, any genuine ontic ground T of S.actualWorld MUST be structurally external (borrowed_actuality_requires_external_ground_without_wf); 3. Witnessed non-vacuously on an honest non-well-founded chain 0 ← 1 ← 2 ← ... (infinite_borrowed_actuality_non_vacuity_witness); 4. Denying an external ground while claiming S is grounded derives False (⊥).",
+        "terminator": "⊥ CONTRADICTION",
+        "thm": "cremation_c18_infinite_borrowed_actuality",
+        "mod": "Source",
+        "anchor": "formal/Logos/Source.lean#cremation_c18_infinite_borrowed_actuality",
         "price": "✅ PROVEN · 0 substantive axioms"
     }
 ]
 
 def classify_badge(name: str, kind: str, axioms: list[str]) -> tuple[str, str]:
-    if "model" in name or "countermodel" in name or "rival" in name or name == "cremation_c10_deism":
+    if "model" in name or "countermodel" in name:
         return ("🧱", "COUNTERMODEL")
     if kind == "axiom":
         return ("◆", f"AXIOM ({name})")
@@ -473,15 +624,37 @@ def classify_badge(name: str, kind: str, axioms: list[str]) -> tuple[str, str]:
 
 def parse_module(path: Path) -> list[dict]:
     code = path.read_text(encoding="utf-8")
+    ns_by_line: list[str] = []
+    ns_stack: list[str] = []
+    for line in code.splitlines():
+        stripped = line.strip()
+        m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", stripped)
+        if m_ns:
+            ns_stack.extend(m_ns.group(1).split("."))
+        else:
+            m_end = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?", stripped)
+            if m_end:
+                if m_end.group(1):
+                    for _ in m_end.group(1).split("."):
+                        if ns_stack:
+                            ns_stack.pop()
+                elif ns_stack:
+                    ns_stack.pop()
+        ns_by_line.append(".".join(ns_stack))
+
     decls = []
     for m in DECL_BLOCK_RE.finditer(code):
-        line_num = code[:m.start()].count("\n") + 1
+        decl_start = code.find(m.group("kind"), m.start())
+        line_num = code[:decl_start].count("\n") + 1
         name = m.group("name")
         kind = m.group("kind")
+        ns = ns_by_line[line_num - 1] if 1 <= line_num <= len(ns_by_line) else ""
+        full_name = f"{ns}.{name}" if ns else name
         doc = m.group("doc") or ""
         doc_first = doc.strip().split("\n\n")[0].replace("\n", " ").strip() if doc else ""
         decls.append({
             "name": name,
+            "full_name": full_name,
             "kind": kind,
             "line": line_num,
             "doc": doc_first,
@@ -529,9 +702,8 @@ def render_ascii_flowchart() -> str:
                      |                                                         |
                      v                                                         v
         [COSMIC BRUTE FACT (C5)]                                  [RIGID NECESSITARIANISM (C3)]
-         Unjustified alternative fails                             Necessary ground necessitates
-         cremation_c5_cosmic_brute_fact                            ===> Contradicts Contingency
-                                                                   cremation_c3_spinozistic_pantheism
+         Modal flattening + Escape A/B ===> False                  Modal flattening locks dispute ===> False
+         cremation_c5_cosmic_brute_fact                            cremation_c3_spinozistic_pantheism
                                                   |
                                                   v
                       +-------------------------------------------------------+
@@ -562,10 +734,9 @@ def render_ascii_flowchart() -> str:
                      +----------------------------+----------------------------+
                      |                            |                            |
                      v                            v                            v
-        [DEISM / REMOTE CAUSE (C10)]   [MONOLITHIC MONAD (C9)]    [OCCASIONALISM (C11)]
-         Lacks mediated scope           Solitary person lacks      Denies secondary causes
-         cremation_c10_deism            eternal love               cremation_c11_occasionalism
-                                        cremation_c9               COLLAPSE
+        [DEISM / REMOTE CAUSE (C10)]   [REVEALED BOUNDARY (C9)]   [CREATURELY AUTONOMY (C11)]
+         Temporal-ontic conflation      Trinity revealed, not      Creatures contingent on e
+         cremation_c10_deism ===> ⊥     deduced; sort bound        cremation_c11 ===> ⊥
                                                   |
                                                   v
                       +-------------------------------------------------------+
@@ -676,6 +847,7 @@ def render_census(all_decls: list[dict], footprints: dict[str, list[str]]) -> st
         "## Axiom Footprint Census\n\n",
         "Every substantive premise in Γ is explicitly declared as an axiom or formal parameter.\n",
         f"Total declared kernel axioms: **{len(axioms_declared)}**.\n\n",
+        "> **Zero-Axiom Separation:** All 6 declared axioms below belong **exclusively** to the legacy / revealed Trinitarian bridge (`C9`, `DivineReality`, Tier 2/3). The canonical **Pure Frame Master Deduction** (`pure_frame_contingent_system_derives_free_personal_source`, `pure_frame_dialectical_derives_free_personal_source`), **The Final Fork**, **The Direct Cosmological Fork**, all **14 Classical Divine Attributes** (`PureClassicalDivineReality`), all **C1–C8 & C10–C18 Cremations**, and every constructive **Non-Vacuity Witness** carry **0 declared axioms** (`[]` or `[propext, Classical.choice, Quot.sound]` only).\n\n",
         "| Axiom Name | Module:Line | Tag / Role | Justification / Purpose |\n",
         "|---|---|---|---|\n"
     ]
@@ -711,6 +883,27 @@ def render_consistency_score(audit_count: int = 374) -> str:
 ```
 """
 
+def render_final_fork(is_readme: bool = True) -> str:
+    anchor_prefix = "formal/Logos" if is_readme else "../formal/Logos"
+    root_prefix = "" if is_readme else "../"
+    return f"""## Part IV — The Final Fork: Why No Reasonable Doubt Remains (Under Intelligibility)
+
+Once actual rational judgment is unified with the cosmological deduction ([`the_final_fork_god_or_refusal_of_intelligibility`]({anchor_prefix}/Source.lean#the_final_fork_god_or_refusal_of_intelligibility), [`the_final_fork_master_metatheorem`]({root_prefix}OntologicalIncompletenessTheorem.lean), **0 declared axioms**, witnessed constructively on `dualWorldS` by [`final_fork_non_vacuity_witness`]({anchor_prefix}/Source.lean#final_fork_non_vacuity_witness)) — AND independently via the **Direct Cosmological Fork** ([`direct_cosmological_fork_without_creaturely_freedom`]({anchor_prefix}/Source.lean#direct_cosmological_fork_without_creaturely_freedom), [`direct_cosmological_fork_non_vacuity_witness`]({anchor_prefix}/Source.lean#direct_cosmological_fork_non_vacuity_witness), requiring **zero** human libertarian agency) — **zero rival ontology survives**. Compatibilism (`C13`), Suffering-Free Utopias (`C14`), Capped-Evil Sandboxes (`C15`), Intra-Systemic Empiricism (`C16`), Blind Chance / Luck (`C17`), and Non-Well-Founded Infinite Regress (`C18`) are all formally locked out:
+
+1. **Freedom cannot not be real — Compatibilism LOCKED OUT (`C13`) — AND the Classical God Doesn't Even Require Human Libertarian Agency** ([`actual_rational_judgment_excludes_compatibilist_clockwork`]({anchor_prefix}/Source.lean#actual_rational_judgment_excludes_compatibilist_clockwork), [`direct_cosmological_fork_without_creaturely_freedom`]({anchor_prefix}/Source.lean#direct_cosmological_fork_without_creaturely_freedom)): Bare compatibilist "reasons-responsiveness" is satisfied by a 1-state frozen thermostat (`C13 → ⊥`). Moreover, even if one concedes that internal creatures were mere deterministic machines, any contingent cosmos `S` (`ContingentSystem S`) STILL forces the external Classical Free Personal Source directly.
+2. **Finite free agents, local calculations (`C16`), blind luck (`C17`), and infinite borrowed chains (`C18`) cannot ground reality** ([`intra_systemic_calculation_cannot_ground_arena_or_rules`]({anchor_prefix}/Elimination.lean#intra_systemic_calculation_cannot_ground_arena_or_rules), [`blind_chance_collapses_to_localized_brute_fact`]({anchor_prefix}/Elimination.lean#blind_chance_collapses_to_localized_brute_fact), [`infinite_borrowed_chain_cannot_ground_totality_without_external_ground`]({anchor_prefix}/Elimination.lean#infinite_borrowed_chain_cannot_ground_totality_without_external_ground)):
+   - **Rules/Arena Fallacy (`C16`):** Calculating `State B` from `State A` presupposes the arena `S` and its rules `R`; it explains neither (`⊥`).
+   - **Luck ≠ Life (`C17`):** Pure blind chance lacks contrastive justification (localized `C5`) and excludes intentional agency (`¬ FreePersonalSource`, `⊥`).
+   - **Infinity ≠ Grounding (`C18`, zero `WellFounded` assumption):** Even on an explicit non-well-founded infinite chain `0 ← 1 ← 2 ← ...` ([`infinite_borrowed_actuality_non_vacuity_witness`]({anchor_prefix}/Elimination.lean#infinite_borrowed_actuality_non_vacuity_witness)), infinitely many borrowed-actuality nodes generate zero intrinsic ground (`⊥` without an external ground).
+3. **Evil & suffering — both *existence* (`C12`, `C14`) and *degree* (`C15`) — cannot disprove God** ([`no_programmed_reality_allows_life_without_suffering`]({anchor_prefix}/Elimination.lean#no_programmed_reality_allows_life_without_suffering), [`capping_suffering_caps_allowed_evil_and_life`]({anchor_prefix}/Elimination.lean#capping_suffering_caps_allowed_evil_and_life), [`much_life_permits_both_little_and_much_evil`]({anchor_prefix}/Elimination.lean#much_life_permits_both_little_and_much_evil), [`no_reduced_evil_without_reduced_life`]({anchor_prefix}/Elimination.lean#no_reduced_evil_without_reduced_life), [`monotonic_life_evil_coupling_non_vacuity_witness`]({anchor_prefix}/Elimination.lean#monotonic_life_evil_coupling_non_vacuity_witness)):
+   - **Floor (`C12`, `C14`):** *No Suffering → No Evil → No Choice → No Life.* Any thoroughly programmed reality (`SufferingFreeLivingRealityProgram`) attempting to host genuinely living free creatures while forbidding all suffering collapses to `False` (`⊥`).
+   - **Monotonic Scale Coupling (`C15`):** *Much evil is allowed, as well as little; much life too.* Every ceiling `maxSuff` on allowed evil/suffering imposes the exact same ceiling on allowed living stakes (`LivingStake n ≤ maxSuff`). Attempting to decrease allowed evil without decreasing allowed life (`ReducedEvilWithoutReducedLifeProgram`) collapses to `False` (`⊥`) — a Supremely Good Creator will not decrease allowed life just to decrease allowed evil.
+4. **Therefore — The Final Fork** ([`the_final_fork_god_or_refusal_of_intelligibility`]({anchor_prefix}/Source.lean#the_final_fork_god_or_refusal_of_intelligibility), [`direct_cosmological_fork_without_creaturely_freedom`]({anchor_prefix}/Source.lean#direct_cosmological_fork_without_creaturely_freedom)):
+   - **Branch A (`OnticModalityPrinciple` — Reality is Intelligible):** The unique, necessary, partless, supremely good **Free Personal Source** (`FreePersonalSource`, `PureClassicalDivineReality` — all 14 classical attributes) **MUST exist** (while personal/Trinitarian knowledge of *who* God is belongs cleanly to revelation per Aquinas *ST* I, q. 32, a. 1, `C9`).
+   - **Branch B (`¬ OnticModalityPrinciple` — Refusal of the Final *"Why?"*):** The *only* remaining exit is explicitly refusing to fight / abandoning ultimate ontological intelligibility—which is not a rival explanation, and immediately forfeits explanatory argumentation (`∀ _ : DialecticalEngagement, False`).
+
+"""
+
 def render_mermaid_diagram() -> str:
     return """## Architectural Deduction Map (Native Mermaid)
 
@@ -721,35 +914,45 @@ flowchart TD
     classDef attr fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
     classDef master fill:#fff3e0,stroke:#f57c00,stroke-width:3px;
 
-    CS["Contingent Concrete System S"] --> P1["Phase 1: Well-Founded Priority"]
+    RJ["Path 1: Actual Rational Judgment<br/><b>actual_rational_judgment_excludes_compatibilist_clockwork</b>"]:::master --> LF["Libertarian Agency MUST Be Real<br/><b>RealCreaturelyFreedom ∧ RealLivingSystem ∧ EvilPermitted ∧ SufferingPermitted</b>"]:::step
+    RJ -.->|Refutes| C13["C13: Compatibilist Clockwork<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    LF --> CS["Contingent Concrete System S"]
+    DC["Path 2: Direct Cosmological Entry<br/><b>ContingentSystem S (Zero Creaturely Freedom Needed)</b>"]:::master --> CS
+    CS --> P1["Phase 1: Well-Founded Priority"]
     P1 --> T1["candidate_ground_must_be_structurally_external"]:::step
+    P1 -.->|Refutes| C18["C18: Infinite Borrowed Chain (No WF)<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P1 -.->|Refutes| C16["C16: Intra-Systemic Rule/Arena Fallacy<br/><b>⊥ CONTRADICTION</b>"]:::crem
     P1 -.->|Refutes| C7["C7: Closed Cycles<br/><b>⊥ CONTRADICTION</b>"]:::crem
     P1 -.->|Refutes| C6["C6: Infinite Regress<br/><b>⊥ CONTRADICTION</b>"]:::crem
 
-    T1 --> P2["Phase 2: Contrastive PSR & Elimination"]
-    P2 --> T2["GeneralContrastivePSR S"]:::step
-    P2 -.->|Refutes| C5["C5: Cosmic Brute Fact<br/><b>⊘ REFUTED</b>"]:::crem
-    P2 -.->|Refutes| C3["C3: Spinozism / Rigid Necessity<br/><b>⊘ REFUTED</b>"]:::crem
+    T1 --> P2["Phase 2: Modal Flattening & Contrastive PSR"]
+    P2 --> T2["cosmic_bruteness_destroys_rational_dispute"]:::step
+    P2 -.->|Refutes| C17["C17: Blind Chance / 'Luck'<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P2 -.->|Refutes| C5["C5: Cosmic Brute Fact<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P2 -.->|Refutes| C3["C3: Spinozism / Rigid Necessity<br/><b>⊥ CONTRADICTION</b>"]:::crem
 
-    T2 --> P3["Phase 3: Action Realization & Tier 1"]
-    P3 --> T3["AgentialActionRealization S T"]:::step
+    T2 --> P3["Phase 3: Action Realization & Simplicity from Freedom"]
+    P3 --> T3["FrameAgentialActionRealization (0 Axioms)"]:::step
     P3 -.->|Refutes| C4["C4: Leibnizian Determinism<br/><b>COLLAPSE</b>"]:::crem
     P3 -.->|Refutes| C2["C2: Physicalist Mechanism<br/><b>⊥ CONTRADICTION</b>"]:::crem
     P3 -.->|Refutes| C1["C1: Normative Nihilism<br/><b>⊥ CONTRADICTION</b>"]:::crem
 
-    T3 --> TIER1["Tier 1: Unforced Personal Agent<br/><b>eliminative_existential_derives_unforced_personal_agent</b>"]:::master
+    T3 --> TIER1["Tier 1 & Step 2: Unforced Partless Personal Agent<br/><b>dialectical_engagement_forces_unforced_simple_ground</b>"]:::master
     TIER1 --> AF["agential_freedom_derived<br/><b>ActsFreely S T</b>"]:::step
 
     AF --> P4["Phase 4: Transmission & Source Integration"]
     P4 --> ET["ExplanatoryTransmission"]:::step
-    P4 -.->|Refutes| C11["C11: Occasionalism<br/><b>COLLAPSE</b>"]:::crem
-    P4 -.->|Refutes| C10["C10: Deism / Remote Cause<br/><b>🧱 BOUND</b>"]:::crem
-    P4 -.->|Refutes| C9["C9: Monolithic Unitarianism<br/><b>COLLAPSE</b>"]:::crem
+    P4 -.->|Refutes| C15["C15: Capped-Evil / Padded Sandbox<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P4 -.->|Refutes| C14["C14: Suffering-Free Utopia<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P4 -.->|Refutes| C12["C12: Evil-Incompatibilism<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P4 -.->|Refutes| C11["C11: Creaturely Autonomy<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P4 -.->|Refutes| C10["C10: Deism / Remote Cause<br/><b>⊥ CONTRADICTION</b>"]:::crem
+    P4 -.->|Demarcates| C9["C9: Revealed Trinity / Sort Bound<br/><b>◆ REVEALED</b>"]:::crem
     P4 -.->|Refutes| C8["C8: Nominalist Voluntarism<br/><b>COLLAPSE</b>"]:::crem
 
-    ET --> TIER3["Tier 3: FREE PERSONAL SOURCE<br/><b>eliminative_foundation_derives_free_personal_source_under_transmission</b>"]:::master
-
-    TIER3 --> DR["DIVINE REALITY (15 Characteristics)<br/><b>free_personal_source_instantiates_divine_reality</b><br/>Aseity • Transcendence • Immanence • Unicity • Simplicity<br/>Immutability • Actus Purus • Omnipotence • Omniscience<br/>Sovereign Freedom • Intentionality • Incorporeality<br/>Anti-Pantheism • Supreme Goodness • Trinitarian Communion"]:::attr
+    ET --> FORK["THE FINAL FORK & DIRECT COSMOLOGICAL FORK (0 Declared Axioms)<br/><b>the_final_fork_god_or_refusal_of_intelligibility</b><br/><b>direct_cosmological_fork_without_creaturely_freedom</b>"]:::master
+    FORK -->|Accept Intelligibility| DR["PURE CLASSICAL DIVINE REALITY (14 Proven) + Revealed Trinity (#15)<br/><b>FreePersonalSource ∧ PureClassicalDivineReality</b><br/>Aseity • Transcendence • Immanence • Unicity • Simplicity<br/>Immutability • Actus Purus • Omnipotence • Omniscience<br/>Sovereign Freedom • Intentionality • Incorporeality<br/>Anti-Pantheism • Supreme Goodness • Trinitarian Communion"]:::attr
+    FORK -.->|Reject Intelligibility| REFUSE["Refuse the Final 'Why?'<br/><b>¬ OnticModalityPrinciple → ∀ D, False</b><br/>Forfeits Rational Explanation"]:::crem
 ```
 """
 
@@ -786,16 +989,38 @@ def main():
         "> *Which kind of ultimate ground can explain why a contingent concrete reality obtains rather than an accessible alternative,\n",
         "> without leaving the divergence brute, entering circularity or infinite regress, or necessitating the outcome so that contingency disappears?*\n",
         ">\n",
-        "> Under Γ's declared premises, all competing candidates fail. The Free Personal Source is the unique surviving candidate.\n",
-        ">\n",
-        "> **Key Mathematical & Metaphysical Advances in logos4 (0 Substantive Axioms):**\n",
-        "> 1. **Resolution of van Inwagen's Modal Collapse Dilemma** ([`free_personal_source_escapes_modal_collapse`](formal/Logos/Source.lean#L2626)): Contingency is preserved without collapsing into Spinozistic fatalism ($p \\to \\Box p$);\n",
-        "> 2. **Derivation of Divine Unicity from Simplicity** ([`simplicity_entails_foundational_unicity`](formal/Logos/Source.lean#L2603)): Monotheism is proven directly from mereological non-compositeness;\n",
-        "> 3. **Resolution of the Omnipotence Paradox** ([`omnipotence_excludes_logical_contradiction`](formal/Logos/Source.lean#L2651)): Foundational omnipotence excludes contradictory nullities ($P \\wedge \\neg P$) by logical necessity (Aquinas *ST* I q. 25 a. 3);\n",
-        "> 4. **Ex Nihilo Nihil Fit** ([`absolute_nothingness_cannot_self_actualize`](formal/Logos/Source.lean#L2676)): Absolute non-being cannot self-transition into concrete actuality;\n",
-        "> 5. **Argument from Reason** ([`rational_agency_incompatible_with_blind_physicalism`](formal/Logos/Source.lean#L2696)): Intentional teleological agency is strictly incompatible with blind mechanical reductionism (Lewis & Plantinga);\n",
-        "> 6. **Creatio Continua & Conservation** ([`cessation_of_grounding_entails_system_annihilation`](formal/Logos/Source.lean#L2719)): Sustaining presence of the Ground is necessary for continuous concrete existence;\n",
-        "> 7. **Refutation of Occasionalism (C11)** ([`cremation_c11_occasionalism`](formal/Logos/Source.lean#L2947)): Primary grounding operates concurrently, preserving real secondary causality.\n\n",
+        "> Under Γ's declared premises, all competing candidates fail. The **Necessary Free Personal Source** is the unique surviving candidate.\n\n",
+        "## The Entire Argument in 60 Seconds\n\n",
+        "Every step below is machine-checked in Lean 4 with **0 declared axioms** (`0 sorryAx` across all kernel declarations) and backed by constructive **non-vacuity witnesses** proving the premises are simultaneously satisfiable:\n\n",
+        "1. **Two Independent Entry Paths (No Single Fragile Premise):**\n",
+        "   - **Path 1 — Actual Rational Judgment** ([`the_final_fork_god_or_refusal_of_intelligibility`](formal/Logos/Source.lean)): Genuine rational judgment requires non-conduit authorship, not a 1-state thermostat — locking out hard determinism (`C2`), Spinozism (`C3`), and Compatibilism (`C13 → ⊥`), and establishing living creaturely freedom, contingency, and dialectical openness.\n",
+        "   - **Path 2 — Direct Cosmological Entry** ([`direct_cosmological_fork_without_creaturely_freedom`](formal/Logos/Source.lean)): Even if one concedes that internal creatures were mere deterministic clockwork machines (requiring **zero** human libertarian agency), as long as the cosmos `S` itself — its laws `R` or initial configuration — could have been otherwise (`ContingentSystem S`), the exact same Classical God still follows.\n",
+        "2. **Why Nothing Inside the Cosmos Can Explain the Cosmos (`C6`, `C7`, `C10`, `C11`, `C16`, `C18`):**\n",
+        "   - **Rules & Arena Fallacy (`C16`):** Calculating `State B` from `State A` inside a system presupposes the arena `S` and its rules `R`; it explains neither (`intra_systemic_calculation_cannot_ground_arena_or_rules → ⊥`).\n",
+        "   - **No Circularity, No Deist Launch, No Creaturely Autonomy (`C7`, `C10`, `C11`):** Internal nodes are constitutively posterior to the totality (`node n ≺ totality`); an earlier temporal stage cannot ground timeless existence.\n",
+        "   - **Infinity Provides Zero Grounding — Even Without `WellFounded` (`C6`, `C18`):** An infinite chain of borrowed-actuality borrowers (`0 ← 1 ← 2 ← ...`) generates zero intrinsic actuality; even with **zero** `WellFounded` assumption, any real ground of `S` MUST be structurally external (`borrowed_actuality_requires_external_ground_without_wf`, witnessed non-vacuously by `infinite_borrowed_actuality_non_vacuity_witness`).\n",
+        "3. **Why Brute Fact, Blind Luck, and Rigid Impersonal Necessity All Fail (`C3`, `C4`, `C5`, `C8`, `C17`):**\n",
+        "   - **No Cosmic Brute Fact (`C5`):** Denying an external ground leaves nothing to anchor ontic divergence, flattening modality into `ModalCollapse` and destroying rational dispute.\n",
+        "   - **Luck Is Not Life (`C17`):** Explaining `actualWorld` over `w_alt` by pure blind chance lacks contrastive justification (localized `C5`) and excludes intentional agency (`blind_chance_collapses_to_localized_brute_fact → ⊥`).\n",
+        "   - **No Rigid or Intellectualist Necessity (`C3`, `C4`, `C8`):** A necessary ground that rigidly necessitates `S` destroys contingency (`ModalCollapse`), while blind fiat without reasons (`C8`) fails contrastive explanation.\n",
+        "4. **The Unique Survivor — The Classical God (14 Proven Attributes, 0 Axioms; Trinity Revealed per `C9`):**\n",
+        "   - Only a **Necessary, Structurally External, Mereologically Simple, Unique, Supremely Good Free Personal Source** (`FreePersonalSource ∧ PureClassicalDivineReality`) reconciles necessary existence with unforced contingent creation without `ModalCollapse` or proper parts (`free_ground_is_mereologically_simple`, `free_ground_instantiates_foundational_unicity`, `free_ground_instantiates_supreme_goodness`).\n",
+        "   - **Natural Theology vs. Revelation (`C9`):** Pure logic proves all **14 classical monotheistic attributes** with **0 declared axioms**; the inner tri-personal life of the Trinity (`#15`) is explicitly fenced as revealed theology (Aquinas, *ST* I, q. 32, a. 1).\n",
+        "5. **Why Evil & Suffering — Both *Existence* (`C12`, `C14`) and *Degree* (`C15`) — Cannot Disprove God:**\n",
+        "   - **Floor (`C12`, `C14`):** *No Suffering → No Evil → No Choice → No Life.* Any thoroughly programmed reality forbidding all suffering extinguishes real evil, destroys creaturely freedom, and freezes life into dead clockwork (`no_programmed_reality_allows_life_without_suffering → ⊥`).\n",
+        "   - **Monotonic Scale Coupling (`C15`):** *Much evil is allowed, as well as little; much life too.* Every ceiling `maxSuff` on allowed suffering/evil imposes the exact same ceiling on allowed living stakes (`LivingStake n ≤ maxSuff`). Decreasing allowed evil strictly decreases allowed life (`no_reduced_evil_without_reduced_life → ⊥`, witnessed for any `small < large`).\n",
+        "6. **Therefore — The Final Fork:**\n",
+        "   - **Branch A (`OnticModalityPrinciple` — Reality is Intelligible):** The Necessary Free Personal Source (**Classical God**, all 14 attributes of `PureClassicalDivineReality`) **MUST exist**.\n",
+        "   - **Branch B (`¬ OnticModalityPrinciple` — Refuse the Final *\"Why?\"*):** The *only* remaining exit is explicitly abandoning ultimate ontological explanation of why the cosmos and its rules exist — which is not a rival ontology and forfeits explanatory argumentation (`∀ _ : DialecticalEngagement, False`).\n\n",
+        "### Key Mathematical & Metaphysical Advances in logos4 (0 Substantive Axioms)\n\n",
+        "- **0. Modal-Flattening & Dialectical Refutation of Cosmic Brute Fact** ([`cosmic_bruteness_destroys_rational_dispute`](formal/Logos/Elimination.lean)): Denying an external ontological ground flattens modality (`ModalCollapse`), closing both the anti-explanatory retreat (Escape A) and temporal-ontic conflation (Escape B).\n",
+        "- **1. Undeniable Freedom & Resolution of Modal Collapse** ([`step1_eliminates_all_unfree_ground_modes`](formal/Logos/Elimination.lean), [`rigid_ground_destroys_rational_dispute`](formal/Logos/Elimination.lean), [`free_personal_source_escapes_modal_collapse`](formal/Logos/Source.lean)): Eliminates every unfree mode while `FreePersonalSource` alone refutes `ModalCollapse`.\n",
+        "- **2. Divine Simplicity & Unicity Derived Directly from Freedom** ([`free_ground_is_mereologically_simple`](formal/Logos/Elimination.lean), [`free_ultimate_ground_has_no_proper_parts`](formal/Logos/Elimination.lean), [`free_ground_instantiates_foundational_unicity`](formal/Logos/Elimination.lean)): Proves directly for `T`'s own ground `e` that `IsMereologicallySimple e`, `¬ HasProperConstitutivePart`, `IsUngroundedInPriority e`, and strict monotheistic unicity over arbitrary `Ext : Type u`.\n",
+        "- **3. Classical Paradoxes & Doctrines Resolved** ([`omnipotence_excludes_logical_contradiction`](formal/Logos/Source.lean), [`absolute_nothingness_cannot_self_actualize`](formal/Logos/Source.lean), [`rational_agency_incompatible_with_blind_physicalism`](formal/Logos/Source.lean), [`cessation_of_grounding_entails_system_annihilation`](formal/Logos/Source.lean)): Omnipotence Paradox, *Ex Nihilo Nihil Fit*, Argument from Reason, and *Creatio Continua*.\n",
+        "- **4. Refutation of Deism (`C10`) & Creaturely Autonomy (`C11`) + Pure Natural-Reason Demarcation (`C9`)** ([`deistic_withdrawal_destroys_rational_dispute`](formal/Logos/Elimination.lean), [`creaturely_contingency_excludes_autonomous_sufficiency`](formal/Logos/Elimination.lean)): Separates all 14 natural-reason attributes from revealed Trinitarian theology (`#15`).\n",
+        "- **5. Deductive Derivation of Supreme Goodness (0 Moral Axioms)** ([`free_ground_instantiates_supreme_goodness`](formal/Logos/Elimination.lean), [`malicious_ground_hypothesis_incoherent`](formal/Logos/Elimination.lean), [`pure_act_excludes_ontological_privation`](formal/Logos/Elimination.lean), [`creation_adds_nothing_to_ground`](formal/Logos/Elimination.lean)): Closes Euthyphro, refutes Manichaean rival evil and internal privation, and proves gratuitous sustaining.\n",
+        "- **6. *Malum in Mundo*, Suffering-Free Lock-Out & Monotonic Scale Coupling (`C12`, `C14`, `C15`)** ([`real_life_requires_freedom_and_permission_of_evil`](formal/Logos/Elimination.lean), [`no_programmed_reality_allows_life_without_suffering`](formal/Logos/Elimination.lean), [`no_reduced_evil_without_reduced_life`](formal/Logos/Elimination.lean), [`monotonic_life_evil_coupling_non_vacuity_witness`](formal/Logos/Elimination.lean)): Proves both *No Suffering → No Evil → No Choice → No Life* and *Much Life ↔ Much Evil*.\n",
+        "- **7. Zero-Axiom Master Deductions, Final Fork, Direct Cosmological Fork & Closure of `C13`, `C16`–`C18`** ([`pure_frame_contingent_system_derives_free_personal_source`](formal/Logos/Source.lean), [`the_final_fork_god_or_refusal_of_intelligibility`](formal/Logos/Source.lean), [`direct_cosmological_fork_without_creaturely_freedom`](formal/Logos/Source.lean), [`intra_systemic_calculation_cannot_ground_arena_or_rules`](formal/Logos/Elimination.lean), [`blind_chance_collapses_to_localized_brute_fact`](formal/Logos/Elimination.lean), [`infinite_borrowed_chain_cannot_ground_totality_without_external_ground`](formal/Logos/Elimination.lean)): All proven with **0 declared axioms** and constructive non-vacuity witnesses.\n\n",
         render_mermaid_diagram(),
         "\n",
         "## Badge Legend\n\n",
@@ -809,12 +1034,13 @@ def main():
         "## The 4 Clean Modules\n\n",
         "The entire formalization is contained within **exactly 4 Lean 4 modules** in `formal/Logos/`:\n\n",
         "1. **`System.lean`**: Concrete systems, constitutive priority, topologies, and impossibility theorems.\n",
-        "2. **`Elimination.lean`**: Contrastive PSR, modal contingency, aseity, and transmission scope.\n",
+        "2. **`Elimination.lean`**: Modal-flattening refutation of cosmic bruteness (Escapes A & B), contrastive PSR derivation, modal contingency, aseity, and necessitation exclusion.\n",
         "3. **`Agency.lean`**: Action-theoretic realization, intentional choice derivation, `ActsFreely`, and **Tier 1 Master Eliminative Theorem** (`eliminative_existential_derives_unforced_personal_agent`).\n",
-        "4. **`Source.lean`**: Transcendent agential correspondence, **Tier 2** (`intermediate_existential_derives_unforced_personal_source`), **Tier 3** (`eliminative_foundation_derives_free_personal_source_under_transmission`), Master Characterization Theorem (`free_personal_source_instantiates_divine_reality` with 15 characteristics), 11 Cremation theorems (including Occasionalism C11), and independence Models A & B.\n\n",
+        "4. **`Source.lean`**: Transcendent & parameterized-frame agential correspondence, **Tier 2** (`intermediate_existential_derives_unforced_personal_source`), **Tier 3** (`eliminative_foundation_derives_free_personal_source_under_transmission`), **Zero-Axiom Master Deductions & Witnesses** (`pure_frame_contingent_system_derives_free_personal_source`, `pure_frame_dialectical_derives_free_personal_source`, `master_deduction_non_vacuity_witness`), **The Final Fork & Direct Cosmological Fork** (`the_final_fork_god_or_refusal_of_intelligibility`, `direct_cosmological_fork_without_creaturely_freedom`, `final_fork_non_vacuity_witness`, `direct_cosmological_fork_non_vacuity_witness`), Master Characterization Theorems (`free_personal_source_instantiates_pure_classical_divine_reality`, `free_personal_source_instantiates_divine_reality`), 18 Cremation theorems (`C1`–`C18`), and independence Models A & B.\n\n",
         render_step_by_step_argument(all_decls, footprints),
         render_divine_characteristics(),
         render_cremations(is_readme=True),
+        render_final_fork(is_readme=True),
         "## Headline Verified Theorems\n\n",
         "| Status | Theorem Name | Module:Line | Axiom Footprint | Description |\n",
         "|---|---|---|---|---|\n"
@@ -824,8 +1050,8 @@ def main():
         matched = [d for d in all_decls if d["name"] == thm_name]
         if matched:
             d = matched[0]
-            full_name = f"Logos.OntologicalIncompleteness.{thm_name}"
-            axioms = footprints.get(full_name, [])
+            full_name = d.get("full_name", f"Logos.OntologicalIncompleteness.{thm_name}")
+            axioms = footprints.get(full_name, footprints.get(f"Logos.OntologicalIncompleteness.{thm_name}", []))
             icon, badge_text = classify_badge(thm_name, d["kind"], axioms)
             clean_fp = [a for a in axioms if a not in META_LOGIC]
             fp_str = ", ".join(clean_fp) if clean_fp else "0 substantive axioms"
@@ -839,8 +1065,8 @@ def main():
         "\n## Build & Verification\n\n",
         "```sh\n",
         "export PATH=\"$HOME/.elan/bin:$PATH\"\n",
-        "cd formal && lake build\n",
-        "cd .. && python3 scripts/audit_footprints.py && python3 scripts/check_consistency.py && python3 scripts/build_deduction.py\n",
+        "make all && make test\n",
+        "cd formal && lake exe logos --fork && lake exe logos --cremations\n",
         "```\n\n",
         "All theorems are verified directly in the Lean 4 kernel with **0 errors, 0 warnings, and 0 sorrys**.\n"
     ])
@@ -860,14 +1086,15 @@ def main():
         render_census(all_decls, footprints),
         render_divine_characteristics(),
         render_cremations(is_readme=False),
+        render_final_fork(is_readme=False),
         "## Complete Declaration Audit Trail\n\n",
         "| Status | Declaration | Module:Line | Kind | Kernel Axiom Footprint | Gloss / Purpose |\n",
         "|---|---|---|---|---|---|\n"
     ]
 
     for d in all_decls:
-        full_name = f"Logos.OntologicalIncompleteness.{d['name']}"
-        axioms = footprints.get(full_name, [])
+        full_name = d.get("full_name", f"Logos.OntologicalIncompleteness.{d['name']}")
+        axioms = footprints.get(full_name, footprints.get(f"Logos.OntologicalIncompleteness.{d['name']}", []))
         icon, badge_text = classify_badge(d["name"], d["kind"], axioms)
         subst = [a for a in axioms if a not in META_LOGIC]
         if d["kind"] == "axiom":

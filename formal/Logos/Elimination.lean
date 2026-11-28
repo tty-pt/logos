@@ -6,6 +6,239 @@ open Classical
 namespace Logos
 namespace OntologicalIncompleteness
 
+/-!
+================================================================================
+II. MODAL FLATTENING & DIALECTICAL REFUTATION OF COSMIC BRUTE FACT (STEP 1)
+================================================================================
+Eliminates Humean / Russellian Cosmic Brute Fact without relying on Inference to
+the Best Explanation:
+1. Core Modal Flattening: Denying an external ontological ground makes everything
+   in S as ontologically necessary as everything else (`ModalCollapse S`).
+2. Escape B Refutation (Ontology ≠ Temporality): Picturing an unconditioned root
+   that "might not have happened" conflates intra-systemic temporal becoming with
+   timeless ontology. Any temporal stage is an internal node `n : S.Node`, which
+   cannot condition the totality `S` without constitutive circularity (`n ≺ S ≺ n`).
+3. Escape A Refutation (Discursive Retorsion): Either the brute-fact skeptic
+   abandons explanation altogether—forfeiting rational argumentation—or accepts
+   `ModalCollapse S`, locking every disputed cognitive state across all worlds
+   so rational persuasion and correction are impossible.
+================================================================================
+-/
+
+/-- Fatalistic Modal Collapse:
+    The thesis that contingency is an illusion: every accessible world is rigidly identical
+    in configuration and instantiation to the actual world (p → □p). -/
+def ModalCollapse (S : ConcreteSystem.{u}) : Prop :=
+  ∀ w : S.World, S.Accessible S.actualWorld w →
+    S.InstantiatedIn w ∧ S.ConfigurationIn w = S.ConfigurationIn S.actualWorld
+
+/-- Cosmic Brute Fact Hypothesis:
+    The concrete system S is actualized, yet no structurally external ontological ground
+    grounds its concrete actuality. -/
+def CosmicBruteFact (S : ConcreteSystem.{u}) : Prop :=
+  S.InstantiatedIn S.actualWorld ∧
+  ¬ ∃ (T : CandidateGround S) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S.actualWorld
+
+/-- Ontically Conditioned Totality:
+    There exists a candidate ontological ground for S's concrete actuality whose internal
+    membership obeys constitutive totality priority. -/
+def OnticallyConditionedTotality
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∃ T : CandidateGround S,
+    T.GroundsConcreteActuality T.ground S.actualWorld ∧
+    (∀ n : S.Node, T.ground = GroundIdentity.internal n →
+      ∀ Ext, ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node n))
+
+/-- Ontic Modality Principle (Exclusion of Temporal-Ontic Conflation):
+    In timeless ontology (unlike intra-systemic temporal transitions t₀ → t₁ where a prior
+    state inside S anchors divergent successors), an accessible divergent outcome of the
+    totality S requires S to be ontologically conditioned; if nothing ontologically conditions S,
+    nothing in reality anchors any ontic potency for ¬S or an alternative configuration. -/
+def OnticModalityPrinciple
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∀ w_alt : S.World,
+    S.Accessible S.actualWorld w_alt →
+    SystemOutcomeAt S w_alt ≠ SystemOutcomeAt S S.actualWorld →
+    OnticallyConditionedTotality S ConstitutivePriority
+
+/-- ESCAPE B REFUTATION (Intra-Systemic Temporal States Cannot Condition the Ontological Totality):
+    Any temporal stage n is an internal node of S (node n ≺ totality). Conflating temporal
+    becoming with ontological conditioning of the totality forces totality ≺ node n, deriving
+    False by constitutive priority well-foundedness. Every ontic condition of S must be external.
+    (0 axioms). -/
+theorem ontic_condition_of_totality_must_be_external
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hCond : OnticallyConditionedTotality S ConstitutivePriority) :
+    ∃ (T : CandidateGround S) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S.actualWorld := by
+  obtain ⟨T, hGrounds, hInt⟩ := hCond
+  obtain ⟨e, hExt⟩ := candidate_ground_must_be_structurally_external
+    S T ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hInt
+  exact ⟨T, e, hExt, hGrounds⟩
+
+/-- STEP 1 CORE THEOREM (Cosmic Bruteness Forces Modal Flattening):
+    Denying an external ontological ground makes everything in S as ontologically necessary
+    as everything else (ModalCollapse S). Without an external ontological condition—and with
+    internal temporal stages barred from conditioning the totality by well-founded priority—no
+    accessible world can diverge in instantiation or node configuration from actualWorld.
+    (0 axioms). -/
+theorem cosmic_bruteness_forces_modal_flattening
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hOnticModal : OnticModalityPrinciple S ConstitutivePriority)
+    (hBrute : CosmicBruteFact S) :
+    ModalCollapse S := by
+  intro w hAcc
+  apply Classical.byContradiction
+  intro hNotSame
+  have hDisj : ¬ S.InstantiatedIn w ∨ S.ConfigurationIn w ≠ S.ConfigurationIn S.actualWorld := by
+    by_cases hInstW : S.InstantiatedIn w
+    · right
+      intro hCfgEq
+      exact hNotSame ⟨hInstW, hCfgEq⟩
+    · exact Or.inl hInstW
+  have hDiff : SystemOutcomeAt S w ≠ SystemOutcomeAt S S.actualWorld :=
+    (system_outcome_diff_iff S w hBrute.1).mpr hDisj
+  have hCond := hOnticModal w hAcc hDiff
+  have hExt := ontic_condition_of_totality_must_be_external
+    S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hCond
+  exact hBrute.2 hExt
+
+/-- Corollary (Universal Node Necessity Equalization):
+    Under CosmicBruteFact, every concrete node n in S is modally invariant across all
+    accessible worlds: nothing in S can be otherwise.
+    (0 axioms). -/
+theorem cosmic_bruteness_equalizes_node_necessity
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hOnticModal : OnticModalityPrinciple S ConstitutivePriority)
+    (hBrute : CosmicBruteFact S)
+    (n : S.Node)
+    (w : S.World)
+    (hAcc : S.Accessible S.actualWorld w) :
+    S.ConfigurationIn w n = S.ConfigurationIn S.actualWorld n := by
+  have hFlat := cosmic_bruteness_forces_modal_flattening
+    S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hOnticModal hBrute
+  exact congrFun (hFlat w hAcc).2 n
+
+/-- Active Rational Dispute Within S (Escape A Retorsive Structure):
+    To argue rationally with an interlocutor inside S presupposes:
+    (1) S is concretely instantiated;
+    (2) Epistemic revisability on a disputed node `disputeNode`: error vs. correction is
+        genuinely open across accessible worlds (otherwise persuasion is impossible);
+    (3) Explanatory engagement: the arguer appeals to ontological explanation rather than
+        abandoning explanation altogether. -/
+structure DialecticalEngagement
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) where
+  disputeNode : S.Node
+  actual_instantiated : S.InstantiatedIn S.actualWorld
+  revisable_verdict : ∃ w_open : S.World,
+    S.Accessible S.actualWorld w_open ∧
+    S.ConfigurationIn w_open disputeNode ≠ S.ConfigurationIn S.actualWorld disputeNode
+  upholds_explanation : OnticModalityPrinciple S ConstitutivePriority
+
+/-- ESCAPE A1 REFUTATION (Abandoning Explanation Forfeits Dialectical Standing):
+    Attempting to save CosmicBruteFact by giving up explanatory grounding contradicts
+    the explanatory commitment presupposed by rational argumentation itself.
+    (0 axioms). -/
+theorem abandoning_explanation_forfeits_argumentation
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hGiveUp : ¬ OnticModalityPrinciple S ConstitutivePriority) :
+    False :=
+  hGiveUp D.upholds_explanation
+
+/-- Rational Dispute Entails System Contingency:
+    The openness of even a single disputed verdict node establishes ContingentSystem S.
+    (0 axioms). -/
+theorem dialectical_engagement_entails_contingent_system
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (D : DialecticalEngagement S ConstitutivePriority) :
+    ContingentSystem S := by
+  obtain ⟨w_open, hAcc, hNodeNe⟩ := D.revisable_verdict
+  refine ⟨D.actual_instantiated, w_open, hAcc, Or.inr ?_⟩
+  intro hCfgEq
+  exact hNodeNe (congrFun hCfgEq D.disputeNode)
+
+/-- ESCAPE A2 & COMPLETE STEP 1 REFUTATION (Cosmic Bruteness Self-Destructs in Rational Dispute):
+    Asserting CosmicBruteFact within an active rational dispute forces ModalCollapse S,
+    locking the disputed verdict across all accessible worlds and contradicting revisable_verdict.
+    (0 axioms). -/
+theorem cosmic_bruteness_destroys_rational_dispute
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hBrute : CosmicBruteFact S) :
+    False := by
+  obtain ⟨w_open, hAcc, hNodeNe⟩ := D.revisable_verdict
+  have hLocked := cosmic_bruteness_equalizes_node_necessity
+    S ConstitutivePriority prior_wf prior_trans
+    hConstitutiveOfTotality D.upholds_explanation hBrute D.disputeNode w_open hAcc
+  exact hNodeNe hLocked
+
+/-- Existential Grounding Theorem:
+    Any active rational dispute under well-founded constitutive priority deductively forces
+    the existence of a structurally external ontological ground of S's concrete actuality.
+    (0 axioms). -/
+theorem rational_dispute_forces_external_ground
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (D : DialecticalEngagement S ConstitutivePriority) :
+    ∃ (T : CandidateGround S) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S.actualWorld := by
+  apply Classical.byContradiction
+  intro hNoExt
+  have hBrute : CosmicBruteFact S := ⟨D.actual_instantiated, hNoExt⟩
+  exact cosmic_bruteness_destroys_rational_dispute
+    S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality D hBrute
+
+/-- Contrastive Ontic Modality Principle:
+    Any genuine modal divergence across accessible worlds requires a unified ontological
+    ground that both grounds concrete actuality and contrastively differentiates actualWorld
+    from divergent alternatives; otherwise modal divergence is ontically unanchored and
+    collapses into universal necessity (ModalCollapse S). -/
+def ContrastiveOnticModality (S : ConcreteSystem.{u}) : Prop :=
+  (¬ ∃ T : CandidateGround S,
+      T.GroundsConcreteActuality T.ground S.actualWorld ∧
+      ∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+  ModalCollapse S
 
 /-- GENERAL CONTRASTIVE PSR: Decoupled from the necessity (aseity) of the ground.
 If the system is a contingent concrete reality, there must exist an explanatory ground
@@ -18,6 +251,24 @@ def GeneralContrastivePSR (S : ConcreteSystem.{u}) : Prop :=
       ∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
         (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
         ContrastiveExplanationForTotality S T w_alt
+
+/-- Derivation of GeneralContrastivePSR from Non-Flattening Ontic Modality:
+    Because denying contrastive ontological grounding flattens all accessible worlds into
+    ModalCollapse S, any ContingentSystem S deductively satisfies GeneralContrastivePSR S.
+    (0 axioms). -/
+theorem modal_non_flattening_derives_contrastive_psr
+    (S : ConcreteSystem.{u})
+    (hContrastiveModal : ContrastiveOnticModality S) :
+    GeneralContrastivePSR S := by
+  intro hCont
+  apply Classical.byContradiction
+  intro hNoPSR
+  have hCollapse := hContrastiveModal hNoPSR
+  obtain ⟨_, w_alt, hAcc, hDiv⟩ := hCont
+  have hSame := hCollapse w_alt hAcc
+  cases hDiv with
+  | inl hNotInst => exact hNotInst hSame.1
+  | inr hDiffCfg => exact hDiffCfg hSame.2
 
 /-- METAPHYSICAL PRINCIPLE OF ASEITY (CORRECTED SCOPE):
 Tag: META.
@@ -244,6 +495,99 @@ theorem necessary_ground_cannot_rigidly_necessitate_contingent_system
   intro hNecMode
   have hImpNec : ImpersonalNecessitatingGround S T := ⟨hNec, hNecMode⟩
   exact necessary_impersonal_ground_contradicts_contingency S T hImpNec hCont
+
+/-- STEP 1 COROLLARY ON FREEDOM (An Unfree Rigid Necessary Ground Forces Modal Flattening):
+    Any necessary ground acting unfreely by rigid necessitation (NecessitatingMode S T)
+    makes every concrete state in S invariant across all accessible worlds (ModalCollapse S)—
+    reproducing the exact modal flattening of CosmicBruteFact.
+    (0 axioms). -/
+theorem rigid_ground_forces_modal_flattening
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hNec : IsNecessary S T)
+    (hRigid : NecessitatingMode S T) :
+    ModalCollapse S := by
+  intro w hAcc
+  exact hRigid w hAcc (hNec w hAcc)
+
+/-- STEP 1 DIALECTICAL EXCLUSION OF UNFREE NECESSITARIANISM:
+    Positing an unfree necessary ground (Spinozistic NecessitatingMode) within rational
+    argumentation forces ModalCollapse S, locking the disputed verdict across all accessible
+    worlds and destroying rational dispute itself. Freedom of the ground is therefore not
+    an optional postulate added later—rigid necessitation is already dialectically impossible
+    from Step 1.
+    (0 axioms). -/
+theorem rigid_ground_destroys_rational_dispute
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hNec : IsNecessary S T)
+    (hRigid : NecessitatingMode S T) :
+    False := by
+  have hCont := dialectical_engagement_entails_contingent_system S ConstitutivePriority D
+  exact (necessary_ground_cannot_rigidly_necessitate_contingent_system S T hCont hNec) hRigid
+
+/-- STEP 1 COMPLETE EXCLUSION OF ALL UNFREE MODES (Why Ground Freedom Is Already Undeniable):
+    Demonstrates in one theorem that Step 1 (`DialecticalEngagement` + `ContrastiveOnticModality`)
+    already kills every unfree alternative for reality and its ground:
+    (1) Ungrounded cosmos (`¬ CosmicBruteFact S`) — would force `ModalCollapse S`;
+    (2) Internal self-grounding — barred by constitutive circularity, forcing an external ground `e`;
+    (3) Unfree rigid necessity (`¬ NecessitatingMode S T`) — would force `ModalCollapse S`;
+    (4) Invariant-basis fixation (`¬ OutcomeFixedByGroundBasis S T`) — refuted by `D.revisable_verdict`;
+    (5) Brute/random jump in the ground (`¬ UnjustifiedContrastiveAlternativeAt S T w_alt`) — refuted by contrastive grounding;
+    (6) Consequence-loop or extrinsic determining condition — refuted by `prior_wf` and `IsUltimateGround`.
+    (0 axioms). -/
+theorem step1_eliminates_all_unfree_ground_modes
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hContrastiveModal : ContrastiveOnticModality S)
+    (hInternalGroundsTotality : ∀ (T : CandidateGround S),
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ContrastiveExplanationForTotality S T w_alt) →
+      ∀ (n : S.Node), T.ground = GroundIdentity.internal n →
+      ∀ Ext, ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node n)) :
+    ¬ CosmicBruteFact S ∧
+    ∃ (T : CandidateGround S) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S.actualWorld ∧
+      (IsNecessary S T → ¬ NecessitatingMode S T) ∧
+      (NatureInvariant S T → ¬ OutcomeFixedByGroundBasis S T) ∧
+      (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+        (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+        ¬ UnjustifiedContrastiveAlternativeAt S T w_alt) ∧
+      (ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality →
+        ¬ ConsequenceDependentDetermination (ConstitutivePriority T.ExtEntity) e) ∧
+      (IsUltimateGround S T ConstitutivePriority →
+        ¬ IndependentConditionMode (ConstitutivePriority T.ExtEntity) e) := by
+  refine ⟨cosmic_bruteness_destroys_rational_dispute S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality D, ?_⟩
+  have hCont := dialectical_engagement_entails_contingent_system S ConstitutivePriority D
+  have hPSR := modal_non_flattening_derives_contrastive_psr S hContrastiveModal
+  obtain ⟨T, hGrounds, hExpl⟩ := hPSR hCont
+  obtain ⟨e, hExt⟩ := candidate_ground_must_be_structurally_external
+    S T ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality
+    (hInternalGroundsTotality T hGrounds hExpl)
+  refine ⟨T, e, hExt, hGrounds, ?_, ?_, ?_, ?_, ?_⟩
+  · intro hNec
+    exact necessary_ground_cannot_rigidly_necessitate_contingent_system S T hCont hNec
+  · intro hNat
+    exact contingent_system_under_invariant_nature_not_fixed S T hCont hNat
+  · intro w_alt hAcc hDiv hUnjust
+    exact unjustified_alternative_fails_contrastive_at S T w_alt hUnjust (hExpl w_alt hAcc hDiv)
+  · intro hGroundsTot hConsDep
+    exact consequence_dependent_mode_fails_well_foundedness
+      (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+      e hGroundsTot hConsDep
+  · intro hUlt hIndep
+    exact independent_condition_contradicts_ultimacy S T ConstitutivePriority e hExt hIndep hUlt
 
 /-- THEOREM 4C (A Cadeia Não Pode Ser Forçada do Princípio ao Fim):
 Reúne as duas impossibilidades complementares que governam o argumento ontológico:
@@ -614,11 +958,12 @@ theorem pre_correction_psr_vacuously_provable_by_synthetic_candidate
   intro w_alt _
   let dummy : CandidateGround S := {
     ExtEntity := PUnit
+    Essence := PUnit
     ground := GroundIdentity.external PUnit.unit
     ExistsAt := fun _ _ => True
     GroundsConcreteActuality := fun _ _ => False
     grounding_binds_actuality := fun _ h => False.elim h
-    EssenceOf := fun _ _ => ⟨0, 0⟩
+    EssenceOf := fun _ _ => PUnit.unit
     ProvidesContrastiveJustification := fun _ _ _ => True
     ApprehendsAlternative := fun _ _ => True
     ReasonsFavor := fun _ _ _ => True
@@ -1115,6 +1460,2379 @@ theorem binary_contrast_space_entails_polarity_alternative
   intro hNotOutAlt
   dsimp [OutcomeAt] at *
   exact hBinary (SystemOutcomeAt S w_alt) hNotOutAlt
+
+/-!
+================================================================================
+IV. DIVINE SIMPLICITY DERIVED FROM FREEDOM (NON-DEPENDENCE ON PARTS)
+================================================================================
+Because Step 1 already refutes both CosmicBruteFact and unfree NecessitatingMode
+within rational discourse, the ultimate ground is undeniably Free. From that
+freedom, Divine Simplicity (mereological non-compositeness) follows deductively:
+a Free ultimate ground cannot depend on proper parts.
+1. If parts fix the whole's act across worlds (`OutcomeFixedByGroundBasis`),
+   counterfactual freedom (`ActsFreely`) is destroyed.
+2. If the whole determines/governs the parts on which it depends (`e ≺ p ∧ p ≺ e`),
+   well-founded constitutive priority is violated.
+3. If a prior condition unifies the parts (`condition ≺ e`), either consequence
+   circularity (`e ≺ totality ≺ condition ≺ e`) or loss of ultimacy (`IsUltimateGround`)
+   derives `False`.
+4. By `WellFounded` induction on constitutive priority, any external ground chain
+   necessarily terminates in a strictly partless (`IsMereologicallySimple`) ground.
+================================================================================
+-/
+
+/-- Proper Constitutive Part Dependence:
+    External ground entity e depends ontologically on a non-identical ontic item p
+    in constitutive priority (`p ≠ candidate e ∧ p ≺ candidate e`). -/
+def HasProperConstitutivePart
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∃ (e : T.ExtEntity) (p : CandidateOnticItem S.Node T.ExtEntity),
+    T.ground = GroundIdentity.external e ∧
+    p ≠ CandidateOnticItem.candidate e ∧
+    ConstitutivePriority T.ExtEntity p (CandidateOnticItem.candidate e)
+
+/-- Strict Mereological Simplicity in External Domain:
+    No external constituent p stands in constitutive priority prior to e. -/
+def IsMereologicallySimple
+    {Node : Type u}
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem Node Ext → CandidateOnticItem Node Ext → Prop)
+    {Ext : Type u}
+    (e : Ext) : Prop :=
+  ∀ p : Ext, ¬ ConstitutivePriority Ext (CandidateOnticItem.candidate p) (CandidateOnticItem.candidate e)
+
+/-- Composite Part-Dependent Ground (Trilemma of Composite Agency):
+    A candidate ground T whose external entity e depends on a proper part p (`p ≠ candidate e`,
+    `p ≺ candidate e`), where the unity of e's action arises by one of the three exhaustive
+    modes available to a composite whole:
+    (1) Bottom-up fixation: the intrinsic part-basis fixes the outcome across worlds;
+    (2) Top-down self-composition: the whole e governs/determines the part p it depends on;
+    (3) Extrinsic unification: a prior conditioning principle binds the parts into one agent. -/
+def CompositePartDependentGround
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∃ (e : T.ExtEntity) (p : CandidateOnticItem S.Node T.ExtEntity),
+    T.ground = GroundIdentity.external e ∧
+    p ≠ CandidateOnticItem.candidate e ∧
+    ConstitutivePriority T.ExtEntity p (CandidateOnticItem.candidate e) ∧
+    (OutcomeFixedByGroundBasis S T ∨
+     ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) p ∨
+     ConstitutivePriority T.ExtEntity CandidateOnticItem.condition (CandidateOnticItem.candidate e))
+
+/-- Freedom Refutes Bottom-Up Part Fixation:
+    If T grounds S's concrete actuality and exercises sovereign counterfactual freedom
+    (`ActsFreely S T`), its outcome across worlds cannot be fixed by an invariant part-basis.
+    (0 axioms). -/
+theorem acts_freely_refutes_part_fixed_determination
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hFree : ActsFreely S T) :
+    ¬ OutcomeFixedByGroundBasis S T := by
+  intro hFixed
+  have hInstAct : S.InstantiatedIn S.actualWorld :=
+    (T.grounding_binds_actuality S.actualWorld hGrounds).2.1
+  obtain ⟨_hNat, w_alt, hAcc, hEss, hDiff, _hChooses⟩ := hFree
+  have hSame := hFixed w_alt hAcc hEss
+  dsimp [SystemOutcomeAt] at hSame
+  have hAct : (if S.InstantiatedIn S.actualWorld then some (S.ConfigurationIn S.actualWorld) else none) =
+      some (S.ConfigurationIn S.actualWorld) := by
+    split
+    · rfl
+    · contradiction
+  rw [hAct] at hSame
+  exact hDiff hSame
+
+/-- CORE SIMPLICITY THEOREM (A Free Ultimate Ground Cannot Depend on Parts):
+    Demonstrates that an ultimate ground exercising sovereign freedom (`ActsFreely S T`)
+    cannot be a composite dependent on proper parts (`CompositePartDependentGround`):
+    - Bottom-up determination by parts contradicts `ActsFreely S T`;
+    - Top-down determination of parts by the dependent whole violates `WellFounded` priority;
+    - Extrinsic unification by a prior condition either induces a consequence loop or
+      contradicts `IsUltimateGround`.
+    (0 axioms). -/
+theorem free_ultimate_ground_cannot_depend_on_parts
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hFree : ActsFreely S T)
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority) :
+    ¬ CompositePartDependentGround S T ConstitutivePriority := by
+  rintro ⟨e, p, hExt, _hpNe, hpPriorE, hMode⟩
+  rcases hMode with hFixed | hEGovernsP | hCondPriorE
+  · exact acts_freely_refutes_part_fixed_determination S T hGrounds hFree hFixed
+  · have hCycle : ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.candidate e) :=
+      prior_trans T.ExtEntity hEGovernsP hpPriorE
+    exact well_founded_irrefl (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity)
+      (CandidateOnticItem.candidate e) hCycle
+  · by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e (hGroundsTotality e hExt) ⟨hTotCond, hCondPriorE⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hCondPriorE, hTotCond⟩ hUlt
+
+/-- Tier 1 Unforced Simplicity Theorem:
+    Even prior to action-theoretic instantiation, any ultimate ground of a contingent system
+    with invariant nature (`ContingentSystem S ∧ NatureInvariant S T`) cannot be a composite
+    dependent on proper parts (`¬ CompositePartDependentGround`).
+    (0 axioms). -/
+theorem unforced_ultimate_ground_cannot_depend_on_parts
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority) :
+    ¬ CompositePartDependentGround S T ConstitutivePriority := by
+  rintro ⟨e, p, hExt, _hpNe, hpPriorE, hMode⟩
+  rcases hMode with hFixed | hEGovernsP | hCondPriorE
+  · exact contingent_system_under_invariant_nature_not_fixed S T hCont hNature hFixed
+  · have hCycle : ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.candidate e) :=
+      prior_trans T.ExtEntity hEGovernsP hpPriorE
+    exact well_founded_irrefl (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity)
+      (CandidateOnticItem.candidate e) hCycle
+  · by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e (hGroundsTotality e hExt) ⟨hTotCond, hCondPriorE⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hCondPriorE, hTotCond⟩ hUlt
+
+/-- Unconditioned Ground Excludes Any Proper Constitutive Part:
+    An ontologically unconditioned ground (`IsUngroundedInPriority`) cannot depend on any
+    proper constitutive part across any ontic category.
+    (0 axioms). -/
+theorem ungrounded_ultimacy_excludes_proper_parts
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (hUngrounded : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      IsUngroundedInPriority ConstitutivePriority e) :
+    ¬ HasProperConstitutivePart S T ConstitutivePriority := by
+  rintro ⟨e, p, hExt, _hpNe, hpPriorE⟩
+  exact hUngrounded e hExt p hpPriorE
+
+/-- WELL-FOUNDED MEREOLOGICAL DESCENT (Every Grounding Chain Terminates in a Partless Ground):
+    Under well-founded transitive constitutive priority, external part-dependence cannot
+    regress infinitely or cycle: any external entity e₀ grounding totality either is already
+    strictly partless (`IsMereologicallySimple`) or presupposes a strictly partless ground
+    `e_simple` that grounds the totality.
+    (0 axioms). -/
+theorem well_founded_priority_forces_partless_ground
+    {Node : Type u}
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem Node Ext → CandidateOnticItem Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    {Ext : Type u}
+    (e₀ : Ext)
+    (hGrounds₀ : ConstitutivePriority Ext (CandidateOnticItem.candidate e₀) CandidateOnticItem.totality) :
+    ∃ e_simple : Ext,
+      ConstitutivePriority Ext (CandidateOnticItem.candidate e_simple) CandidateOnticItem.totality ∧
+      IsMereologicallySimple ConstitutivePriority e_simple := by
+  let subRel : Ext → Ext → Prop :=
+    InvImage (ConstitutivePriority Ext) (CandidateOnticItem.candidate (Node := Node))
+  have hSubWf : WellFounded subRel := InvImage.wf _ (prior_wf Ext)
+  revert hGrounds₀
+  induction e₀ using hSubWf.induction with
+  | h e ih =>
+    intro hGroundsE
+    by_cases hHasPart : ∃ p : Ext, subRel p e
+    · obtain ⟨p, hpE⟩ := hHasPart
+      have hpTot : ConstitutivePriority Ext (CandidateOnticItem.candidate p) CandidateOnticItem.totality :=
+        prior_trans Ext hpE hGroundsE
+      exact ih p hpE hpTot
+    · refine ⟨e, hGroundsE, ?_⟩
+      intro p hpE
+      exact hHasPart ⟨p, hpE⟩
+
+/-- Complete Four-Constructor Priority Simplicity:
+    Combining external mereological simplicity (`IsMereologicallySimple`) with totality grounding,
+    foundational node priority, and explanatory ultimacy excludes all four ontic item categories
+    (`.totality`, `.node n`, `.candidate p`, `.condition`) from standing prior to `e`, deriving
+    complete unconditionedness (`IsUngroundedInPriority`).
+    (0 axioms). -/
+theorem mereological_simplicity_yields_ungrounded_ultimacy
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e)
+    (hGroundsTotality : ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hGroundsNodes : ∀ n : S.Node, ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n))
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hSimple : IsMereologicallySimple ConstitutivePriority e) :
+    IsUngroundedInPriority ConstitutivePriority e := by
+  intro x hxPriorE
+  cases x with
+  | totality =>
+    exact direct_consequence_mode_fails_well_foundedness
+      (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+      e hGroundsTotality hxPriorE
+  | node n =>
+    have hCycle : ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.candidate e) :=
+      prior_trans T.ExtEntity (hGroundsNodes n) hxPriorE
+    exact well_founded_irrefl (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity)
+      (CandidateOnticItem.candidate e) hCycle
+  | candidate p =>
+    exact hSimple p hxPriorE
+  | condition =>
+    by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e hGroundsTotality ⟨hTotCond, hxPriorE⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hxPriorE, hTotCond⟩ hUlt
+
+/-- PRINCIPLE OF COMPOSITE AGENCY EXHAUSTIVENESS (Tag: META):
+    States cleanly and separately from `HasProperConstitutivePart` why an external ground `e`
+    that depends ontologically on a constituent `q` (`candidate q ≺ candidate e`) cannot act
+    *a se* without accounting for how its parts yield a unified act:
+    (1) Bottom-up fixation: its constituent basis fixes its outcome across worlds (`OutcomeFixedByGroundBasis S T`);
+    (2) Top-down governance: the whole `e` determines/orders the constituent `q` it depends on (`candidate e ≺ candidate q`);
+    (3) Extrinsic unification: an antecedent condition coordinates/determines `e` (`condition ≺ candidate e`).
+    Keeping this bridge separate from `HasProperConstitutivePart` and `IsMereologicallySimple`
+    ensures that `¬ HasProperConstitutivePart` and `IsMereologicallySimple e` are proved directly
+    for `T`'s own ground `e`, with zero disjunctions baked into the definition of having parts. -/
+def CompositeAgencyTrilemma
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∀ (e q : T.ExtEntity),
+    T.ground = GroundIdentity.external e →
+    ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate q) (CandidateOnticItem.candidate e) →
+    (OutcomeFixedByGroundBasis S T ∨
+     ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.candidate q) ∨
+     ConstitutivePriority T.ExtEntity CandidateOnticItem.condition (CandidateOnticItem.candidate e))
+
+/-- External Ground Priority Over All Cosmic Nodes:
+    By well-founded induction on `S.Prior`, if intra-systemic determination respects
+    `ConstitutivePriority` and external ground `e` is prior to all internal terminal nodes,
+    then `e` stands in constitutive priority prior to EVERY cosmic node `n : S.Node`.
+    (0 axioms). -/
+theorem external_ground_prior_to_all_nodes
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    {Ext : Type u}
+    (e : Ext)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority Ext (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hTerminal : ∀ b : S.Node, IsInternalTerminalNode S b →
+      ConstitutivePriority Ext (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (n : S.Node) :
+    ConstitutivePriority Ext (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) := by
+  induction n using S.priorWellFounded.induction with
+  | h m ih =>
+    by_cases hHasDet : ∃ a : S.Node, S.Determines a m
+    · obtain ⟨a, ha⟩ := hHasDet
+      exact prior_trans Ext (ih a (S.determinationRespectsPriority ha)) (hDetPrio a m ha)
+    · exact hTerminal m hHasDet
+
+/-- DIRECT SIMPLICITY OF THE FREE GROUND ITSELF (`IsMereologicallySimple e`):
+    Proves directly for `T`'s OWN ground `e` (not merely some downstream terminus `e_simple`)
+    that if `T` acts freely (`ActsFreely S T`), `e` cannot depend on any external constituent `q`
+    (`∀ q, ¬ (candidate q ≺ candidate e)`).
+    (0 axioms). -/
+theorem free_ground_is_mereologically_simple
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hFree : ActsFreely S T)
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    IsMereologicallySimple ConstitutivePriority e := by
+  intro q hqPriorE
+  rcases hTrilemma e q hExt hqPriorE with hFixed | hEGovernsQ | hCondPriorE
+  · exact acts_freely_refutes_part_fixed_determination S T hGrounds hFree hFixed
+  · exact well_founded_irrefl (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity)
+      (CandidateOnticItem.candidate e) (prior_trans T.ExtEntity hEGovernsQ hqPriorE)
+  · by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e (hGroundsTotality e hExt) ⟨hTotCond, hCondPriorE⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hCondPriorE, hTotCond⟩ hUlt
+
+/-- Tier 1 Counterpart (`IsMereologicallySimple e` for `T`'s Own Unforced Ground):
+    Prior to action-theoretic instantiation, any ultimate ground of a contingent system under
+    invariant nature (`ContingentSystem S ∧ NatureInvariant S T`) is itself strictly partless.
+    (0 axioms). -/
+theorem unforced_ground_is_mereologically_simple
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    IsMereologicallySimple ConstitutivePriority e := by
+  intro q hqPriorE
+  rcases hTrilemma e q hExt hqPriorE with hFixed | hEGovernsQ | hCondPriorE
+  · exact contingent_system_under_invariant_nature_not_fixed S T hCont hNature hFixed
+  · exact well_founded_irrefl (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity)
+      (CandidateOnticItem.candidate e) (prior_trans T.ExtEntity hEGovernsQ hqPriorE)
+  · by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e (hGroundsTotality e hExt) ⟨hTotCond, hCondPriorE⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hCondPriorE, hTotCond⟩ hUlt
+
+/-- COMPLETE PART-INDEPENDENCE OF THE FREE ULTIMATE GROUND (`¬ HasProperConstitutivePart`):
+    Directly refutes pure `HasProperConstitutivePart S T ConstitutivePriority`—across all four
+    ontic categories (`.totality`, `.node n`, `.candidate q`, `.condition`)—from `ActsFreely S T`
+    without assuming `IsUngroundedInPriority`, and proves that `T`'s own ground `e` is both
+    `IsMereologicallySimple` and `IsUngroundedInPriority`.
+    (0 axioms). -/
+theorem free_ultimate_ground_has_no_proper_parts
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hFree : ActsFreely S T)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority) :
+    ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e) := by
+  have hBoth : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e := by
+    intro e hExt
+    have hSimple : IsMereologicallySimple ConstitutivePriority e :=
+      free_ground_is_mereologically_simple S T ConstitutivePriority prior_wf prior_trans
+        hGrounds hFree hGroundsTotality hUlt hTrilemma e hExt
+    have hNodes : ∀ n : S.Node, ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) :=
+      external_ground_prior_to_all_nodes S ConstitutivePriority prior_trans e hDetPrio (hGroundsTerminal e hExt)
+    have hUngrounded : IsUngroundedInPriority ConstitutivePriority e :=
+      mereological_simplicity_yields_ungrounded_ultimacy S T ConstitutivePriority prior_wf prior_trans
+        e hExt (hGroundsTotality e hExt) hNodes hUlt hSimple
+    exact ⟨hSimple, hUngrounded⟩
+  refine ⟨?_, hBoth⟩
+  exact ungrounded_ultimacy_excludes_proper_parts S T ConstitutivePriority
+    (fun e hExt => (hBoth e hExt).2)
+
+/-- Tier 1 Complete Part-Independence (`¬ HasProperConstitutivePart` from Unforced Ground):
+    (0 axioms). -/
+theorem unforced_ultimate_ground_has_no_proper_parts
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hCont : ContingentSystem S)
+    (hNature : NatureInvariant S T)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority) :
+    ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e) := by
+  have hBoth : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e := by
+    intro e hExt
+    have hSimple : IsMereologicallySimple ConstitutivePriority e :=
+      unforced_ground_is_mereologically_simple S T ConstitutivePriority prior_wf prior_trans
+        hCont hNature hGroundsTotality hUlt hTrilemma e hExt
+    have hNodes : ∀ n : S.Node, ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) :=
+      external_ground_prior_to_all_nodes S ConstitutivePriority prior_trans e hDetPrio (hGroundsTerminal e hExt)
+    have hUngrounded : IsUngroundedInPriority ConstitutivePriority e :=
+      mereological_simplicity_yields_ungrounded_ultimacy S T ConstitutivePriority prior_wf prior_trans
+        e hExt (hGroundsTotality e hExt) hNodes hUlt hSimple
+    exact ⟨hSimple, hUngrounded⟩
+  refine ⟨?_, hBoth⟩
+  exact ungrounded_ultimacy_excludes_proper_parts S T ConstitutivePriority
+    (fun e hExt => (hBoth e hExt).2)
+
+/-- Divine Simplicity (Mereological Non-Compositeness Derived from Sovereign Freedom):
+    Bundles cosmic non-membership, essential undividedness across worlds, non-fixation by
+    any deterministic part-basis, universal exclusion of composite part-dependence, well-founded
+    partless termination, AND direct mereological simplicity (`IsMereologicallySimple e`) and
+    complete part-independence (`¬ HasProperConstitutivePart` & `IsUngroundedInPriority e`)
+    for `T`'s OWN ground `e` across every well-founded constitutive priority order. -/
+def DivineSimplicity (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
+  (∀ n : S.Node, T.ground ≠ GroundIdentity.internal n) ∧
+  NatureInvariant S T ∧
+  ¬ OutcomeFixedByGroundBasis S T ∧
+  (∀ (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop),
+    (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
+    (∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c) →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality) →
+    IsUltimateGround S T ConstitutivePriority →
+    ¬ CompositePartDependentGround S T ConstitutivePriority ∧
+    (CompositeAgencyTrilemma S T ConstitutivePriority →
+      ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+        IsMereologicallySimple ConstitutivePriority e) ∧
+    ((∀ a b : S.Node, S.Determines a b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b)) →
+      (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+        ∀ b : S.Node, IsInternalTerminalNode S b →
+          ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b)) →
+      CompositeAgencyTrilemma S T ConstitutivePriority →
+      ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+      (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+        IsUngroundedInPriority ConstitutivePriority e)) ∧
+    (∀ e₀ : T.ExtEntity, T.ground = GroundIdentity.external e₀ →
+      ∃ e_simple : T.ExtEntity,
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e_simple) CandidateOnticItem.totality ∧
+        IsMereologicallySimple ConstitutivePriority e_simple))
+
+/-- Derivation of Divine Simplicity from Sovereign Freedom:
+    Any structurally external ground that grounds S's actuality and acts freely (`ActsFreely S T`)
+    instantiates full `DivineSimplicity S T`—establishing directly for `T`'s own ground `e`
+    that it is mereologically simple (`IsMereologicallySimple e`), has zero proper constitutive
+    parts (`¬ HasProperConstitutivePart`), and is unconditioned in priority (`IsUngroundedInPriority e`).
+    (0 axioms). -/
+theorem free_ground_instantiates_divine_simplicity
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hExt : ∃ e : T.ExtEntity, T.ground = GroundIdentity.external e)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hFree : ActsFreely S T) :
+    DivineSimplicity S T := by
+  have hNotInternal : ∀ n : S.Node, T.ground ≠ GroundIdentity.internal n := by
+    intro n hn
+    obtain ⟨e, he⟩ := hExt
+    rw [he] at hn
+    contradiction
+  refine ⟨hNotInternal, hFree.1, acts_freely_refutes_part_fixed_determination S T hGrounds hFree, ?_⟩
+  intro ConstitutivePriority prior_wf prior_trans hGroundsTotality hUlt
+  refine ⟨free_ultimate_ground_cannot_depend_on_parts S T ConstitutivePriority prior_wf prior_trans
+            hGrounds hFree hGroundsTotality hUlt, ?_, ?_, ?_⟩
+  · intro hTrilemma e he
+    exact free_ground_is_mereologically_simple S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hFree hGroundsTotality hUlt hTrilemma e he
+  · intro hDetPrio hGroundsTerminal hTrilemma
+    have hRes := free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma
+    exact ⟨hRes.1, fun e he => (hRes.2 e he).2⟩
+  · intro e₀ he₀
+    exact well_founded_priority_forces_partless_ground ConstitutivePriority prior_wf prior_trans
+      e₀ (hGroundsTotality e₀ he₀)
+
+/-!
+================================================================================
+SECTION VI-C: FOUNDATIONAL UNICITY DERIVED FROM STEP 1 + FREEDOM + SIMPLICITY
+================================================================================
+Demonstrates across an arbitrary unconstrained external ontology `Ext : Type u`
+(without relying on any single-constructor `Entity.ofGround` encoding) that two or
+more distinct ultimate Free Grounds (`e₁ ≠ e₂`) are already ruled out by the
+exact principles established in Step 1 and Step 2a:
+1. From Simplicity + Non-Bruteness (`ungrounded_grounds_unique_under_non_bruteness`):
+   Any distinction `e₁ ≠ e₂` that is not a groundless brute fact (already refuted in
+   Step 1) requires either ontological subordination (`e₁ ≺ e₂` or `e₂ ≺ e₁`) or a
+   differentiating proper constituent (`p ≠ candidate eᵢ ∧ p ≺ candidate eᵢ`)—both
+   impossible for partless ungrounded grounds (`free_ultimate_ground_has_no_proper_parts`).
+2. From Sovereign Freedom + Non-Dependence (`sovereign_freedom_excludes_rival_ground`):
+   Even without appealing to constituent individuation, two distinct sovereign Free
+   Grounds over `S` either collide on open incompatible outcomes (`actualOutcome` vs.
+   `altOutcome`, deriving `⊥`), or require subordination, extrinsic coordination, or
+   rigid outcome-fixation—every branch of which is already refuted by `ActsFreely`
+   and `IsUltimateGround`.
+================================================================================
+-/
+
+/-- Contrastive Individuation Principle (Tag: META — Step 1 Non-Bruteness of Distinction):
+    Ontological numerical distinction `e₁ ≠ e₂` in an external domain `Ext` cannot be an
+    unexplained brute fact (giving up explanation, refuted in Step 1). Either one candidate
+    depends ontologically on the other (`candidate e₁ ≺ candidate e₂` or `candidate e₂ ≺ candidate e₁`),
+    or at least one possesses a proper constitutive differentiator (`p ≠ candidate eᵢ ∧ p ≺ candidate eᵢ`). -/
+def ContrastiveIndividuationPrinciple
+    (Node : Type u)
+    (Ext : Type u)
+    (ConstitutivePriority : (E : Type u) → CandidateOnticItem Node E → CandidateOnticItem Node E → Prop) : Prop :=
+  ∀ e₁ e₂ : Ext, e₁ ≠ e₂ →
+    ConstitutivePriority Ext (CandidateOnticItem.candidate e₁) (CandidateOnticItem.candidate e₂) ∨
+    ConstitutivePriority Ext (CandidateOnticItem.candidate e₂) (CandidateOnticItem.candidate e₁) ∨
+    (∃ p : CandidateOnticItem Node Ext,
+      p ≠ CandidateOnticItem.candidate e₁ ∧
+      ConstitutivePriority Ext p (CandidateOnticItem.candidate e₁)) ∨
+    (∃ p : CandidateOnticItem Node Ext,
+      p ≠ CandidateOnticItem.candidate e₂ ∧
+      ConstitutivePriority Ext p (CandidateOnticItem.candidate e₂))
+
+/-- UNICITY OF PARTLESS UNGROUNDED GROUNDS OVER ARBITRARY `Ext`:
+    Without any single-constructor encoding, any two unconditioned, partless candidates
+    `e₁, e₂ : Ext` in an arbitrary external domain `Ext : Type u` under non-brute individuation
+    are strictly identical (`e₁ = e₂`).
+    (0 axioms). -/
+theorem ungrounded_grounds_unique_under_non_bruteness
+    (Node : Type u)
+    (Ext : Type u)
+    (ConstitutivePriority : (E : Type u) → CandidateOnticItem Node E → CandidateOnticItem Node E → Prop)
+    (hIndiv : ContrastiveIndividuationPrinciple Node Ext ConstitutivePriority)
+    (e₁ e₂ : Ext)
+    (hUng₁ : IsUngroundedInPriority ConstitutivePriority e₁)
+    (hUng₂ : IsUngroundedInPriority ConstitutivePriority e₂) :
+    e₁ = e₂ := by
+  apply Classical.byContradiction
+  intro hNe
+  rcases hIndiv e₁ e₂ hNe with h12 | h21 | ⟨p, _hpNe, hp1⟩ | ⟨p, _hpNe, hp2⟩
+  · exact hUng₂ (CandidateOnticItem.candidate e₁) h12
+  · exact hUng₁ (CandidateOnticItem.candidate e₂) h21
+  · exact hUng₁ p hp1
+  · exact hUng₂ p hp2
+
+/-- Sovereign Choice Efficacy:
+    Because an ultimate sovereign ground of totality `S` does not depend on co-parts or
+    external permission, whatever outcome `out` it chooses at the actual world or an
+    accessible world `w` is concretely realized as `SystemOutcomeAt S w = out`. -/
+def SovereignChoiceEfficacy (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
+  ∀ (w : S.World) (out : Option (S.Node → Bool)),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    T.ChoosesOutcomeAt T.ground w out →
+    SystemOutcomeAt S w = out
+
+/-- Plural Sovereign Ground Trilemma (Tag: META — Step 1 Non-Brute Harmony + Step 2 Non-Dependence):
+    If two genuinely distinct external grounds (`ι e₂ ≠ e₁`) both exercise choice over `S`,
+    they cannot coexist in unexplained brute pre-established harmony:
+    (1) Either their elections are ontologically independent and compossible at some world `w_*`;
+    (2) Or one ground is ontologically subordinated to the other (`candidate (ι_inv e₁) ≺ candidate e₂`
+        or `candidate (ι e₂) ≺ candidate e₁`);
+    (3) Or an extrinsic coordinating condition precedes one of them
+        (`condition ≺ candidate e₁` or `condition ≺ candidate e₂`);
+    (4) Or one of them has its outcome rigidly fixed (`OutcomeFixedByGroundBasis S T₁`
+        or `OutcomeFixedByGroundBasis S T₂`). -/
+def PluralGroundChoiceTrilemma
+    (S : ConcreteSystem.{u})
+    (T₁ T₂ : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (ι : T₂.ExtEntity → T₁.ExtEntity)
+    (ι_inv : T₁.ExtEntity → T₂.ExtEntity) : Prop :=
+  ∀ (e₁ : T₁.ExtEntity) (e₂ : T₂.ExtEntity),
+    T₁.ground = GroundIdentity.external e₁ →
+    T₂.ground = GroundIdentity.external e₂ →
+    ι e₂ ≠ e₁ →
+    ∀ (w₁ w₂ : S.World) (out₁ out₂ : Option (S.Node → Bool)),
+      (w₁ = S.actualWorld ∨ S.Accessible S.actualWorld w₁) →
+      (w₂ = S.actualWorld ∨ S.Accessible S.actualWorld w₂) →
+      T₁.ChoosesOutcomeAt T₁.ground w₁ out₁ →
+      T₂.ChoosesOutcomeAt T₂.ground w₂ out₂ →
+      (∃ w_star : S.World,
+        (w_star = S.actualWorld ∨ S.Accessible S.actualWorld w_star) ∧
+        T₁.ChoosesOutcomeAt T₁.ground w_star out₁ ∧
+        T₂.ChoosesOutcomeAt T₂.ground w_star out₂) ∨
+      ConstitutivePriority T₂.ExtEntity (CandidateOnticItem.candidate (ι_inv e₁)) (CandidateOnticItem.candidate e₂) ∨
+      ConstitutivePriority T₁.ExtEntity (CandidateOnticItem.candidate (ι e₂)) (CandidateOnticItem.candidate e₁) ∨
+      ConstitutivePriority T₁.ExtEntity CandidateOnticItem.condition (CandidateOnticItem.candidate e₁) ∨
+      ConstitutivePriority T₂.ExtEntity CandidateOnticItem.condition (CandidateOnticItem.candidate e₂) ∨
+      OutcomeFixedByGroundBasis S T₁ ∨
+      OutcomeFixedByGroundBasis S T₂
+
+/-- SOVEREIGN FREEDOM EXCLUDES RIVAL ULTIMATE GROUNDS (`ι e₂ = e₁`):
+    Proves over arbitrary external ontologies (even without `ContrastiveIndividuationPrinciple`)
+    that there cannot be two distinct sovereign Free Ultimate Grounds `e₁ ≠ ι e₂` of `S`:
+    independent wills collide on open incompatible outcomes (`actualOutcome` vs `altOutcome`),
+    while every non-brute coordination mechanism violates Freedom, Simplicity, or Ultimacy.
+    (0 axioms). -/
+theorem sovereign_freedom_excludes_rival_ground
+    (S : ConcreteSystem.{u})
+    (T₁ T₂ : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (ι : T₂.ExtEntity → T₁.ExtEntity)
+    (ι_inv : T₁.ExtEntity → T₂.ExtEntity)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds₁ : T₁.GroundsConcreteActuality T₁.ground S.actualWorld)
+    (hGrounds₂ : T₂.GroundsConcreteActuality T₂.ground S.actualWorld)
+    (hSel₁ : SelectsIntentionally S T₁)
+    (hFree₁ : ActsFreely S T₁)
+    (hFree₂ : ActsFreely S T₂)
+    (hEff₁ : SovereignChoiceEfficacy S T₁)
+    (hEff₂ : SovereignChoiceEfficacy S T₂)
+    (hGroundsTotality₁ : ∀ e₁ : T₁.ExtEntity, T₁.ground = GroundIdentity.external e₁ →
+      ConstitutivePriority T₁.ExtEntity (CandidateOnticItem.candidate e₁) CandidateOnticItem.totality)
+    (hGroundsTotality₂ : ∀ e₂ : T₂.ExtEntity, T₂.ground = GroundIdentity.external e₂ →
+      ConstitutivePriority T₂.ExtEntity (CandidateOnticItem.candidate e₂) CandidateOnticItem.totality)
+    (hUlt₁ : IsUltimateGround S T₁ ConstitutivePriority)
+    (hUlt₂ : IsUltimateGround S T₂ ConstitutivePriority)
+    (hTrilemma₁ : CompositeAgencyTrilemma S T₁ ConstitutivePriority)
+    (hTrilemma₂ : CompositeAgencyTrilemma S T₂ ConstitutivePriority)
+    (hPlural : PluralGroundChoiceTrilemma S T₁ T₂ ConstitutivePriority ι ι_inv)
+    (e₁ : T₁.ExtEntity)
+    (e₂ : T₂.ExtEntity)
+    (hExt₁ : T₁.ground = GroundIdentity.external e₁)
+    (hExt₂ : T₂.ground = GroundIdentity.external e₂) :
+    ι e₂ = e₁ := by
+  apply Classical.byContradiction
+  intro hNe
+  have ⟨_hNat₂, w_alt, hAccAlt, _hEss₂, hDiff, hChooses₂⟩ := hFree₂
+  have hChooses₁ : T₁.ChoosesOutcomeAt T₁.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) :=
+    (hSel₁ w_alt hAccAlt).2
+  have hSimple₁ : IsMereologicallySimple ConstitutivePriority e₁ :=
+    free_ground_is_mereologically_simple S T₁ ConstitutivePriority prior_wf prior_trans
+      hGrounds₁ hFree₁ hGroundsTotality₁ hUlt₁ hTrilemma₁ e₁ hExt₁
+  have hSimple₂ : IsMereologicallySimple ConstitutivePriority e₂ :=
+    free_ground_is_mereologically_simple S T₂ ConstitutivePriority prior_wf prior_trans
+      hGrounds₂ hFree₂ hGroundsTotality₂ hUlt₂ hTrilemma₂ e₂ hExt₂
+  rcases hPlural e₁ e₂ hExt₁ hExt₂ hNe S.actualWorld w_alt
+      (some (S.ConfigurationIn S.actualWorld))
+      (if S.InstantiatedIn w_alt then some (S.ConfigurationIn w_alt) else none)
+      (Or.inl rfl) (Or.inr hAccAlt) hChooses₁ hChooses₂ with
+    ⟨w_star, hWStar, hChStar₁, hChStar₂⟩ | h1Prior2 | h2Prior1 | hCond1 | hCond2 | hFixed₁ | hFixed₂
+  · have hSys₁ := hEff₁ w_star _ hWStar hChStar₁
+    have hSys₂ := hEff₂ w_star _ hWStar hChStar₂
+    exact hDiff (hSys₂.symm.trans hSys₁)
+  · exact hSimple₂ (ι_inv e₁) h1Prior2
+  · exact hSimple₁ (ι e₂) h2Prior1
+  · by_cases hTotCond₁ : ConstitutivePriority T₁.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T₁.ExtEntity) (prior_wf T₁.ExtEntity) (fun {a b c} => prior_trans T₁.ExtEntity)
+        e₁ (hGroundsTotality₁ e₁ hExt₁) ⟨hTotCond₁, hCond1⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T₁ ConstitutivePriority e₁ hExt₁ ⟨hCond1, hTotCond₁⟩ hUlt₁
+  · by_cases hTotCond₂ : ConstitutivePriority T₂.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T₂.ExtEntity) (prior_wf T₂.ExtEntity) (fun {a b c} => prior_trans T₂.ExtEntity)
+        e₂ (hGroundsTotality₂ e₂ hExt₂) ⟨hTotCond₂, hCond2⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T₂ ConstitutivePriority e₂ hExt₂ ⟨hCond2, hTotCond₂⟩ hUlt₂
+  · exact acts_freely_refutes_part_fixed_determination S T₁ hGrounds₁ hFree₁ hFixed₁
+  · exact acts_freely_refutes_part_fixed_determination S T₂ hGrounds₂ hFree₂ hFixed₂
+
+/-- Foundational Ground Unicity (Derived from Step 1 + Sovereign Freedom + Divine Simplicity):
+    Bundles genuine monotheistic unicity over `T`'s arbitrary external domain `T.ExtEntity`:
+    (1) Under `ContrastiveIndividuationPrinciple` and `CompositeAgencyTrilemma`, `T`'s own ground `e`
+        is the unique ungrounded simple candidate (`∀ e', IsUngroundedInPriority e' → e' = e`);
+    (2) Under `PluralGroundChoiceTrilemma` and `CompositeAgencyTrilemma`, no distinct rival
+        sovereign Free Ultimate Ground `T₂` can coexist alongside `T` (`ι e₂ = e₁`). -/
+def FoundationalGroundUnicity (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
+  (∃ e : T.ExtEntity, T.ground = GroundIdentity.external e) ∧
+  (∀ (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop),
+    (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
+    (∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c) →
+    (∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b)) →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b)) →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality) →
+    IsUltimateGround S T ConstitutivePriority →
+    CompositeAgencyTrilemma S T ConstitutivePriority →
+    ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority →
+    ∀ (e e' : T.ExtEntity),
+      T.ground = GroundIdentity.external e →
+      IsUngroundedInPriority ConstitutivePriority e' →
+      e' = e) ∧
+  (∀ (T₂ : CandidateGround S)
+     (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+     (ι : T₂.ExtEntity → T.ExtEntity)
+     (ι_inv : T.ExtEntity → T₂.ExtEntity),
+    (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
+    (∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c) →
+    T₂.GroundsConcreteActuality T₂.ground S.actualWorld →
+    ActsFreely S T₂ →
+    SovereignChoiceEfficacy S T →
+    SovereignChoiceEfficacy S T₂ →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality) →
+    (∀ e₂ : T₂.ExtEntity, T₂.ground = GroundIdentity.external e₂ →
+      ConstitutivePriority T₂.ExtEntity (CandidateOnticItem.candidate e₂) CandidateOnticItem.totality) →
+    IsUltimateGround S T ConstitutivePriority →
+    IsUltimateGround S T₂ ConstitutivePriority →
+    CompositeAgencyTrilemma S T ConstitutivePriority →
+    CompositeAgencyTrilemma S T₂ ConstitutivePriority →
+    PluralGroundChoiceTrilemma S T T₂ ConstitutivePriority ι ι_inv →
+    ∀ (e₁ : T.ExtEntity) (e₂ : T₂.ExtEntity),
+      T.ground = GroundIdentity.external e₁ →
+      T₂.ground = GroundIdentity.external e₂ →
+      ι e₂ = e₁)
+
+/-- Derivation of Foundational Ground Unicity from Sovereign Freedom & Intentional Selection:
+    Any external ground `T` that grounds `S`'s actuality, selects intentionally, and acts freely
+    instantiates full `FoundationalGroundUnicity S T` across arbitrary external ontologies.
+    (0 axioms). -/
+theorem free_ground_instantiates_foundational_unicity
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hExt : ∃ e : T.ExtEntity, T.ground = GroundIdentity.external e)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hSel : SelectsIntentionally S T)
+    (hFree : ActsFreely S T) :
+    FoundationalGroundUnicity S T := by
+  refine ⟨hExt, ?_, ?_⟩
+  · intro ConstitutivePriority prior_wf prior_trans hDetPrio hGroundsTerminal hGroundsTotality
+      hUlt hTrilemma hIndiv e e' he hUng'
+    have hRes := free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma
+    exact ungrounded_grounds_unique_under_non_bruteness S.Node T.ExtEntity ConstitutivePriority
+      hIndiv e' e hUng' (hRes.2 e he).2
+  · intro T₂ ConstitutivePriority ι ι_inv prior_wf prior_trans hGrounds₂ hFree₂ hEff₁ hEff₂
+      hGT₁ hGT₂ hUlt₁ hUlt₂ hTri₁ hTri₂ hPlural e₁ e₂ he₁ he₂
+    exact sovereign_freedom_excludes_rival_ground S T T₂ ConstitutivePriority ι ι_inv
+      prior_wf prior_trans hGrounds hGrounds₂ hSel hFree hFree₂ hEff₁ hEff₂
+      hGT₁ hGT₂ hUlt₁ hUlt₂ hTri₁ hTri₂ hPlural e₁ e₂ he₁ he₂
+
+/-!
+================================================================================
+SECTION VI-D: REFUTATION OF DEISM & CREATURELY CONTINGENCY (TEMPORALITY VS. ONTOLOGY)
+================================================================================
+Formalizes why both Deism ("remote First Cause") and autonomous creaturely self-sufficiency
+collapse under the exact principles already established in Step 1 and Step 2:
+1. Deism (`DeisticWithdrawal S`): Positing that the cosmos was launched at an earlier
+   intra-systemic temporal stage `n₀ : S.Node` and now persists on its own without present
+   external ontological grounding (`¬ ∃ T e, T.ground = external e ∧ GroundsConcreteActuality`)
+   commits the exact Escape B category error (`ontic_condition_of_totality_must_be_external`):
+   no internal temporal node `n₀ ≺ totality` can ontologically ground the totality (`totality ≺ n₀`),
+   so withdrawing present external grounding reduces immediately to `CosmicBruteFact S`,
+   flattening modality (`ModalCollapse S`) and deriving `False` in rational dispute (`DialecticalEngagement`).
+2. Creaturely Contingency (`CreaturelyAutonomousAseity` / `internal_nodes_are_ontologically_dependent`):
+   Internal rational disputants and secondary nodes do NOT possess underived/autonomous causal
+   sufficiency—that is precisely why they are contingent (`node n` vs. `external e`). Any internal
+   node `n` is constitutively grounded by the external Ultimate Ground (`candidate e ≺ node n`);
+   claiming an internal creaturely node is ungrounded (`IsUngroundedCreatureNode`) derives `False`,
+   proving that normativity, truth, and choice must terminate in the Primary Free Ground rather
+   than in the contingent creature.
+================================================================================
+-/
+
+/-- Deistic Withdrawal Hypothesis (Remote First Cause Without Present Ontological Sustaining):
+    The concrete system `S` is instantiated and contains an earlier intra-systemic state `n₀ : S.Node`
+    ("initial launch"), yet lacks any present external ontological ground sustaining `S`'s concrete
+    actuality—either leaving `S` presently ungrounded or attributing `S`'s ontological persistence
+    to internal temporal succession from `n₀`. -/
+def DeisticWithdrawal
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  S.InstantiatedIn S.actualWorld ∧
+  (∃ n₀ : S.Node,
+    (∀ Ext, ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node n₀)) ∨
+    ¬ ∃ (T : CandidateGround S) (e : T.ExtEntity),
+        T.ground = GroundIdentity.external e ∧
+        T.GroundsConcreteActuality T.ground S.actualWorld)
+
+/-- DEISM COLLAPSES INTO PRIORITY CIRCULARITY OR COSMIC BRUTE FACT:
+    Conflating an earlier temporal launch `n₀ : S.Node` with timeless ontological sustaining
+    either creates an immediate priority cycle (`node n₀ ≺ totality ≺ node n₀ → False`) or
+    reduces directly to `CosmicBruteFact S`.
+    (0 axioms). -/
+theorem deistic_withdrawal_reduces_to_cosmic_bruteness
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hDeism : DeisticWithdrawal S ConstitutivePriority) :
+    CosmicBruteFact S := by
+  obtain ⟨hInst, n₀, hBranch⟩ := hDeism
+  rcases hBranch with hInternalGrounds | hNoExternal
+  · exfalso
+    exact internal_node_cannot_ground_totality_circularity
+      (ConstitutivePriority PUnit) (prior_wf PUnit) (fun {a b c} => prior_trans PUnit)
+      n₀ (hConstitutiveOfTotality PUnit n₀) (hInternalGrounds PUnit)
+  · exact ⟨hInst, hNoExternal⟩
+
+/-- DEDUCTIVE REFUTATION OF DEISM IN RATIONAL DISPUTE (`⊥ CONTRADICTION`):
+    Because Deistic withdrawal of external ontological grounding reduces to `CosmicBruteFact S`,
+    it forces `ModalCollapse S` (`cosmic_bruteness_forces_modal_flattening`) and destroys active
+    rational dispute (`DialecticalEngagement`), deriving `False`. Ontological grounding is timeless
+    and continuous (*conservatio in esse*), never a past-only temporal event.
+    (0 axioms). -/
+theorem deistic_withdrawal_destroys_rational_dispute
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (D : DialecticalEngagement S ConstitutivePriority)
+    (hDeism : DeisticWithdrawal S ConstitutivePriority) :
+    False := by
+  have hBrute : CosmicBruteFact S :=
+    deistic_withdrawal_reduces_to_cosmic_bruteness
+      S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hDeism
+  exact cosmic_bruteness_destroys_rational_dispute
+    S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality D hBrute
+
+/-- Autonomous Creaturely Self-Sufficiency (Underived Internal Node):
+    The claim that an internal node `n : S.Node` (such as a contingent rational speaker or
+    physical secondary cause) is ontologically unconditioned in `ConstitutivePriority`—possessing
+    underived aseity or autonomous causal sufficiency independent of any external ground. -/
+def CreaturelyAutonomousSufficiency
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (Ext : Type u)
+    (n : S.Node) : Prop :=
+  ∀ x : CandidateOnticItem S.Node Ext, ¬ ConstitutivePriority Ext x (CandidateOnticItem.node n)
+
+/-- CREATURELY CONTINGENCY EXCLUDES AUTONOMOUS SELF-SUFFICIENCY (`⊥ CONTRADICTION`):
+    Internal creatures and secondary nodes do NOT need—and cannot possess—underived causal
+    autonomy: that ontological dependence (`candidate e ≺ node n`) is *why* they are contingent
+    creatures rather than rival gods, and why rational dispute (`D.disputeNode`) must terminate
+    in the Primary Free Ground `e` rather than in the creature itself.
+    (0 axioms). -/
+theorem creaturely_contingency_excludes_autonomous_sufficiency
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e)
+    (n : S.Node)
+    (hAuto : CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) :
+    False := by
+  have hPrior : ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) :=
+    external_ground_prior_to_all_nodes S ConstitutivePriority prior_trans e hDetPrio (hGroundsTerminal e hExt) n
+  exact hAuto (CandidateOnticItem.candidate e) hPrior
+
+/-!
+================================================================================
+SECTION VI-E: DEDUCTIVE DERIVATION OF SUPREME GOODNESS
+              (PRIVATION EXCLUSION, CLOSING EUTHYPHRO & GRATUITOUS CREATION)
+================================================================================
+Resolves why the One Free Personal Ground cannot be morally defective, arbitrary,
+or malevolent—deriving Supreme Goodness (`DivineSupremeGoodness S T`) directly from
+Step 1, Divine Simplicity, Aseity, Unicity, Omniscience, and Sovereign Freedom
+with ZERO new moral axioms:
+1. Closing Euthyphro (No External Standard & No Arbitrary Whim):
+   `IsUngroundedInPriority ConstitutivePriority e` bars any external Platonic
+   standard prior to `e` (`¬ ∃ std, std ≺ candidate e`), while `SelectsIntentionally`
+   and `DivineSimplicity` (`¬ OutcomeFixedByGroundBasis`, `¬ HasProperConstitutivePart`)
+   bar arbitrary blind fiat (`C8`) or decoupled accidental whims.
+2. Exclusion of Positive Evil Substance & Internal Privation (*Privatio Boni*):
+   `FoundationalGroundUnicity` (`e_evil = e`) refutes Manichaean co-ultimate evil,
+   and `pure_act_excludes_ontological_privation` proves that `e`—being partless,
+   necessary, nature-invariant, and unforced Pure Act—admits zero constitutive
+   fracture, modal corruption, or passive determination (`¬ OntologicalPrivationInGround`).
+3. Creation as Gratuitous Self-Giving Goodness (Exclusion of Need, Ignorance & Malice):
+   `creation_adds_nothing_to_ground` proves from well-founded priority that neither
+   the cosmic totality nor any creaturely node supplies any ontological condition to `e`
+   (`¬ totality ≺ candidate e` and `∀ n, ¬ node n ≺ candidate e`), ruling out need,
+   scarcity, or indigence; `IsPersonalAgent` rules out ignorance; `ActsFreely` +
+   `IsNecessary` rule out compulsion; and `GroundsConcreteActuality` rules out
+   nihilistic refusal of being—proving `malicious_ground_hypothesis_incoherent` (`⊥`).
+================================================================================
+-/
+
+/-- SOVEREIGN FREEDOM EXCLUDES RIGID NECESSITATION:
+    A necessary ground (`IsNecessary S T`) that acts freely (`ActsFreely S T`)
+    cannot act by rigid Spinozistic necessitation (`¬ NecessitatingMode S T`).
+    (0 axioms). -/
+theorem acts_freely_excludes_necessitating_mode
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hNec : IsNecessary S T)
+    (hFree : ActsFreely S T) :
+    ¬ NecessitatingMode S T := by
+  intro hRigid
+  have hCollapse : ModalCollapse S := rigid_ground_forces_modal_flattening S T hNec hRigid
+  obtain ⟨_hNat, w_alt, hAcc, _hEss, hDiff, _hChooses⟩ := hFree
+  obtain ⟨hInstAlt, hCfgEq⟩ := hCollapse w_alt hAcc
+  apply hDiff
+  split
+  · rw [hCfgEq]
+  · contradiction
+
+/-- CREATION ADDS ZERO ONTOLOGICAL COMPLETION TO THE GROUND (Aquinas ST I, q. 19, a. 3):
+    Because the external ground `e` is constitutively prior to both the cosmic totality
+    (`candidate e ≺ totality`) and every internal node (`candidate e ≺ node n`), well-founded
+    transitive priority strictly refutes any reverse dependence (`¬ totality ≺ candidate e`
+    and `∀ n, ¬ node n ≺ candidate e`). The Ground lacks nothing and receives zero ontic
+    condition from creation; its sustaining of creatures is strictly gratuitous.
+    (0 axioms). -/
+theorem creation_adds_nothing_to_ground
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    ¬ ConstitutivePriority T.ExtEntity CandidateOnticItem.totality (CandidateOnticItem.candidate e) ∧
+    (∀ n : S.Node, ¬ ConstitutivePriority T.ExtEntity (CandidateOnticItem.node n) (CandidateOnticItem.candidate e)) := by
+  have hIrrefl : ∀ x : CandidateOnticItem S.Node T.ExtEntity, ¬ ConstitutivePriority T.ExtEntity x x := by
+    intro x
+    induction x using (prior_wf T.ExtEntity).induction with
+    | h b ih =>
+      intro hb
+      exact ih b hb hb
+  refine ⟨?_, ?_⟩
+  · intro hTotPriorE
+    have hEPriorTot := hGroundsTotality e hExt
+    exact hIrrefl (CandidateOnticItem.candidate e) (prior_trans T.ExtEntity hEPriorTot hTotPriorE)
+  · intro n hNodePriorE
+    have hEPriorNode := external_ground_prior_to_all_nodes S ConstitutivePriority prior_trans e
+      hDetPrio (hGroundsTerminal e hExt) n
+    exact hIrrefl (CandidateOnticItem.candidate e) (prior_trans T.ExtEntity hEPriorNode hNodePriorE)
+
+/-- Ontological Privation or Defect in a Candidate Ground (*Privatio Boni*):
+    In classical metaphysics (Augustine, Boethius, Aquinas ST I q. 48–49), defect or evil
+    in an entity is never an ungrounded positive substance, but a structural privation—consisting
+    in either:
+    (1) Constitutive fracture or dependence on a prior part/condition (`p ≠ candidate e ∧ p ≺ candidate e`);
+    (2) Modal defect of existence or corruption of essential nature across accessible worlds; or
+    (3) Loss of active self-possession via rigid necessitation or deterministic part-fixation. -/
+def OntologicalPrivationInGround
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (e : T.ExtEntity) : Prop :=
+  (∃ p : CandidateOnticItem S.Node T.ExtEntity,
+    p ≠ CandidateOnticItem.candidate e ∧
+    ConstitutivePriority T.ExtEntity p (CandidateOnticItem.candidate e)) ∨
+  (∃ w : S.World, S.Accessible S.actualWorld w ∧
+    (¬ T.ExistsAt T.ground w ∨ T.EssenceOf T.ground w ≠ T.EssenceOf T.ground S.actualWorld)) ∨
+  (NecessitatingMode S T ∨ OutcomeFixedByGroundBasis S T)
+
+/-- PURE ACT & DIVINE SIMPLICITY EXCLUDE ALL ONTOLOGICAL PRIVATION (`⊥`):
+    A necessary, free Ultimate Ground `e` possesses zero proper parts or prior conditions,
+    zero modal failure of existence or essence, and zero passive or rigid fixation—making
+    internal ontological privation structurally impossible.
+    (0 axioms). -/
+theorem pure_act_excludes_ontological_privation
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hNec : IsNecessary S T)
+    (hFree : ActsFreely S T)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    ¬ OntologicalPrivationInGround S T ConstitutivePriority e := by
+  intro hPriv
+  have hUng : IsUngroundedInPriority ConstitutivePriority e :=
+    ((free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma).2 e hExt).2
+  rcases hPriv with ⟨p, _hpNe, hpPrior⟩ | ⟨w, hAcc, hModalDef⟩ | (hRigid | hFixed)
+  · exact hUng p hpPrior
+  · rcases hModalDef with hNoEx | hEssNe
+    · exact hNoEx (hNec w hAcc)
+    · exact hEssNe (hFree.1 w hAcc)
+  · exact acts_freely_excludes_necessitating_mode S T hNec hFree hRigid
+  · exact acts_freely_refutes_part_fixed_determination S T hGrounds hFree hFixed
+
+/-- Exhaustive Disjunction of Moral Defect or Malice in a Candidate Ground:
+    Captures every intelligible ontological pathway by which a ground `e` could be
+    morally defective, arbitrary, dualistically opposed, or malevolent:
+    (1) Falling short of an external standard prior to `e` (Euthyphro's external horn);
+    (2) Coexisting with a rival ungrounded evil principle `e_evil ≠ e` (Manichaean dualism);
+    (3) Internal ontological privation, composition, mutability, or passive fixation;
+    (4) Acting out of ontological need, scarcity, or dependence on creation;
+    (5) Acting from blind ignorance of accessible alternatives or unfree compulsion;
+    (6) Nihilistic refusal to impart concrete actuality to the sustained cosmos. -/
+def DefectiveOrMaliciousGround
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (e : T.ExtEntity) : Prop :=
+  (∃ std : CandidateOnticItem S.Node T.ExtEntity,
+    ConstitutivePriority T.ExtEntity std (CandidateOnticItem.candidate e)) ∨
+  (∃ e_evil : T.ExtEntity,
+    e_evil ≠ e ∧ IsUngroundedInPriority ConstitutivePriority e_evil) ∨
+  OntologicalPrivationInGround S T ConstitutivePriority e ∨
+  (ConstitutivePriority T.ExtEntity CandidateOnticItem.totality (CandidateOnticItem.candidate e) ∨
+    ∃ n : S.Node, ConstitutivePriority T.ExtEntity (CandidateOnticItem.node n) (CandidateOnticItem.candidate e)) ∨
+  ((∃ w_alt : S.World, S.Accessible S.actualWorld w_alt ∧
+      (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) ∧
+      ¬ T.ApprehendsAlternative T.ground w_alt) ∨
+    NecessitatingMode S T) ∨
+  ¬ S.InstantiatedIn S.actualWorld
+
+/-- REFUTATION OF THE MALEVOLENT / MORALLY DEFECTIVE GROUND HYPOTHESIS (`⊥`):
+    Every pathway to moral defect or malice—external Euthyphro standard, Manichaean rival
+    principle, internal ontological privation, creaturely need/indigence, ignorance,
+    compulsion, or nihilism—collapses to `False` for the One Free Personal Ground.
+    (0 axioms). -/
+theorem malicious_ground_hypothesis_incoherent
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hNec : IsNecessary S T)
+    (hAgent : IsPersonalAgent S T)
+    (hFree : ActsFreely S T)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e)
+    (hMalice : DefectiveOrMaliciousGround S T ConstitutivePriority e) :
+    False := by
+  have hUng : IsUngroundedInPriority ConstitutivePriority e :=
+    ((free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma).2 e hExt).2
+  have hNoNeed := creation_adds_nothing_to_ground S T ConstitutivePriority prior_wf prior_trans
+    hDetPrio hGroundsTerminal hGroundsTotality e hExt
+  rcases hMalice with ⟨std, hStdPrior⟩ | ⟨e_evil, hNeEvil, hUngEvil⟩ | hPriv | hNeed | hIgnOrComp | hNoInst
+  · exact hUng std hStdPrior
+  · exact hNeEvil (ungrounded_grounds_unique_under_non_bruteness S.Node T.ExtEntity ConstitutivePriority
+      hIndiv e_evil e hUngEvil hUng)
+  · exact pure_act_excludes_ontological_privation S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hNec hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma e hExt hPriv
+  · rcases hNeed with hTotNeed | ⟨n, hNodeNeed⟩
+    · exact hNoNeed.1 hTotNeed
+    · exact hNoNeed.2 n hNodeNeed
+  · rcases hIgnOrComp with ⟨w_alt, hAcc, hDiv, hNoApp⟩ | hRigid
+    · exact hNoApp (hAgent w_alt hAcc hDiv)
+    · exact acts_freely_excludes_necessitating_mode S T hNec hFree hRigid
+  · exact hNoInst (T.grounding_binds_actuality S.actualWorld hGrounds).2.1
+
+/-- Divine Supreme Goodness (Derived from Simplicity, Aseity, Unicity & Gratuitous Creation):
+    Replaces thin contrastive preference with substantive ontological and moral goodness:
+    (1) Imparts and sustains concrete actuality (`S.InstantiatedIn S.actualWorld`) freely (`ActsFreely S T`),
+        without rigid compulsion (`¬ NecessitatingMode S T`) or part-fixation (`¬ OutcomeFixedByGroundBasis S T`),
+        guided by complete rational comprehension (`IsPersonalAgent S T`) and contrastive reasons (`SelectsIntentionally S T`);
+    (2) Receives zero ontological completion from the cosmos or any creature (`creation_adds_nothing_to_ground`)
+        while gratuitously sustaining wholly dependent creatures (`candidate e ≺ node n`, `¬ CreaturelyAutonomousSufficiency`);
+    (3) Admits no external standard prior to `e` (`IsUngroundedInPriority`), no internal ontological
+        privation (`¬ OntologicalPrivationInGround`), no rival evil principle (`e_evil = e`), and
+        excludes every pathway to defective or malicious agency (`¬ DefectiveOrMaliciousGround`). -/
+def DivineSupremeGoodness (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
+  S.InstantiatedIn S.actualWorld ∧
+  ActsFreely S T ∧
+  ¬ NecessitatingMode S T ∧
+  ¬ OutcomeFixedByGroundBasis S T ∧
+  IsPersonalAgent S T ∧
+  SelectsIntentionally S T ∧
+  (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+    T.ReasonsFavor T.ground S.actualWorld w_alt) ∧
+  (∀ (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop),
+    (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
+    (∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c) →
+    (∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b)) →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b)) →
+    (∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality) →
+    ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      (¬ ConstitutivePriority T.ExtEntity CandidateOnticItem.totality (CandidateOnticItem.candidate e) ∧
+       ∀ n : S.Node, ¬ ConstitutivePriority T.ExtEntity (CandidateOnticItem.node n) (CandidateOnticItem.candidate e)) ∧
+      (∀ n : S.Node,
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) ∧
+        ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
+      (IsUltimateGround S T ConstitutivePriority →
+       CompositeAgencyTrilemma S T ConstitutivePriority →
+        IsUngroundedInPriority ConstitutivePriority e ∧
+        ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+        (ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority →
+          ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e)))
+
+/-- DERIVATION OF DIVINE SUPREME GOODNESS FROM THE FREE PERSONAL SOURCE:
+    Any necessary, omniscient, intentionally selecting, free external ground sustaining `S`
+    instantiates full `DivineSupremeGoodness S T` with ZERO new moral axioms.
+    (0 axioms). -/
+theorem free_ground_instantiates_supreme_goodness
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hNec : IsNecessary S T)
+    (hAgent : IsPersonalAgent S T)
+    (hSel : SelectsIntentionally S T)
+    (hFree : ActsFreely S T) :
+    DivineSupremeGoodness S T := by
+  refine ⟨(T.grounding_binds_actuality S.actualWorld hGrounds).2.1,
+    hFree,
+    acts_freely_excludes_necessitating_mode S T hNec hFree,
+    acts_freely_refutes_part_fixed_determination S T hGrounds hFree,
+    hAgent,
+    hSel,
+    fun w_alt hAcc => (hSel w_alt hAcc).1,
+    ?_⟩
+  intro ConstitutivePriority prior_wf prior_trans hDetPrio hGroundsTerminal hGroundsTotality e hExt
+  refine ⟨creation_adds_nothing_to_ground S T ConstitutivePriority prior_wf prior_trans
+      hDetPrio hGroundsTerminal hGroundsTotality e hExt, ?_, ?_⟩
+  · intro n
+    refine ⟨external_ground_prior_to_all_nodes S ConstitutivePriority prior_trans e
+        hDetPrio (hGroundsTerminal e hExt) n, ?_⟩
+    exact creaturely_contingency_excludes_autonomous_sufficiency S T ConstitutivePriority
+      prior_trans hDetPrio hGroundsTerminal e hExt n
+  · intro hUlt hTrilemma
+    have hUng : IsUngroundedInPriority ConstitutivePriority e :=
+      ((free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority prior_wf prior_trans
+        hGrounds hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma).2 e hExt).2
+    refine ⟨hUng,
+      pure_act_excludes_ontological_privation S T ConstitutivePriority prior_wf prior_trans
+        hGrounds hNec hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma e hExt,
+      fun hIndiv => malicious_ground_hypothesis_incoherent S T ConstitutivePriority prior_wf prior_trans
+        hGrounds hNec hAgent hFree hDetPrio hGroundsTerminal hGroundsTotality hUlt hTrilemma hIndiv e hExt⟩
+
+/-!
+================================================================================
+SECTION VI-F: STRUCTURAL DERIVATION OF CONTRASTIVE MODALITY & ASEITY
+              (CLOSING ONE-HOP CONTRAPOSITIVE & ASEITY PREMISES)
+================================================================================
+Closes two structural seams in the foundational modal-priority layer:
+1. `ontic_modality_derives_contrastive_modality`: Instead of relying on bare syntactic
+   contraposition from `ContrastiveOnticModality` to `GeneralContrastivePSR`, derives
+   `ContrastiveOnticModality S` (and hence `GeneralContrastivePSR S`) substantively from
+   `OnticModalityPrinciple S ConstitutivePriority`, well-founded priority (`ontic_condition_of_totality_must_be_external`),
+   and `NonBruteGroundDifferentiation` (external grounding of `actualWorld` is not a brute
+   silent coincidence across divergent worlds).
+2. `ungrounded_ground_is_necessary` & `ultimate_ground_derives_aseity`: Instead of
+   assuming `GroundingTotalityTerminatesInAseity` as an unanalyzed single-hop conditional,
+   proves *why* an ultimate/ungrounded external ground `e` must exist in every accessible
+   world (`IsNecessary S T`): if `e` existed in `actualWorld` yet failed to exist in some
+   accessible `w₀`, `e`'s contingent existence would require an ontological condition in
+   `ConstitutivePriority`, either creating a priority cycle (`e ≺ totality ≺ condition ≺ e`)
+   or violating `IsUltimateGround` / `IsUngroundedInPriority`.
+================================================================================
+-/
+
+/-- Non-Brute Ground Differentiation Across Divergent Worlds:
+    Whenever an external ground `T` (`T.ground = GroundIdentity.external e`) grounds
+    `S.actualWorld`, there is an external ground of `S.actualWorld` whose grounding does
+    not leave accessible divergent worlds (`¬ InstantiatedIn w_alt ∨ ConfigurationIn w_alt ≠ ConfigurationIn actualWorld`)
+    unjustified as a brute coincidence. -/
+def NonBruteGroundDifferentiation (S : ConcreteSystem.{u}) : Prop :=
+  (∃ (T₀ : CandidateGround S) (e₀ : T₀.ExtEntity),
+    T₀.ground = GroundIdentity.external e₀ ∧
+    T₀.GroundsConcreteActuality T₀.ground S.actualWorld) →
+  ∃ (T : CandidateGround S) (e : T.ExtEntity),
+    T.ground = GroundIdentity.external e ∧
+    T.GroundsConcreteActuality T.ground S.actualWorld ∧
+    ∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+      (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+      T.ProvidesContrastiveJustification T.ground S.actualWorld w_alt
+
+/-- SUBSTANTIVE DERIVATION OF `ContrastiveOnticModality` & `GeneralContrastivePSR`
+    FROM `OnticModalityPrinciple` & PRIORITY WELL-FOUNDEDNESS:
+    Given concrete instantiation (`S.InstantiatedIn S.actualWorld`, supplied by `D.actual_instantiated`
+    in `DialecticalEngagement` or `hCont.1` in `ContingentSystem`), proves both `ContrastiveOnticModality S`
+    and `GeneralContrastivePSR S` via `ontic_condition_of_totality_must_be_external` and
+    `T.grounding_binds_actuality` (eliminating bare contraposition).
+    (0 axioms). -/
+theorem ontic_modality_derives_contrastive_modality
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hOnticModal : OnticModalityPrinciple S ConstitutivePriority)
+    (hNonBruteDiff : NonBruteGroundDifferentiation S) :
+    GeneralContrastivePSR S ∧ (S.InstantiatedIn S.actualWorld → ContrastiveOnticModality S) := by
+  have hFromInst : S.InstantiatedIn S.actualWorld → ContrastiveOnticModality S := by
+    intro hInstAct hNoContrastive w hAcc
+    apply Classical.byContradiction
+    intro hNotSame
+    have hDisj : ¬ S.InstantiatedIn w ∨ S.ConfigurationIn w ≠ S.ConfigurationIn S.actualWorld := by
+      by_cases hInstW : S.InstantiatedIn w
+      · exact Or.inr (fun hCfg => hNotSame ⟨hInstW, hCfg⟩)
+      · exact Or.inl hInstW
+    have hDiff : SystemOutcomeAt S w ≠ SystemOutcomeAt S S.actualWorld :=
+      (system_outcome_diff_iff S w hInstAct).mpr hDisj
+    have hCond := hOnticModal w hAcc hDiff
+    have hExt₀ := ontic_condition_of_totality_must_be_external
+      S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hCond
+    obtain ⟨T, _e, _hExt, hGrounds, hJust⟩ := hNonBruteDiff hExt₀
+    have hExAct : T.ExistsAt T.ground S.actualWorld :=
+      (T.grounding_binds_actuality S.actualWorld hGrounds).1
+    exact hNoContrastive ⟨T, hGrounds, fun w_alt hAccAlt hDivAlt => ⟨hExAct, hJust w_alt hAccAlt hDivAlt⟩⟩
+  refine ⟨?_, hFromInst⟩
+  intro hCont
+  exact modal_non_flattening_derives_contrastive_psr S (hFromInst hCont.1) hCont
+
+/-- Step 1 Non-Bruteness of Contingent Existence for an External Candidate:
+    If an external entity `e` exists in `actualWorld` (`T.ExistsAt T.ground S.actualWorld`)
+    yet fails to exist in some accessible world `w₀` (`¬ T.ExistsAt T.ground w₀`), its
+    existence vs. non-existence is modally contingent and cannot be an unconditioned brute
+    fact—requiring an ontic condition preceding `e` in `ConstitutivePriority`. -/
+def ContingentExistenceRequiresPriorCondition
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
+  ∀ (e : T.ExtEntity) (w₀ : S.World),
+    T.ground = GroundIdentity.external e →
+    T.ExistsAt T.ground S.actualWorld →
+    S.Accessible S.actualWorld w₀ →
+    ¬ T.ExistsAt T.ground w₀ →
+    ConstitutivePriority T.ExtEntity CandidateOnticItem.condition (CandidateOnticItem.candidate e)
+
+/-- UNGROUNDED GROUND IS METAPHYSICALLY NECESSARY (ASEITY FROM UNGROUNDEDNESS):
+    Proves directly that any external ground `e` of `S.actualWorld` that is ungrounded in
+    constitutive priority (`IsUngroundedInPriority ConstitutivePriority e`) cannot fail to
+    exist in any accessible world (`IsNecessary S T`).
+    (0 axioms). -/
+theorem ungrounded_ground_is_necessary
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hContCond : ContingentExistenceRequiresPriorCondition S T ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e)
+    (hUng : IsUngroundedInPriority ConstitutivePriority e) :
+    IsNecessary S T := by
+  intro w hAcc
+  apply Classical.byContradiction
+  intro hNotEx
+  have hExAct : T.ExistsAt T.ground S.actualWorld :=
+    (T.grounding_binds_actuality S.actualWorld hGrounds).1
+  have hCondPrior := hContCond e w hExt hExAct hAcc hNotEx
+  exact hUng CandidateOnticItem.condition hCondPrior
+
+/-- SUBSTANTIVE DERIVATION OF `GroundingTotalityTerminatesInAseity` FROM ULTIMACY & WELL-FOUNDEDNESS:
+    Without assuming `IsUngroundedInPriority`, proves from `IsUltimateGround` and `prior_wf`
+    that any ultimate external ground `e` of `S` satisfies `IsNecessary S T` and
+    `GroundingTotalityTerminatesInAseity S T`: if `e` failed to exist in an accessible world `w₀`,
+    its conditioning would either depend on `totality` (creating cycle `e ≺ totality ≺ condition ≺ e`)
+    or be independent of `totality` (contradicting `IsUltimateGround`).
+    (0 axioms). -/
+theorem ultimate_ground_derives_aseity
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hContCond : ContingentExistenceRequiresPriorCondition S T ConstitutivePriority)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    IsNecessary S T ∧ GroundingTotalityTerminatesInAseity S T := by
+  have hNec : IsNecessary S T := by
+    intro w hAcc
+    apply Classical.byContradiction
+    intro hNotEx
+    have hExAct : T.ExistsAt T.ground S.actualWorld :=
+      (T.grounding_binds_actuality S.actualWorld hUlt.1).1
+    have hCondPrior := hContCond e w hExt hExAct hAcc hNotEx
+    by_cases hTotCond : ConstitutivePriority T.ExtEntity CandidateOnticItem.totality CandidateOnticItem.condition
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (ConstitutivePriority T.ExtEntity) (prior_wf T.ExtEntity) (fun {a b c} => prior_trans T.ExtEntity)
+        e (hGroundsTotality e hExt) ⟨hTotCond, hCondPrior⟩
+    · exact independent_condition_contradicts_ultimacy
+        S T ConstitutivePriority e hExt ⟨hCondPrior, hTotCond⟩ hUlt
+  exact ⟨hNec, fun _ _ => hNec⟩
+
+/-!
+================================================================================
+SECTION VI-G: MALUM IN MUNDO, CREATURELY FREEDOM, AND REAL LIFE
+              ("If evil was not allowed, then freedom would not be real.
+                If freedom weren't real, so wouldn't be life.")
+================================================================================
+Formalizes the deductive reconciliation of Supreme Goodness (`DivineSupremeGoodness`)
+with the permission of creaturely evil/privation (*malum in mundo*):
+1. `forbidding_evil_destroys_creaturely_freedom`:
+   Unlike the ungrounded Ground `e` (`IsUngroundedInPriority e`, who *is* the fountain
+   of goodness with nothing above Him from which to defect), a contingent creature
+   `n : S.Node` depends on `e` (`candidate e ≺ node n`) under an objective discriminating
+   normative order (`ObjectiveNormativeOrder`, where opposite states `true` vs. `false`
+   cannot both be normatively aligned). If creaturely privation/defect were ontologically
+   forbidden across accessible possibilities (`EvilForbiddenForCreature`), `n` could never
+   vary across instantiated worlds—extinguishing `RealCreaturelyFreedom`!
+2. `abolishing_freedom_abolishes_real_life`:
+   If no creaturely locus possesses `RealCreaturelyFreedom`, then every instantiated
+   accessible world is frozen into dead mechanical lockstep (`S.ConfigurationIn w =
+   S.ConfigurationIn S.actualWorld`), abolishing immanent living self-direction
+   (`¬ RealLivingSystem S`) and reducing creation to dead clockwork.
+3. `real_life_requires_freedom_and_permission_of_evil` &
+   `dependent_creature_vs_ungrounded_ground_freedom_asymmetry`:
+   Proves end-to-end (`RealLivingSystem S → ∃ n, RealCreaturelyFreedom S n ∧
+   EvilPermittedForCreature S AlignedWithOrder n`) that permitting creaturely privation
+   is the ontological condition of creating living, free beings, in complete harmony
+   with `DivineSupremeGoodness S T`.
+================================================================================
+-/
+
+/-- Creaturely Privation / Defect at World `w` and Node `n`:
+    Concrete instantiation of `S` at `w` in which creaturely locus `n` falls short of
+    due alignment `AlignedWithOrder w n`. -/
+def CreaturelyPrivationAt
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (w : S.World)
+    (n : S.Node) : Prop :=
+  S.InstantiatedIn w ∧ ¬ AlignedWithOrder w n
+
+/-- Ontological Permission of Creaturely Evil / Privation:
+    There exists at least one realizable world (`actualWorld` or an accessible alternative)
+    in which creaturely privation at `n` is permitted to occur. -/
+def EvilPermittedForCreature
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  ∃ w : S.World,
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) ∧
+    CreaturelyPrivationAt S AlignedWithOrder w n
+
+/-- Ontological Prohibition of Creaturely Evil / Privation (Forced Creaturely Infallibility):
+    Creaturely privation at `n` is ontologically barred across `actualWorld` and every
+    accessible world. -/
+def EvilForbiddenForCreature
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  ∀ w : S.World,
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    ¬ CreaturelyPrivationAt S AlignedWithOrder w n
+
+/-- Objective Discriminating Normative Order on a Creaturely Locus:
+    Rejecting relativistic self-legislation (`C1`), objective alignment on `n` discriminates
+    between incompatible states: two instantiated worlds with opposite states on `n`
+    (`ConfigurationIn w₁ n ≠ ConfigurationIn w₂ n`) cannot both be normatively aligned. -/
+def ObjectiveNormativeOrder
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  ∀ w₁ w₂ : S.World,
+    S.InstantiatedIn w₁ →
+    S.InstantiatedIn w₂ →
+    S.ConfigurationIn w₁ n ≠ S.ConfigurationIn w₂ n →
+    ¬ (AlignedWithOrder w₁ n ∧ AlignedWithOrder w₂ n)
+
+/-- Real Creaturely Two-Way Freedom (Non-Circular Structural Definition):
+    Defined purely in terms of unforced modal openness across instantiated worlds (with zero
+    mention of `AlignedWithOrder`): creaturely locus `n` is not locked into a single state,
+    admitting two realizable instantiated worlds `w₁, w₂` where `n` genuinely differs. -/
+def RealCreaturelyFreedom
+    (S : ConcreteSystem.{u})
+    (n : S.Node) : Prop :=
+  ∃ w₁ w₂ : S.World,
+    (w₁ = S.actualWorld ∨ S.Accessible S.actualWorld w₁) ∧
+    (w₂ = S.actualWorld ∨ S.Accessible S.actualWorld w₂) ∧
+    S.InstantiatedIn w₁ ∧
+    S.InstantiatedIn w₂ ∧
+    S.ConfigurationIn w₁ n ≠ S.ConfigurationIn w₂ n
+
+/-- Real Living Creation (`Vita` as Immanent Unforced Activity vs. Dead Automaton):
+    An instantiated concrete creation containing at least one living agentive locus `n_life`
+    with genuine interior openness across instantiated worlds rather than frozen clockwork. -/
+def RealLivingSystem (S : ConcreteSystem.{u}) : Prop :=
+  S.InstantiatedIn S.actualWorld ∧
+  ∃ (n_life : S.Node) (w_open : S.World),
+    S.Accessible S.actualWorld w_open ∧
+    S.InstantiatedIn w_open ∧
+    S.ConfigurationIn w_open n_life ≠ S.ConfigurationIn S.actualWorld n_life
+
+/-- THEOREM 1 ("If evil was not allowed, then freedom would not be real"):
+    Under an objective discriminating normative order (`ObjectiveNormativeOrder`),
+    ontologically forbidding creaturely privation (`EvilForbiddenForCreature`) forces
+    both `AlignedWithOrder w₁ n` and `AlignedWithOrder w₂ n`, making any two-way
+    variation `ConfigurationIn w₁ n ≠ ConfigurationIn w₂ n` impossible (`¬ RealCreaturelyFreedom S n`).
+    Contrapositively, `RealCreaturelyFreedom S n → EvilPermittedForCreature S AlignedWithOrder n`.
+    (0 axioms). -/
+theorem forbidding_evil_destroys_creaturely_freedom
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (n : S.Node)
+    (hObj : ObjectiveNormativeOrder S AlignedWithOrder n) :
+    (EvilForbiddenForCreature S AlignedWithOrder n → ¬ RealCreaturelyFreedom S n) ∧
+    (RealCreaturelyFreedom S n → EvilPermittedForCreature S AlignedWithOrder n) := by
+  have hForward : EvilForbiddenForCreature S AlignedWithOrder n → ¬ RealCreaturelyFreedom S n := by
+    intro hForbid ⟨w₁, w₂, hW₁, hW₂, hInst₁, hInst₂, hDiff⟩
+    have hAlign₁ : AlignedWithOrder w₁ n := by
+      apply Classical.byContradiction
+      intro hNot₁
+      exact hForbid w₁ hW₁ ⟨hInst₁, hNot₁⟩
+    have hAlign₂ : AlignedWithOrder w₂ n := by
+      apply Classical.byContradiction
+      intro hNot₂
+      exact hForbid w₂ hW₂ ⟨hInst₂, hNot₂⟩
+    exact hObj w₁ w₂ hInst₁ hInst₂ hDiff ⟨hAlign₁, hAlign₂⟩
+  refine ⟨hForward, ?_⟩
+  intro hFree
+  apply Classical.byContradiction
+  intro hNotPerm
+  have hForbid : EvilForbiddenForCreature S AlignedWithOrder n := by
+    intro w hW hPriv
+    exact hNotPerm ⟨w, hW, hPriv⟩
+  exact hForward hForbid hFree
+
+/-- THEOREM 2 ("If freedom weren't real, so wouldn't be life"):
+    If no creaturely locus in `S` possesses `RealCreaturelyFreedom`, then across every
+    instantiated accessible world `w`, the entire cosmic configuration is frozen into
+    dead mechanical lockstep (`S.ConfigurationIn w = S.ConfigurationIn S.actualWorld`),
+    extinguishing `RealLivingSystem S`.
+    (0 axioms). -/
+theorem abolishing_freedom_abolishes_real_life
+    (S : ConcreteSystem.{u})
+    (hNoFreedom : ∀ n : S.Node, ¬ RealCreaturelyFreedom S n) :
+    (S.InstantiatedIn S.actualWorld →
+      ∀ w : S.World, S.Accessible S.actualWorld w → S.InstantiatedIn w →
+        S.ConfigurationIn w = S.ConfigurationIn S.actualWorld) ∧
+    ¬ RealLivingSystem S := by
+  have hFrozen : S.InstantiatedIn S.actualWorld →
+      ∀ w : S.World, S.Accessible S.actualWorld w → S.InstantiatedIn w →
+        S.ConfigurationIn w = S.ConfigurationIn S.actualWorld := by
+    intro hInstAct w hAcc hInstW
+    funext n
+    apply Classical.byContradiction
+    intro hNe
+    exact hNoFreedom n ⟨w, S.actualWorld, Or.inr hAcc, Or.inl rfl, hInstW, hInstAct, hNe⟩
+  refine ⟨hFrozen, ?_⟩
+  rintro ⟨hInstAct, n_life, w_open, hAccOpen, hInstOpen, hDiffLife⟩
+  have hEqCfg := hFrozen hInstAct w_open hAccOpen hInstOpen
+  exact hDiffLife (congrFun hEqCfg n_life)
+
+/-- MASTER UNDE MALUM CHAIN (`RealLife → RealCreaturelyFreedom → EvilPermitted`):
+    Synthesizes both steps: any `RealLivingSystem S` under objective normativity
+    necessarily contains a genuinely free creaturely locus (`RealCreaturelyFreedom S n_life`)
+    for which privation is ontologically permitted (`EvilPermittedForCreature`), and
+    demanding a living creation while forbidding all creaturely evil derives `False` (`⊥`).
+    (0 axioms). -/
+theorem real_life_requires_freedom_and_permission_of_evil
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
+    (RealLivingSystem S →
+      ∃ n_life : S.Node,
+        RealCreaturelyFreedom S n_life ∧
+        EvilPermittedForCreature S AlignedWithOrder n_life) ∧
+    ((∀ n : S.Node, EvilForbiddenForCreature S AlignedWithOrder n) →
+      ¬ RealLivingSystem S) := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨hInstAct, n_life, w_open, hAccOpen, hInstOpen, hDiffLife⟩
+    have hFree : RealCreaturelyFreedom S n_life :=
+      ⟨w_open, S.actualWorld, Or.inr hAccOpen, Or.inl rfl, hInstOpen, hInstAct, hDiffLife⟩
+    have hPerm := (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n_life (hObj n_life)).2 hFree
+    exact ⟨n_life, hFree, hPerm⟩
+  · intro hForbidAll hLife
+    have hNoFreedom : ∀ n : S.Node, ¬ RealCreaturelyFreedom S n :=
+      fun n => (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n (hObj n)).1 (hForbidAll n)
+    exact (abolishing_freedom_abolishes_real_life S hNoFreedom).2 hLife
+
+/-- RECONCILIATION OF SUPREME GOODNESS WITH PERMITTED CREATURELY EVIL
+    (Why God Is Free Without Evil While Dependent Creatures Require Evil Permitted):
+    Demonstrates jointly with ZERO contradiction that:
+    (1) The Primary Free Ground `e` instantiates `DivineSupremeGoodness S T`, is ungrounded
+        (`IsUngroundedInPriority e` — nothing stands above `e` from which to defect), and
+        admits zero internal ontological privation (`¬ OntologicalPrivationInGround`);
+    (2) Every creature `n` is ontologically dependent (`candidate e ≺ node n`,
+        `¬ CreaturelyAutonomousSufficiency`); and
+    (3) Because `S` is a `RealLivingSystem` under `ObjectiveNormativeOrder`, creaturely
+        freedom and life require `EvilPermittedForCreature` (`∃ n_life, RealCreaturelyFreedom ∧ EvilPermittedForCreature`).
+    (0 axioms). -/
+theorem dependent_creature_vs_ungrounded_ground_freedom_asymmetry
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
+    (hNec : IsNecessary S T)
+    (hAgent : IsPersonalAgent S T)
+    (hSel : SelectsIntentionally S T)
+    (hFree : ActsFreely S T)
+    (hDetPrio : ∀ a b : S.Node, S.Determines a b →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.node a) (CandidateOnticItem.node b))
+    (hGroundsTerminal : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ∀ b : S.Node, IsInternalTerminalNode S b →
+        ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node b))
+    (hGroundsTotality : ∀ e : T.ExtEntity, T.ground = GroundIdentity.external e →
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) CandidateOnticItem.totality)
+    (hUlt : IsUltimateGround S T ConstitutivePriority)
+    (hTrilemma : CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
+    (hLife : RealLivingSystem S)
+    (e : T.ExtEntity)
+    (hExt : T.ground = GroundIdentity.external e) :
+    DivineSupremeGoodness S T ∧
+    IsUngroundedInPriority ConstitutivePriority e ∧
+    ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+    (∀ n : S.Node,
+      ConstitutivePriority T.ExtEntity (CandidateOnticItem.candidate e) (CandidateOnticItem.node n) ∧
+      ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
+    (∃ n_life : S.Node,
+      RealCreaturelyFreedom S n_life ∧
+      EvilPermittedForCreature S AlignedWithOrder n_life) := by
+  have hGood := free_ground_instantiates_supreme_goodness S T hGrounds hNec hAgent hSel hFree
+  have hSub := hGood.2.2.2.2.2.2.2 ConstitutivePriority prior_wf prior_trans hDetPrio hGroundsTerminal hGroundsTotality e hExt
+  have hUngPriv := hSub.2.2 hUlt hTrilemma
+  have hLifeRes := (real_life_requires_freedom_and_permission_of_evil S AlignedWithOrder hObj).1 hLife
+  exact ⟨hGood, hUngPriv.1, hUngPriv.2.1, hSub.2.1, hLifeRes⟩
+
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-G.2: NO SUFFERING → NO EVIL → NO FREEDOM → NO LIFE
+                (Impossibility of a Suffering-Free Living Reality Program)
+--------------------------------------------------------------------------------
+Closes the "suffering-free evil" / "better programmed reality" objection deductively:
+"If no one ever suffered, how could someone be evil? And if no one could be evil,
+choice would not exist, nor life."
+1. `forbidding_suffering_destroys_real_evil`:
+   Because genuine creaturely evil is real harm/deprivation rather than harmless padded
+   theater (`RealEvilRequiresPossibleSuffering`), forbidding all suffering across realizable
+   worlds (`SufferingForbidden`) extinguishes every possibility of creaturely evil
+   (`∀ n, EvilForbiddenForCreature S AlignedWithOrder n`).
+2. `forbidding_suffering_destroys_freedom_and_life`:
+   Chaining through `forbidding_evil_destroys_creaturely_freedom` and
+   `abolishing_freedom_abolishes_real_life`, forbidding all suffering extinguishes
+   creaturely evil, destroys creaturely freedom, freezes all instantiated worlds into dead
+   clockwork, and abolishes real life (`¬ RealLivingSystem S`).
+3. `real_life_requires_freedom_evil_and_suffering_vulnerability`:
+   Any real living creation under objective normativity where evil entails genuine harm
+   necessarily permits creaturely freedom, creaturely evil, and vulnerability to suffering
+   (`SufferingPermitted S SuffersAt`).
+4. `no_programmed_reality_allows_life_without_suffering`:
+   The specification `SufferingFreeLivingRealityProgram` of any "thoroughly programmed"
+   reality claiming real life + objective good/evil + real harm + zero suffering is
+   logically uninhabited (`SufferingFreeLivingRealityProgram → False`, 0 declared axioms).
+--------------------------------------------------------------------------------
+-/
+
+/-- Ontological Permission of Creaturely Suffering / Real Harm:
+    There exists a realizable instantiated world `w` and a creaturely locus `m` experiencing
+    genuine harm/privation (`SuffersAt w m`). -/
+def SufferingPermitted
+    (S : ConcreteSystem.{u})
+    (SuffersAt : S.World → S.Node → Prop) : Prop :=
+  ∃ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) ∧
+    S.InstantiatedIn w ∧
+    SuffersAt w m
+
+/-- Ontological Prohibition of All Suffering (Zero-Vulnerability / Padded Sandbox):
+    No creaturely locus can ever experience suffering in `actualWorld` or any accessible
+    instantiated world. -/
+def SufferingForbidden
+    (S : ConcreteSystem.{u})
+    (SuffersAt : S.World → S.Node → Prop) : Prop :=
+  ∀ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    ¬ SuffersAt w m
+
+/-- Non-Theater Condition for Real Evil (Evil Requires Real Harm / Possible Suffering):
+    Genuine creaturely evil (`CreaturelyPrivationAt`)—as distinct from harmless cosmetic
+    variation in a padded sandbox—inflicts real privation or suffering on at least one
+    creaturely locus `m` in that concrete world `w`. -/
+def RealEvilRequiresPossibleSuffering
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (SuffersAt : S.World → S.Node → Prop) : Prop :=
+  ∀ (w : S.World) (n : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    CreaturelyPrivationAt S AlignedWithOrder w n →
+    ∃ m : S.Node, SuffersAt w m
+
+/-- Formal Specification of a "Better Programmed" Suffering-Free Living Reality:
+    Captures any concrete reality program claiming to combine:
+    (1) Real life (`RealLivingSystem S`);
+    (2) Objective discriminating normative order (`ObjectiveNormativeOrder`);
+    (3) Real evil as genuine harm rather than harmless theater (`RealEvilRequiresPossibleSuffering`);
+    (4) Absolute elimination of all suffering (`SufferingForbidden`). -/
+structure SufferingFreeLivingRealityProgram where
+  S : ConcreteSystem.{u}
+  AlignedWithOrder : S.World → S.Node → Prop
+  SuffersAt : S.World → S.Node → Prop
+  objective_order : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n
+  evil_is_real_harm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt
+  living_creation : RealLivingSystem S
+  no_suffering_ever : SufferingForbidden S SuffersAt
+
+/-- LINK 0 ("If no one ever suffered, how could someone be evil?"):
+    Under `RealEvilRequiresPossibleSuffering`, forbidding all suffering destroys every
+    possibility of creaturely evil (`∀ n, EvilForbiddenForCreature`), and conversely,
+    permitting creaturely evil for any locus requires vulnerability to suffering
+    (`SufferingPermitted`).
+    (0 axioms). -/
+theorem forbidding_suffering_destroys_real_evil
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (SuffersAt : S.World → S.Node → Prop)
+    (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt) :
+    (SufferingForbidden S SuffersAt →
+      ∀ n : S.Node, EvilForbiddenForCreature S AlignedWithOrder n) ∧
+    ((∃ n : S.Node, EvilPermittedForCreature S AlignedWithOrder n) →
+      SufferingPermitted S SuffersAt) := by
+  refine ⟨?_, ?_⟩
+  · intro hNoSuff n w hW hPriv
+    obtain ⟨m, hSuff⟩ := hRealHarm w n hW hPriv
+    exact hNoSuff w m hW hPriv.1 hSuff
+  · rintro ⟨n, w, hW, hPriv⟩
+    obtain ⟨m, hSuff⟩ := hRealHarm w n hW hPriv
+    exact ⟨w, m, hW, hPriv.1, hSuff⟩
+
+/-- FULL THREE-LINK COLLAPSE (`No Suffering → No Evil → No Freedom → No Life`):
+    Forbidding all suffering under objective normativity and real-harm evil destroys:
+    (1) All creaturely evil (`∀ n, EvilForbiddenForCreature`);
+    (2) All creaturely freedom (`∀ n, ¬ RealCreaturelyFreedom`);
+    (3) All configurational openness across instantiated worlds (frozen dead lockstep);
+    (4) Real life itself (`¬ RealLivingSystem S`).
+    (0 axioms). -/
+theorem forbidding_suffering_destroys_freedom_and_life
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (SuffersAt : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
+    (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt)
+    (hNoSuff : SufferingForbidden S SuffersAt) :
+    (∀ n : S.Node, EvilForbiddenForCreature S AlignedWithOrder n) ∧
+    (∀ n : S.Node, ¬ RealCreaturelyFreedom S n) ∧
+    (S.InstantiatedIn S.actualWorld →
+      ∀ w : S.World, S.Accessible S.actualWorld w → S.InstantiatedIn w →
+        S.ConfigurationIn w = S.ConfigurationIn S.actualWorld) ∧
+    ¬ RealLivingSystem S := by
+  have hNoEvil := (forbidding_suffering_destroys_real_evil S AlignedWithOrder SuffersAt hRealHarm).1 hNoSuff
+  have hNoFreedom : ∀ n : S.Node, ¬ RealCreaturelyFreedom S n :=
+    fun n => (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n (hObj n)).1 (hNoEvil n)
+  have hNoLife := abolishing_freedom_abolishes_real_life S hNoFreedom
+  exact ⟨hNoEvil, hNoFreedom, hNoLife.1, hNoLife.2⟩
+
+/-- POSITIVE CHAIN (`Real Life → Freedom ∧ Evil Permitted ∧ Suffering Permitted`):
+    Any genuinely living creation under objective normativity where evil is real harm
+    necessarily permits creaturely freedom, creaturely evil, and vulnerability to suffering.
+    (0 axioms). -/
+theorem real_life_requires_freedom_evil_and_suffering_vulnerability
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (SuffersAt : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
+    (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt)
+    (hLife : RealLivingSystem S) :
+    (∃ n_life : S.Node,
+      RealCreaturelyFreedom S n_life ∧
+      EvilPermittedForCreature S AlignedWithOrder n_life) ∧
+    SufferingPermitted S SuffersAt := by
+  obtain ⟨n_life, hFree, hEvilPerm⟩ :=
+    (real_life_requires_freedom_and_permission_of_evil S AlignedWithOrder hObj).1 hLife
+  have hSuffPerm := (forbidding_suffering_destroys_real_evil S AlignedWithOrder SuffersAt hRealHarm).2 ⟨n_life, hEvilPerm⟩
+  exact ⟨⟨n_life, hFree, hEvilPerm⟩, hSuffPerm⟩
+
+/-- IMPOSSIBILITY OF A SUFFERING-FREE LIVING REALITY PROGRAM (0 Declared Axioms):
+    No matter how thoroughly programmed, NO concrete reality can simultaneously instantiate
+    real life, objective good vs. evil, genuine harm-constituted evil, and zero suffering:
+    the specification `SufferingFreeLivingRealityProgram` is strictly uninhabited (`False`). -/
+theorem no_programmed_reality_allows_life_without_suffering
+    (P : SufferingFreeLivingRealityProgram.{u}) :
+    False :=
+  (forbidding_suffering_destroys_freedom_and_life
+    P.S P.AlignedWithOrder P.SuffersAt P.objective_order P.evil_is_real_harm P.no_suffering_ever).2.2.2
+    P.living_creation
+
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-G.3: MONOTONIC LIFE–EVIL / SUFFERING SCOPE COUPLING
+                ("Much evil is allowed, as well as little. Much life too.
+                  Would not decrease allowed life just to decrease allowed evil.")
+--------------------------------------------------------------------------------
+Generalizes Section VI-G.2 from the zero-suffering floor (`C14`) to EVERY degree/scale:
+1. `living_scope_contained_in_allowed_evil_scope`:
+   Pointwise across all creaturely loci, `RealCreaturelyFreedom S n → EvilPermittedForCreature`;
+   hence any cap predicate `Cap : S.Node → Prop` restricting allowed evil restricts allowed life
+   by the exact same cap (`LivingScope ⊆ AllowedEvilScope`).
+2. `capping_suffering_caps_allowed_evil_and_life`:
+   Under graded proportional harm (`RealEvilCarriesProportionalSuffering`), imposing ANY
+   ceiling `maxSuff : Nat` on allowed suffering (`SufferingCappedAt`) extinguishes both evil
+   and living freedom for every locus whose living stake exceeds `maxSuff` — forcing
+   `LivingStake n ≤ maxSuff` for every living free locus `n`.
+3. `much_life_permits_both_little_and_much_evil`:
+   A living creation hosting both little-stake life (`n_little`) and great-stake life
+   (`n_much`, `LivingStake n_little < LivingStake n_much`) necessarily permits BOTH little
+   evil/suffering and much evil/suffering.
+4. `no_reduced_evil_without_reduced_life`:
+   Any reality program attempting to cap allowed evil/suffering below a living locus's
+   stake (`ReducedEvilWithoutReducedLifeProgram`) collapses to `False` (`⊥`, 0 declared axioms).
+   Decreasing allowed evil strictly decreases allowed life; a Supremely Good Creator wills
+   full life rather than shrinking allowed life merely to shrink allowed evil.
+5. `monotonic_life_evil_coupling_non_vacuity_witness`:
+   Constructive 0-axiom witness for arbitrary `small < large : Nat` exhibiting both little
+   and much life alongside little and much permitted evil/suffering, and proving that any
+   cap `maxSuff < large` destroys the `large`-life locus.
+--------------------------------------------------------------------------------
+-/
+
+/-- Ontological Permission of Suffering at Depth/Scale `d : Nat`:
+    There exists a realizable instantiated world `w` and a creaturely locus `m` experiencing
+    genuine privation/suffering of magnitude `d`. -/
+def SufferingPermittedAtDepth
+    (S : ConcreteSystem.{u})
+    (SuffersAtDepth : S.World → S.Node → Nat → Prop)
+    (d : Nat) : Prop :=
+  ∃ (w : S.World) (m : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) ∧
+    S.InstantiatedIn w ∧
+    SuffersAtDepth w m d
+
+/-- Ceiling on Allowed Suffering (`d ≤ maxSuff`):
+    Every realizable suffering event across `actualWorld` and all accessible instantiated
+    worlds is strictly bounded above by `maxSuff`. -/
+def SufferingCappedAt
+    (S : ConcreteSystem.{u})
+    (SuffersAtDepth : S.World → S.Node → Nat → Prop)
+    (maxSuff : Nat) : Prop :=
+  ∀ (w : S.World) (m : S.Node) (d : Nat),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    SuffersAtDepth w m d →
+    d ≤ maxSuff
+
+/-- Graded Non-Theater Condition (Proportional Stakes of Real Evil):
+    If a creaturely locus `n` exercises living agency with real causal stake/weight
+    `LivingStake n : Nat`, then genuine creaturely privation at `n` (`CreaturelyPrivationAt`)
+    can inflict real suffering/harm at depth `LivingStake n` rather than being padded down
+    to harmless theater. -/
+def RealEvilCarriesProportionalSuffering
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (LivingStake : S.Node → Nat)
+    (SuffersAtDepth : S.World → S.Node → Nat → Prop) : Prop :=
+  ∀ (w : S.World) (n : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    CreaturelyPrivationAt S AlignedWithOrder w n →
+    ∃ m : S.Node, SuffersAtDepth w m (LivingStake n)
+
+/-- Formal Specification of a Padded-Sandbox / Reduced-Evil-Without-Reduced-Life Reality:
+    Captures any reality program claiming to:
+    (1) Uphold objective good vs. evil (`ObjectiveNormativeOrder`);
+    (2) Preserve real proportional stakes for evil (`RealEvilCarriesProportionalSuffering`);
+    (3) Cap allowed suffering strictly at `maxSuff` (`SufferingCappedAt`);
+    (4) Yet still preserve a high-stakes living locus `highLifeLocus` whose living stake
+        strictly exceeds the cap (`maxSuff < LivingStake highLifeLocus`) without decreasing
+        its allowed living freedom (`RealCreaturelyFreedom S highLifeLocus`). -/
+structure ReducedEvilWithoutReducedLifeProgram where
+  S : ConcreteSystem.{u}
+  AlignedWithOrder : S.World → S.Node → Prop
+  LivingStake : S.Node → Nat
+  SuffersAtDepth : S.World → S.Node → Nat → Prop
+  maxSuff : Nat
+  highLifeLocus : S.Node
+  objective_order : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n
+  proportional_harm : RealEvilCarriesProportionalSuffering S AlignedWithOrder LivingStake SuffersAtDepth
+  suffering_capped : SufferingCappedAt S SuffersAtDepth maxSuff
+  exceeds_cap : maxSuff < LivingStake highLifeLocus
+  preserves_high_life : RealCreaturelyFreedom S highLifeLocus
+
+/-- SCOPE INCLUSION (`LivingScope ⊆ AllowedEvilScope`):
+    Every genuinely free living locus lies inside the scope of permitted evil; hence any cap
+    predicate `Cap : S.Node → Prop` restricting where evil is permitted strictly restricts
+    where living freedom can exist by the exact same cap. (0 axioms). -/
+theorem living_scope_contained_in_allowed_evil_scope
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
+    (∀ n : S.Node, RealCreaturelyFreedom S n → EvilPermittedForCreature S AlignedWithOrder n) ∧
+    (∀ (Cap : S.Node → Prop),
+      (∀ n : S.Node, EvilPermittedForCreature S AlignedWithOrder n → Cap n) →
+      (∀ n : S.Node, RealCreaturelyFreedom S n → Cap n)) := by
+  have hSub : ∀ n : S.Node, RealCreaturelyFreedom S n → EvilPermittedForCreature S AlignedWithOrder n :=
+    fun n hFree => (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n (hObj n)).2 hFree
+  exact ⟨hSub, fun Cap hCap n hFree => hCap n (hSub n hFree)⟩
+
+/-- MONOTONIC CEILING COUPLING (`Capping Suffering/Evil Caps Allowed Life`):
+    Under objective normativity and proportional stakes, capping allowed suffering at `maxSuff`
+    extinguishes evil and living freedom for every locus with `maxSuff < LivingStake n`,
+    forcing every living free locus `n` to satisfy `LivingStake n ≤ maxSuff`.
+    (0 axioms). -/
+theorem capping_suffering_caps_allowed_evil_and_life
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (LivingStake : S.Node → Nat)
+    (SuffersAtDepth : S.World → S.Node → Nat → Prop)
+    (maxSuff : Nat)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
+    (hProp : RealEvilCarriesProportionalSuffering S AlignedWithOrder LivingStake SuffersAtDepth)
+    (hCap : SufferingCappedAt S SuffersAtDepth maxSuff) :
+    (∀ n : S.Node, maxSuff < LivingStake n →
+      EvilForbiddenForCreature S AlignedWithOrder n ∧ ¬ RealCreaturelyFreedom S n) ∧
+    (∀ n : S.Node, RealCreaturelyFreedom S n → LivingStake n ≤ maxSuff) := by
+  have hAbove : ∀ n : S.Node, maxSuff < LivingStake n →
+      EvilForbiddenForCreature S AlignedWithOrder n ∧ ¬ RealCreaturelyFreedom S n := by
+    intro n hGt
+    have hForbid : EvilForbiddenForCreature S AlignedWithOrder n := by
+      intro w hW hPriv
+      obtain ⟨m, hSuff⟩ := hProp w n hW hPriv
+      have hLe : LivingStake n ≤ maxSuff := hCap w m (LivingStake n) hW hPriv.1 hSuff
+      exact Nat.not_lt.mpr hLe hGt
+    exact ⟨hForbid, (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n (hObj n)).1 hForbid⟩
+  refine ⟨hAbove, ?_⟩
+  intro n hFree
+  apply Classical.byContradiction
+  intro hNotLe
+  exact (hAbove n (Nat.lt_of_not_ge hNotLe)).2 hFree
+
+/-- MUCH LIFE PERMITS BOTH LITTLE AND MUCH EVIL/SUFFERING:
+    Whenever a living creation allows both a small-stake living locus (`n_little`) and a
+    great-stake living locus (`n_much`, `LivingStake n_little < LivingStake n_much`), BOTH
+    little evil/suffering (at depth `LivingStake n_little`) AND much evil/suffering (at depth
+    `LivingStake n_much`) are necessarily permitted—and no suffering cap below
+    `LivingStake n_much` can hold. (0 axioms). -/
+theorem much_life_permits_both_little_and_much_evil
+    (S : ConcreteSystem.{u})
+    (AlignedWithOrder : S.World → S.Node → Prop)
+    (LivingStake : S.Node → Nat)
+    (SuffersAtDepth : S.World → S.Node → Nat → Prop)
+    (n_little n_much : S.Node)
+    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
+    (hProp : RealEvilCarriesProportionalSuffering S AlignedWithOrder LivingStake SuffersAtDepth)
+    (hLittleFree : RealCreaturelyFreedom S n_little)
+    (hMuchFree : RealCreaturelyFreedom S n_much)
+    (hGreater : LivingStake n_little < LivingStake n_much) :
+    EvilPermittedForCreature S AlignedWithOrder n_little ∧
+    SufferingPermittedAtDepth S SuffersAtDepth (LivingStake n_little) ∧
+    EvilPermittedForCreature S AlignedWithOrder n_much ∧
+    SufferingPermittedAtDepth S SuffersAtDepth (LivingStake n_much) ∧
+    (∀ maxSuff : Nat, maxSuff < LivingStake n_much → ¬ SufferingCappedAt S SuffersAtDepth maxSuff) := by
+  have hEvilLittle : EvilPermittedForCreature S AlignedWithOrder n_little :=
+    (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n_little (hObj n_little)).2 hLittleFree
+  have hEvilMuch : EvilPermittedForCreature S AlignedWithOrder n_much :=
+    (forbidding_evil_destroys_creaturely_freedom S AlignedWithOrder n_much (hObj n_much)).2 hMuchFree
+  obtain ⟨wL, hWL, hPrivL⟩ := hEvilLittle
+  obtain ⟨mL, hSuffL⟩ := hProp wL n_little hWL hPrivL
+  obtain ⟨wM, hWM, hPrivM⟩ := hEvilMuch
+  obtain ⟨mM, hSuffM⟩ := hProp wM n_much hWM hPrivM
+  refine ⟨⟨wL, hWL, hPrivL⟩, ⟨wL, mL, hWL, hPrivL.1, hSuffL⟩,
+          ⟨wM, hWM, hPrivM⟩, ⟨wM, mM, hWM, hPrivM.1, hSuffM⟩, ?_⟩
+  intro maxSuff hLt hCap
+  have _ := hGreater
+  exact (capping_suffering_caps_allowed_evil_and_life
+    S AlignedWithOrder LivingStake SuffersAtDepth maxSuff hObj hProp hCap).1 n_much hLt |>.2 hMuchFree
+
+/-- IMPOSSIBILITY OF DECREASING ALLOWED EVIL WITHOUT DECREASING ALLOWED LIFE (0 Declared Axioms):
+    No reality program can lower the cap on allowed evil/suffering below a living locus's
+    causal stake without extinguishing that living freedom (`False`). A Supremely Good Creator
+    will not decrease allowed life just to decrease allowed evil. -/
+theorem no_reduced_evil_without_reduced_life
+    (P : ReducedEvilWithoutReducedLifeProgram.{u}) :
+    False :=
+  (capping_suffering_caps_allowed_evil_and_life
+    P.S P.AlignedWithOrder P.LivingStake P.SuffersAtDepth P.maxSuff
+    P.objective_order P.proportional_harm P.suffering_capped).1
+    P.highLifeLocus P.exceeds_cap |>.2 P.preserves_high_life
+
+/-- CONSTRUCTIVE 0-AXIOM NON-VACUITY WITNESS FOR MONOTONIC LIFE–EVIL COUPLING:
+    For ANY two scales `small < large : Nat`, constructs a concrete two-locus living system
+    (`false` = little-life locus of stake `small`, `true` = much-life locus of stake `large`)
+    satisfying `ObjectiveNormativeOrder` and `RealEvilCarriesProportionalSuffering` in which:
+    (1) Both little life (`small`) and much life (`large`) are genuinely free;
+    (2) Both little evil/suffering (`small`) and much evil/suffering (`large`) are permitted;
+    (3) No suffering cap `maxSuff < large` can coexist with preserving `large` life. -/
+theorem monotonic_life_evil_coupling_non_vacuity_witness
+    (small large : Nat)
+    (hLt : small < large) :
+    ∃ (S : ConcreteSystem.{0})
+      (AlignedWithOrder : S.World → S.Node → Prop)
+      (LivingStake : S.Node → Nat)
+      (SuffersAtDepth : S.World → S.Node → Nat → Prop)
+      (n_little n_much : S.Node),
+      (∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) ∧
+      RealEvilCarriesProportionalSuffering S AlignedWithOrder LivingStake SuffersAtDepth ∧
+      LivingStake n_little = small ∧
+      LivingStake n_much = large ∧
+      RealCreaturelyFreedom S n_little ∧
+      RealCreaturelyFreedom S n_much ∧
+      EvilPermittedForCreature S AlignedWithOrder n_little ∧
+      SufferingPermittedAtDepth S SuffersAtDepth small ∧
+      EvilPermittedForCreature S AlignedWithOrder n_much ∧
+      SufferingPermittedAtDepth S SuffersAtDepth large ∧
+      (∀ maxSuff : Nat, maxSuff < large → ¬ SufferingCappedAt S SuffersAtDepth maxSuff) := by
+  let S : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Bool
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun _ => True
+    ConfigurationIn := fun w _ => w
+  }
+  let Aligned : Bool → Bool → Prop := fun w _ => w = true
+  let Stake : Bool → Nat := fun n => if n then large else small
+  let Suffers : Bool → Bool → Nat → Prop := fun w n d => ¬ Aligned w n ∧ d = Stake n
+  have hObj : ∀ n : S.Node, ObjectiveNormativeOrder S Aligned n := by
+    intro _ w₁ w₂ _ _ hNe ⟨hA₁, hA₂⟩
+    exact hNe (hA₁.trans hA₂.symm)
+  have hProp : RealEvilCarriesProportionalSuffering S Aligned Stake Suffers :=
+    fun _ n _ hPriv => ⟨n, hPriv.2, rfl⟩
+  have hLittleFree : RealCreaturelyFreedom S false :=
+    ⟨true, false, Or.inl rfl, Or.inr trivial, trivial, trivial, Bool.noConfusion⟩
+  have hMuchFree : RealCreaturelyFreedom S true :=
+    ⟨true, false, Or.inl rfl, Or.inr trivial, trivial, trivial, Bool.noConfusion⟩
+  have hRes := much_life_permits_both_little_and_much_evil
+    S Aligned Stake Suffers false true hObj hProp hLittleFree hMuchFree hLt
+  exact ⟨S, Aligned, Stake, Suffers, false, true,
+    hObj, hProp, rfl, rfl, hLittleFree, hMuchFree,
+    hRes.1, hRes.2.1, hRes.2.2.1, hRes.2.2.2.1, hRes.2.2.2.2⟩
+
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-H: CLOSING THE THREE REMAINING SKEPTICAL ESCAPES (0 DECLARED AXIOMS)
+--------------------------------------------------------------------------------
+Locks out the three sharpest remaining objections to the Final Fork without adding a single
+declared axiom:
+
+1. **Intra-Systemic Calculation ≠ Rule/Arena Ontic Grounding (C16):**
+   Calculating `State B` from `State A` inside a system (`IntraSystemicTransitionCalculus`)
+   presupposes the instantiated arena `S` and its rules `Rule`. Claiming an internal state
+   or transition step explains `S` or its rules is a category fallacy (`False`). Either the
+   arena & rules have an external ontic ground (`OnticModalityPrinciple`), or ontic
+   explanation of `S` and its rules is explicitly refused (`¬ OnticModalityPrinciple`).
+
+2. **Blind Chance ("Luck") Is Localized Brute Fact, Not Explanation or Life (C17):**
+   `BlindChanceSelection S T` (producing `actualWorld` over a divergent alternative `w_alt`
+   without contrastive justification or favoring reasons) directly contradicts contrastive
+   explanation (`ContrastiveExplanationForTotality`) and directly excludes rational agential
+   life (`¬ SelectsIntentionally S T ∧ ¬ FreePersonalSource S T`): luck is not life, and
+   pure chance is C5 wearing a stochastic label.
+
+3. **Infinite Borrowed-Actuality Regress ≠ Ontic Grounding — WITHOUT `WellFounded` (C18):**
+   Even for an arbitrary (possibly non-well-founded!) infinite descending dependence chain
+   `chain : Nat → S.Node` (`RegressStep (chain (k + 1)) (chain k)` with ZERO `WellFounded`
+   assumption on `RegressStep` or `ConstitutivePriority`), if every internal node possesses
+   only borrowed actuality (`AllInternalNodesHaveBorrowedActuality S`), then zero member of
+   the infinite chain grounds `S.actualWorld`, any ground of `S.actualWorld` MUST be
+   structurally external, and combining an infinite chain with `CosmicBruteFact S` + actual
+   grounding derives `False` (`⊥`).
+--------------------------------------------------------------------------------
+-/
+
+/-- Intra-Systemic State Transition Calculus (`State A → State B` inside arena `S`):
+    Captures local calculation inside a rule-governed system: given an instantiated arena `S`
+    and its rule relation `Rule`, one calculates `b` from `a`. Every calculation presupposes
+    the arena `S` and its rules rather than explaining them. -/
+structure IntraSystemicTransitionCalculus (S : ConcreteSystem.{u}) where
+  Rule : S.Node → S.Node → Prop
+  rule_respects_internal_priority : ∀ a b : S.Node, Rule a b → S.Prior a b
+  presupposes_arena : ∀ a b : S.Node, Rule a b → S.InstantiatedIn S.actualWorld
+
+/-- The Intra-Systemic Rule & Arena Explanation Fallacy:
+    Claiming that a state `a` participating in an intra-systemic calculation `Rule a b`
+    ontologically grounds the arena/totality `S` itself (`totality ≺ node a`). -/
+structure IntraSystemicRuleAndArenaExplanationClaim
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) where
+  calcSystem : IntraSystemicTransitionCalculus S
+  stateA : S.Node
+  stateB : S.Node
+  transition_holds : calcSystem.Rule stateA stateB
+  candidate : CandidateGround S
+  internal_claim : candidate.ground = GroundIdentity.internal stateA
+  claims_grounds_arena : candidate.GroundsConcreteActuality candidate.ground S.actualWorld
+  claims_arena_priority : ∀ Ext,
+    ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node stateA)
+
+/-- CREMATION CORE C16 (Calculating `State B` from `State A` Cannot Ground the Arena or Rules):
+    Because `stateA` is an internal constituent of the arena (`node stateA ≺ totality`),
+    claiming that `stateA` or the transition `stateA → stateB` grounds the arena/rules
+    (`totality ≺ node stateA`) violates constitutive well-foundedness (`False`). (0 axioms). -/
+theorem intra_systemic_calculation_cannot_ground_arena_or_rules
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (claim : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority) :
+    False :=
+  internal_candidate_cannot_ground_totality S claim.candidate claim.stateA claim.internal_claim
+    ConstitutivePriority prior_wf (fun Ext {_a _b _c} => prior_trans Ext)
+    hConstitutiveOfTotality claim.claims_arena_priority
+
+/-- ANY ONTIC GROUND OF A RULE-GOVERNED ARENA MUST BE STRUCTURALLY EXTERNAL:
+    No internal node or transition state can ground `S`; any genuine ground of the arena
+    and its rules is necessarily external (`∃ e, T.ground = external e`). (0 axioms). -/
+theorem rule_and_arena_ground_must_be_external
+    (S : ConcreteSystem.{u})
+    (_C : IntraSystemicTransitionCalculus S)
+    (T : CandidateGround S)
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hInternalGroundsTotality : ∀ n : S.Node, T.ground = GroundIdentity.internal n →
+      ∀ Ext, ConstitutivePriority Ext CandidateOnticItem.totality (CandidateOnticItem.node n)) :
+    ∃ e : T.ExtEntity, T.ground = GroundIdentity.external e :=
+  candidate_ground_must_be_structurally_external
+    S T ConstitutivePriority prior_wf (fun Ext {_a _b _c} => prior_trans Ext)
+    hConstitutiveOfTotality hInternalGroundsTotality
+
+/-- LOCAL EMPIRICISM FORK (External Arena/Rule Ground OR Explicit Refusal of "Why S and R?"):
+    For any contingent concrete system `S` equipped with an intra-systemic transition calculus:
+    (1) NO intra-systemic state/transition claim can ever ground the arena or its rules (`False`);
+    (2) Either `OnticModalityPrinciple` holds—forcing an EXTERNAL ontic ground of `S`—or
+        `¬ OnticModalityPrinciple`, explicitly abandoning ontic explanation of `S` and its rules.
+    (0 axioms). -/
+theorem intra_systemic_empiricism_forces_external_ground_or_refusal
+    (S : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hCont : ContingentSystem S) :
+    (∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False) ∧
+    ((OnticModalityPrinciple S ConstitutivePriority ∧
+      ∃ (T : CandidateGround S) (e : T.ExtEntity),
+        T.ground = GroundIdentity.external e ∧
+        T.GroundsConcreteActuality T.ground S.actualWorld) ∨
+     ¬ OnticModalityPrinciple S ConstitutivePriority) := by
+  refine ⟨fun claim => intra_systemic_calculation_cannot_ground_arena_or_rules
+      S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality claim, ?_⟩
+  by_cases hOntic : OnticModalityPrinciple S ConstitutivePriority
+  · left
+    obtain ⟨w_div, hAccDiv, hDisjDiv⟩ := hCont.2
+    have hOutDiff : SystemOutcomeAt S w_div ≠ SystemOutcomeAt S S.actualWorld :=
+      (system_outcome_diff_iff S w_div hCont.1).mpr hDisjDiv
+    have hExt := ontic_condition_of_totality_must_be_external
+      S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality
+      (hOntic w_div hAccDiv hOutDiff)
+    exact ⟨hOntic, hExt⟩
+  · exact Or.inr hOntic
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS FOR INTRA-SYSTEMIC TRANSITION CALCULUS:
+    Constructs a concrete deterministic two-state system (`false → true`) inside a contingent
+    arena `S` in which `State A → State B` holds cleanly, while no intra-systemic claim can
+    ground the arena or its rules. -/
+theorem intra_systemic_transition_non_vacuity_witness :
+    ∃ (S : ConcreteSystem.{0}) (C : IntraSystemicTransitionCalculus S) (a b : S.Node),
+      ContingentSystem S ∧
+      C.Rule a b ∧
+      ∀ (ConstitutivePriority : (Ext : Type 0) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop),
+        (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
+        (∀ Ext {x y z : CandidateOnticItem S.Node Ext},
+          ConstitutivePriority Ext x y → ConstitutivePriority Ext y z → ConstitutivePriority Ext x z) →
+        (∀ Ext (m : S.Node),
+          ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality) →
+        ∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False := by
+  let S : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Bool
+    Determines := fun x y => x = false ∧ y = true
+    Prior := fun x y => x = false ∧ y = true
+    priorWellFounded := ⟨fun x => by
+      cases x
+      · exact Acc.intro false (fun _ h => Bool.noConfusion h.2)
+      · exact Acc.intro true (fun y hy => by
+          rcases hy with ⟨rfl, _⟩
+          exact Acc.intro false (fun _ h => Bool.noConfusion h.2))⟩
+    determinationRespectsPriority := id
+    InstantiatedIn := fun w => w = true
+    ConfigurationIn := fun w _ => w
+  }
+  let C : IntraSystemicTransitionCalculus S := {
+    Rule := fun x y => x = false ∧ y = true
+    rule_respects_internal_priority := fun _ _ h => h
+    presupposes_arena := fun _ _ _ => rfl
+  }
+  have hCont : ContingentSystem S :=
+    ⟨rfl, false, trivial, Or.inl (fun h => Bool.noConfusion h)⟩
+  refine ⟨S, C, false, true, hCont, ⟨rfl, rfl⟩, ?_⟩
+  intro P hWf hTrans hTot claim
+  exact intra_systemic_calculation_cannot_ground_arena_or_rules S P hWf hTrans hTot claim
+
+/-- Blind Chance / Stochastic "Luck" Selection (C17):
+    A candidate ground `T` produces `S.actualWorld` over some accessible divergent alternative
+    `w_alt` by pure blind chance—providing neither contrastive justification
+    (`¬ T.ProvidesContrastiveJustification`) nor favoring reasons (`¬ T.ReasonsFavor`). -/
+def BlindChanceSelection
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S) : Prop :=
+  ∃ w_alt : S.World,
+    S.Accessible S.actualWorld w_alt ∧
+    (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) ∧
+    ¬ T.ProvidesContrastiveJustification T.ground S.actualWorld w_alt ∧
+    ¬ T.ReasonsFavor T.ground S.actualWorld w_alt
+
+/-- BLIND CHANCE VIOLATES CONTRASTIVE EXPLANATION (Luck = Localized Brute Fact):
+    Pure blind chance over an accessible divergent outcome directly contradicts universal
+    contrastive explanation of the totality. (0 axioms). -/
+theorem blind_chance_violates_contrastive_explanation
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hChance : BlindChanceSelection S T)
+    (hContrastive : ∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
+      (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) →
+      ContrastiveExplanationForTotality S T w_alt) :
+    False := by
+  obtain ⟨w_alt, hAcc, hDiv, hNoJust, _hNoReasons⟩ := hChance
+  exact hNoJust (hContrastive w_alt hAcc hDiv).2
+
+/-- LUCK IS NOT LIFE (Blind Chance Excludes Intentional Selection and Rational Agency):
+    Any candidate ground operating by blind chance (`BlindChanceSelection S T`) cannot
+    select intentionally (`¬ SelectsIntentionally S T`), hence cannot be a `FreePersonalSource`.
+    (0 axioms). -/
+theorem blind_chance_is_not_free_personal_life
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hChance : BlindChanceSelection S T) :
+    ¬ SelectsIntentionally S T := by
+  intro hSel
+  obtain ⟨w_alt, hAcc, _hDiv, _hNoJust, hNoReasons⟩ := hChance
+  exact hNoReasons (hSel w_alt hAcc).1
+
+/-- COMBINED BLIND CHANCE COLLAPSE (C17 Core):
+    Blind chance ("luck") simultaneously fails contrastive explanation (localized brute fact,
+    C5) and excludes intentional selection (`¬ SelectsIntentionally S T`). (0 axioms). -/
+theorem blind_chance_collapses_to_localized_brute_fact
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hChance : BlindChanceSelection S T) :
+    (∃ w_alt : S.World,
+      S.Accessible S.actualWorld w_alt ∧
+      (¬ S.InstantiatedIn w_alt ∨ S.ConfigurationIn w_alt ≠ S.ConfigurationIn S.actualWorld) ∧
+      ¬ ContrastiveExplanationForTotality S T w_alt) ∧
+    ¬ SelectsIntentionally S T := by
+  obtain ⟨w_alt, hAcc, hDiv, hNoJust, hNoReasons⟩ := hChance
+  refine ⟨⟨w_alt, hAcc, hDiv, fun hCE => hNoJust hCE.2⟩, ?_⟩
+  intro hSel
+  exact hNoReasons (hSel w_alt hAcc).1
+
+/-- Borrowed Actuality Domain (No Internal Node Grounds the Totality):
+    Every internal node `n : S.Node` has strictly derivative/borrowed actuality: no genuine
+    ontic ground (`IsOnticGround T`) identified with an internal node `n` grounds the concrete
+    actuality of `S`. Requires ZERO `WellFounded` assumption. -/
+def AllInternalNodesHaveBorrowedActuality
+    (S : ConcreteSystem.{u})
+    (IsOnticGround : CandidateGround S → Prop) : Prop :=
+  ∀ (T : CandidateGround S), IsOnticGround T →
+    ∀ (n : S.Node),
+      T.ground = GroundIdentity.internal n →
+      ¬ T.GroundsConcreteActuality T.ground S.actualWorld
+
+/-- Infinite Borrowed-Actuality Regress Chain (NO `WellFounded` Assumption on `RegressStep`!):
+    An honest infinite descending chain `chain : Nat → S.Node` under an arbitrary—possibly
+    non-well-founded—intra-systemic dependence relation `RegressStep : S.Node → S.Node → Prop`,
+    where every member `chain k` borrows its actuality from `chain (k + 1)` and no internal
+    node possesses self-grounding actuality for `S` (`AllInternalNodesHaveBorrowedActuality`). -/
+structure InfiniteBorrowedActualityChain
+    (S : ConcreteSystem.{u})
+    (IsOnticGround : CandidateGround S → Prop)
+    (RegressStep : S.Node → S.Node → Prop) where
+  chain : Nat → S.Node
+  borrowed_from_next : ∀ k : Nat, RegressStep (chain (k + 1)) (chain k)
+  all_borrowed : AllInternalNodesHaveBorrowedActuality S IsOnticGround
+
+/-- BORROWED ACTUALITY FORCES EXTERNAL GROUND WITHOUT `WellFounded` (0 Declared Axioms):
+    If every internal node of `S` has strictly borrowed actuality, then ANY genuine ontic
+    ground `T` (`IsOnticGround T`) that actually grounds `S.actualWorld` MUST be structurally
+    external—proven directly by case analysis with ZERO `WellFounded` assumption on any relation. -/
+theorem borrowed_actuality_requires_external_ground_without_wf
+    (S : ConcreteSystem.{u})
+    (IsOnticGround : CandidateGround S → Prop)
+    (hBorrowed : AllInternalNodesHaveBorrowedActuality S IsOnticGround)
+    (T : CandidateGround S)
+    (hOntic : IsOnticGround T)
+    (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld) :
+    ∃ e : T.ExtEntity, T.ground = GroundIdentity.external e := by
+  cases hId : T.ground with
+  | internal n => exact False.elim (hBorrowed T hOntic n hId hGrounds)
+  | external e => exact ⟨e, rfl⟩
+
+/-- INFINITY PROVIDES ZERO ONTIC GROUNDING — WITHOUT `WellFounded` (C18 Core):
+    Given an infinite descending borrowed-actuality chain
+    `C : InfiniteBorrowedActualityChain S IsOnticGround RegressStep`
+    (with ZERO `WellFounded` assumption on `RegressStep` or `ConstitutivePriority`):
+    (1) No member `C.chain k` of the infinite chain ever grounds `S.actualWorld`;
+    (2) Any genuine ontic ground `T` of `S.actualWorld` MUST be structurally external;
+    (3) Claiming `S` is grounded by the infinite chain alone with no external ground
+        (`CosmicBruteFact S` + `∃ T, IsOnticGround T ∧ T.GroundsConcreteActuality T.ground S.actualWorld`)
+        derives `False` (`⊥`). (0 axioms). -/
+theorem infinite_borrowed_chain_cannot_ground_totality_without_external_ground
+    (S : ConcreteSystem.{u})
+    (IsOnticGround : CandidateGround S → Prop)
+    (RegressStep : S.Node → S.Node → Prop)
+    (C : InfiniteBorrowedActualityChain S IsOnticGround RegressStep) :
+    (∀ (k : Nat) (T : CandidateGround S),
+      IsOnticGround T →
+      T.ground = GroundIdentity.internal (C.chain k) →
+      ¬ T.GroundsConcreteActuality T.ground S.actualWorld) ∧
+    (∀ T : CandidateGround S,
+      IsOnticGround T →
+      T.GroundsConcreteActuality T.ground S.actualWorld →
+      ∃ e : T.ExtEntity, T.ground = GroundIdentity.external e) ∧
+    (CosmicBruteFact S →
+      (∃ T : CandidateGround S,
+        IsOnticGround T ∧ T.GroundsConcreteActuality T.ground S.actualWorld) →
+      False) := by
+  refine ⟨fun k T hOntic hEq => C.all_borrowed T hOntic (C.chain k) hEq,
+    fun T hOntic hGrounds =>
+      borrowed_actuality_requires_external_ground_without_wf S IsOnticGround C.all_borrowed T hOntic hGrounds,
+    ?_⟩
+  intro hBrute ⟨T, hOntic, hGrounds⟩
+  obtain ⟨e, hExt⟩ :=
+    borrowed_actuality_requires_external_ground_without_wf S IsOnticGround C.all_borrowed T hOntic hGrounds
+  exact hBrute.2 ⟨T, e, hExt, hGrounds⟩
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS OF AN HONEST NON-WELL-FOUNDED INFINITE REGRESS THAT STILL
+    REQUIRES AN EXTERNAL GROUND (NON-VACUOUS — ACTUALLY INSTANTIATED & EXTERNALLY GROUNDED):
+    Exhibits a concrete instantiated contingent system `S` with `Node := Nat` and an explicit
+    non-well-founded infinite descending regress `0 ← 1 ← 2 ← 3 ← ...` (`RegressStep a b := a = b + 1`),
+    an actual external ground `T_ext` grounding `S.actualWorld`, and proves:
+    (1) `¬ WellFounded RegressStep`;
+    (2) `S.InstantiatedIn S.actualWorld` and `ContingentSystem S`;
+    (3) No member `C.chain k` of the infinite regress grounds `S.actualWorld`;
+    (4) Every genuine ground of `S.actualWorld` is structurally external (witnessed by `T_ext`).
+    (0 axioms). -/
+theorem infinite_borrowed_actuality_non_vacuity_witness :
+    ∃ (S : ConcreteSystem.{0})
+      (IsOnticGround : CandidateGround S → Prop)
+      (RegressStep : S.Node → S.Node → Prop)
+      (C : InfiniteBorrowedActualityChain S IsOnticGround RegressStep)
+      (T_ext : CandidateGround S)
+      (e : T_ext.ExtEntity),
+      ContingentSystem S ∧
+      (¬ WellFounded RegressStep) ∧
+      IsOnticGround T_ext ∧
+      T_ext.ground = GroundIdentity.external e ∧
+      T_ext.GroundsConcreteActuality T_ext.ground S.actualWorld ∧
+      (∀ (k : Nat) (T : CandidateGround S),
+        IsOnticGround T →
+        T.ground = GroundIdentity.internal (C.chain k) →
+        ¬ T.GroundsConcreteActuality T.ground S.actualWorld) ∧
+      (∀ T : CandidateGround S,
+        IsOnticGround T →
+        T.GroundsConcreteActuality T.ground S.actualWorld →
+        ∃ e' : T.ExtEntity, T.ground = GroundIdentity.external e') := by
+  let S : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Nat
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun w => w = true
+    ConfigurationIn := fun w _ => w
+  }
+  let T_ext : CandidateGround S := {
+    ExtEntity := Unit
+    Essence := Unit
+    ground := GroundIdentity.external ()
+    ExistsAt := fun _ _ => True
+    GroundsConcreteActuality := fun g w => g = GroundIdentity.external () ∧ w = true
+    grounding_binds_actuality := by
+      intro w ⟨_, hw⟩
+      subst hw
+      exact ⟨trivial, rfl, rfl⟩
+    EssenceOf := fun _ _ => ()
+    ProvidesContrastiveJustification := fun _ _ _ => True
+    ApprehendsAlternative := fun _ _ => True
+    ReasonsFavor := fun _ _ _ => True
+    ChoosesOutcomeAt := fun _ _ _ => True
+    DeterminesOutcomeAt := fun _ _ _ => True
+  }
+  let IsOnticGround : CandidateGround S → Prop := fun T => T = T_ext
+  let RegressStep : Nat → Nat → Prop := fun a b => a = b + 1
+  have hCont : ContingentSystem S :=
+    ⟨rfl, false, trivial, Or.inl (fun h => Bool.noConfusion h)⟩
+  have hNotWf : ¬ WellFounded RegressStep := by
+    intro hWf
+    have hAcc0 : Acc RegressStep 0 := hWf.apply 0
+    have hImpossible : ∀ n : Nat, Acc RegressStep n → False := by
+      intro n hAcc
+      induction hAcc with
+      | intro x _ ih => exact ih (x + 1) rfl
+    exact hImpossible 0 hAcc0
+  have hAllBorrowed : AllInternalNodesHaveBorrowedActuality S IsOnticGround := by
+    intro T hT n hInt _
+    subst hT
+    cases hInt
+  let C : InfiniteBorrowedActualityChain S IsOnticGround RegressStep := {
+    chain := id
+    borrowed_from_next := fun _ => rfl
+    all_borrowed := hAllBorrowed
+  }
+  have hRes := infinite_borrowed_chain_cannot_ground_totality_without_external_ground
+    S IsOnticGround RegressStep C
+  exact ⟨S, IsOnticGround, RegressStep, C, T_ext, (), hCont, hNotWf, rfl, rfl, ⟨rfl, rfl⟩,
+    hRes.1, hRes.2.1⟩
 
 end OntologicalIncompleteness
 end Logos

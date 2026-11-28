@@ -32,6 +32,33 @@ def Person (s : Logos.Agency.Subject) : Prop :=
   ∃ (p q : Prop), Logos.Choice.Chooses s p q
 end Person
 
+/-- Axiom-Free Parameterized Action Frame:
+    Allows pure natural-reason agency deductions and concrete non-vacuity models to be
+    stated and verified with ZERO global axioms (`[propext, Classical.choice, Quot.sound]`),
+    while `canonicalActionFrame` bridges seamlessly to the declared `Logos.Agency` vocabulary. -/
+structure ActionFrame : Type (v + 1) where
+  Subject : Type v
+  State : Type v
+  Means : Subject → Prop → Prop
+  Initiates : Subject → State → State → Prop → Prop
+
+namespace ActionFrame
+def Act (F : ActionFrame.{v}) (s : F.Subject) (p : Prop) : Prop :=
+  F.Means s p ∧ ∃ w w' : F.State, F.Initiates s w w' p
+
+def Chooses (F : ActionFrame.{v}) (s : F.Subject) (p q : Prop) : Prop :=
+  F.Means s p ∧ F.Means s q ∧ Logos.Alternatives.Incompatible p q
+
+def Person (F : ActionFrame.{v}) (s : F.Subject) : Prop :=
+  ∃ (p q : Prop), F.Chooses s p q
+end ActionFrame
+
+noncomputable def canonicalActionFrame : ActionFrame.{0} where
+  Subject := Logos.Agency.Subject
+  State := Logos.Agency.State
+  Means := Logos.Agency.Means
+  Initiates := Logos.Agency.Initiates
+
 namespace Entity
 inductive Entity : Type
   | ofGround : Entity
@@ -57,6 +84,12 @@ def UniversalModalGround := Logos.FoundationalUnicity.UniversalModalGround
 end FoundationalOmnipresence
 
 namespace TrinitarianSubjectBridge
+/-- REVEALED THEOLOGICAL AXIOM DOMAIN (Explicitly Outside Pure Natural-Reason Deduction):
+    Following Thomas Aquinas (*ST* I, q. 32, a. 1), natural reason deductively establishes the
+    One Free Personal Ground (`ClassicalDivineReality` — strict monotheism, simplicity, freedom,
+    aseity, transcendence, immanence, omnipotence, omniscience, goodness) with ZERO Trinitarian
+    axioms. The inner tri-personal life of God (`DivineRole.source`, `word`, `spirit`) is strictly
+    revealed rather than proven from pure logic alone, and is isolated in these two axioms. -/
 inductive DivineRole : Type
   | source : DivineRole
   | word : DivineRole
@@ -523,15 +556,12 @@ inductive GroundIdentity (Node : Type u) (Ext : Type u) where
   | internal (n : Node) : GroundIdentity Node Ext
   | external (e : Ext) : GroundIdentity Node Ext
 
-/-- Essential nature and rational faculties of the ground entity. -/
-structure Essence where
-  power : Nat
-  rationality : Nat
-  deriving DecidableEq
-
-/-- A candidate ground for the concrete totality, without presupposing transcendence. -/
+/-- A candidate ground for the concrete totality, without presupposing transcendence,
+    equipped with an abstract ontological carrier `Essence : Type u` for essential nature
+    (eliminating any toy numeric representation of essence). -/
 structure CandidateGround (S : ConcreteSystem.{u}) where
   ExtEntity : Type u
+  Essence : Type u
   ground : GroundIdentity S.Node ExtEntity
   ExistsAt : GroundIdentity S.Node ExtEntity → S.World → Prop
   /-- Concrete grounding relation formally bound to S's instantiation and configuration. -/
@@ -900,6 +930,7 @@ noncomputable def outcomeEvaluativeProvidesContrastiveJustification (w1 w2 : cou
 the actual world for objective evaluative reasons, but does NOT possess counterfactual choice over the alternative outcome. -/
 noncomputable def substantiveCountermodelT : CandidateGround countermodelS where
   ExtEntity := Unit
+  Essence := Unit
   ground := GroundIdentity.external ()
   ExistsAt := fun _ _ => True
   GroundsConcreteActuality := fun _ w => w = true
@@ -907,7 +938,7 @@ noncomputable def substantiveCountermodelT : CandidateGround countermodelS where
     intro w hw
     subst hw
     refine ⟨trivial, trivial, rfl⟩
-  EssenceOf := fun _ _ => ⟨1, 1⟩
+  EssenceOf := fun _ _ => ()
   ProvidesContrastiveJustification := fun _ w1 w2 => outcomeEvaluativeProvidesContrastiveJustification w1 w2
   ApprehendsAlternative := fun _ _ => True
   ReasonsFavor := fun _ w1 w2 => outcomeEvaluativeReasonsFavor w1 w2

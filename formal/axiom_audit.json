@@ -1,10 +1,8 @@
 {
-  "Logos.Agency.Act": [
-    "Logos.Agency.Initiates",
-    "Logos.Agency.Means",
-    "Logos.Agency.State",
-    "Logos.Agency.Subject"
-  ],
+  "Logos.ActionFrame": [],
+  "ActionFrame": [],
+  "Logos.OntologicalIncompleteness.ActionFrame": [],
+  "Logos.ActionFrame.Act": [],
   "Act": [
     "Logos.Agency.Initiates",
     "Logos.Agency.Means",
@@ -12,6 +10,30 @@
     "Logos.Agency.Subject"
   ],
   "Logos.OntologicalIncompleteness.Act": [
+    "Logos.Agency.Initiates",
+    "Logos.Agency.Means",
+    "Logos.Agency.State",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.ActionFrame.Chooses": [],
+  "Chooses": [
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.Chooses": [
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.ActionFrame.Person": [],
+  "Person": [
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.Person": [
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.Agency.Act": [
     "Logos.Agency.Initiates",
     "Logos.Agency.Means",
     "Logos.Agency.State",
@@ -66,14 +88,6 @@
   "Incompatible": [],
   "Logos.OntologicalIncompleteness.Incompatible": [],
   "Logos.Choice.Chooses": [
-    "Logos.Agency.Means",
-    "Logos.Agency.Subject"
-  ],
-  "Chooses": [
-    "Logos.Agency.Means",
-    "Logos.Agency.Subject"
-  ],
-  "Logos.OntologicalIncompleteness.Chooses": [
     "Logos.Agency.Means",
     "Logos.Agency.Subject"
   ],
@@ -198,8 +212,12 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.AllInternalNodesHaveBorrowedActuality": [],
+  "AllInternalNodesHaveBorrowedActuality": [],
   "Logos.OntologicalIncompleteness.BinaryContrastSpace": [],
   "BinaryContrastSpace": [],
+  "Logos.OntologicalIncompleteness.BlindChanceSelection": [],
+  "BlindChanceSelection": [],
   "Logos.OntologicalIncompleteness.BlindMechanicalReduction": [],
   "BlindMechanicalReduction": [],
   "Logos.OntologicalIncompleteness.BruteOutcomeAt": [
@@ -218,22 +236,68 @@
   "CandidateOnticItem": [],
   "Logos.OntologicalIncompleteness.CausalDeterminationCoherence": [],
   "CausalDeterminationCoherence": [],
+  "Logos.OntologicalIncompleteness.ClassicalDivineReality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Subject"
+  ],
+  "ClassicalDivineReality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Subject"
+  ],
   "Logos.OntologicalIncompleteness.CompleteExplanatoryChain": [],
   "CompleteExplanatoryChain": [],
   "Logos.OntologicalIncompleteness.CompleteRationalDetermination": [],
   "CompleteRationalDetermination": [],
   "Logos.OntologicalIncompleteness.CompleteRationalGlobalDetermination": [],
   "CompleteRationalGlobalDetermination": [],
+  "Logos.OntologicalIncompleteness.CompositeAgencyTrilemma": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CompositeAgencyTrilemma": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.CompositePartDependentGround": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "CompositePartDependentGround": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.ConcreteEpistemicAnchor": [],
+  "ConcreteEpistemicAnchor": [],
   "Logos.OntologicalIncompleteness.ConcreteSystem": [],
   "ConcreteSystem": [],
   "Logos.OntologicalIncompleteness.ConditionalDeterminationTransfer": [],
   "ConditionalDeterminationTransfer": [],
   "Logos.OntologicalIncompleteness.ConsequenceDependentDetermination": [],
   "ConsequenceDependentDetermination": [],
+  "Logos.OntologicalIncompleteness.ContingentExistenceRequiresPriorCondition": [],
+  "ContingentExistenceRequiresPriorCondition": [],
   "Logos.OntologicalIncompleteness.ContingentSystem": [],
   "ContingentSystem": [],
   "Logos.OntologicalIncompleteness.ContrastiveExplanationForTotality": [],
   "ContrastiveExplanationForTotality": [],
+  "Logos.OntologicalIncompleteness.ContrastiveIndividuationPrinciple": [],
+  "ContrastiveIndividuationPrinciple": [],
+  "Logos.OntologicalIncompleteness.ContrastiveOnticModality": [],
+  "ContrastiveOnticModality": [],
+  "Logos.OntologicalIncompleteness.CosmicBruteFact": [],
+  "CosmicBruteFact": [],
+  "Logos.OntologicalIncompleteness.CreaturelyAutonomousSufficiency": [],
+  "CreaturelyAutonomousSufficiency": [],
+  "Logos.OntologicalIncompleteness.CreaturelyPrivationAt": [],
+  "CreaturelyPrivationAt": [],
   "Logos.OntologicalIncompleteness.DeepenedMetaphysicallyGroundedWitness": [
     "propext",
     "Classical.choice",
@@ -244,6 +308,20 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.DefectiveOrMaliciousGround": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DefectiveOrMaliciousGround": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.DeisticWithdrawal": [],
+  "DeisticWithdrawal": [],
+  "Logos.OntologicalIncompleteness.DenialOfLibertarianAgency": [],
+  "DenialOfLibertarianAgency": [],
   "Logos.OntologicalIncompleteness.DeterminationAsOnticCondition": [
     "propext",
     "Classical.choice",
@@ -258,6 +336,16 @@
   "DeterminationSystem": [],
   "Logos.OntologicalIncompleteness.DeterminesAncestrally": [],
   "DeterminesAncestrally": [],
+  "Logos.OntologicalIncompleteness.DialecticalEngagement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DialecticalEngagement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.DirectConsequenceDependence": [],
   "DirectConsequenceDependence": [],
   "Logos.OntologicalIncompleteness.DivineReality": [
@@ -276,8 +364,30 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
   ],
-  "Logos.OntologicalIncompleteness.Essence": [],
-  "Essence": [],
+  "Logos.OntologicalIncompleteness.DivineSimplicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DivineSimplicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.DivineSupremeGoodness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DivineSupremeGoodness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.EvilForbiddenForCreature": [],
+  "EvilForbiddenForCreature": [],
+  "Logos.OntologicalIncompleteness.EvilPermittedForCreature": [],
+  "EvilPermittedForCreature": [],
   "Logos.OntologicalIncompleteness.ExplainsOutcomeAt": [
     "propext",
     "Classical.choice",
@@ -314,6 +424,38 @@
   "ExplanatoryUltimacyRequirement": [],
   "Logos.OntologicalIncompleteness.FoundationalCausalDetermination": [],
   "FoundationalCausalDetermination": [],
+  "Logos.OntologicalIncompleteness.FoundationalGroundUnicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FoundationalGroundUnicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.FrameAgentialActionCorrespondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FrameAgentialActionCorrespondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.FrameAgentialActionRealization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "FrameAgentialActionRealization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.FrameEntity": [],
+  "FrameEntity": [],
   "Logos.OntologicalIncompleteness.FreePersonalSource": [
     "propext",
     "Classical.choice",
@@ -336,6 +478,8 @@
   "GuidedByJustificationMode": [],
   "Logos.OntologicalIncompleteness.HasFoundationalCausalAccess": [],
   "HasFoundationalCausalAccess": [],
+  "Logos.OntologicalIncompleteness.HasProperConstitutivePart": [],
+  "HasProperConstitutivePart": [],
   "Logos.OntologicalIncompleteness.ImpersonalAseityPreservesNature": [],
   "ImpersonalAseityPreservesNature": [],
   "Logos.OntologicalIncompleteness.ImpersonalExclusionAtAlternatives": [
@@ -362,18 +506,26 @@
   ],
   "Logos.OntologicalIncompleteness.IndependentConditionMode": [],
   "IndependentConditionMode": [],
+  "Logos.OntologicalIncompleteness.InfiniteBorrowedActualityChain": [],
+  "InfiniteBorrowedActualityChain": [],
   "Logos.OntologicalIncompleteness.InfiniteRegressSystem": [],
   "InfiniteRegressSystem": [],
   "Logos.OntologicalIncompleteness.InternalPriorityEmbedsInConstitutive": [],
   "InternalPriorityEmbedsInConstitutive": [],
   "Logos.OntologicalIncompleteness.InternalRulesPreserved": [],
   "InternalRulesPreserved": [],
+  "Logos.OntologicalIncompleteness.IntraSystemicRuleAndArenaExplanationClaim": [],
+  "IntraSystemicRuleAndArenaExplanationClaim": [],
+  "Logos.OntologicalIncompleteness.IntraSystemicTransitionCalculus": [],
+  "IntraSystemicTransitionCalculus": [],
   "Logos.OntologicalIncompleteness.IsImpersonal": [],
   "IsImpersonal": [],
   "Logos.OntologicalIncompleteness.IsInternalBruteFact": [],
   "IsInternalBruteFact": [],
   "Logos.OntologicalIncompleteness.IsInternalTerminalNode": [],
   "IsInternalTerminalNode": [],
+  "Logos.OntologicalIncompleteness.IsMereologicallySimple": [],
+  "IsMereologicallySimple": [],
   "Logos.OntologicalIncompleteness.IsNecessary": [],
   "IsNecessary": [],
   "Logos.OntologicalIncompleteness.IsPersonalAgent": [],
@@ -422,12 +574,28 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.NaturalAgentialActionCorrespondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "NaturalAgentialActionCorrespondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
   "Logos.OntologicalIncompleteness.NatureInvariant": [],
   "NatureInvariant": [],
   "Logos.OntologicalIncompleteness.NecessitatingMode": [],
   "NecessitatingMode": [],
-  "Logos.OntologicalIncompleteness.Occasionalism": [],
-  "Occasionalism": [],
+  "Logos.OntologicalIncompleteness.NonBruteGroundDifferentiation": [],
+  "NonBruteGroundDifferentiation": [],
+  "Logos.OntologicalIncompleteness.ObjectiveNormativeOrder": [],
+  "ObjectiveNormativeOrder": [],
   "Logos.OntologicalIncompleteness.OldExplainsOutcomeAt": [
     "propext",
     "Classical.choice",
@@ -444,6 +612,28 @@
     "Quot.sound"
   ],
   "OldUniversalOutcomePSR": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.OnticModalityPrinciple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "OnticModalityPrinciple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.OnticallyConditionedTotality": [],
+  "OnticallyConditionedTotality": [],
+  "Logos.OntologicalIncompleteness.OntologicalPrivationInGround": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "OntologicalPrivationInGround": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -474,6 +664,16 @@
   "PerfectRationalGoodness": [],
   "Logos.OntologicalIncompleteness.PersonalAseityPreservesNature": [],
   "PersonalAseityPreservesNature": [],
+  "Logos.OntologicalIncompleteness.PluralGroundChoiceTrilemma": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "PluralGroundChoiceTrilemma": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.PriorityGroundingHomomorphism": [
     "Logos.Agency.Subject"
   ],
@@ -482,6 +682,26 @@
   ],
   "Logos.OntologicalIncompleteness.PriorityPath": [],
   "PriorityPath": [],
+  "Logos.OntologicalIncompleteness.PureClassicalDivineReality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "PureClassicalDivineReality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.RealCreaturelyFreedom": [],
+  "RealCreaturelyFreedom": [],
+  "Logos.OntologicalIncompleteness.RealEvilCarriesProportionalSuffering": [],
+  "RealEvilCarriesProportionalSuffering": [],
+  "Logos.OntologicalIncompleteness.RealEvilRequiresPossibleSuffering": [],
+  "RealEvilRequiresPossibleSuffering": [],
+  "Logos.OntologicalIncompleteness.RealLivingSystem": [],
+  "RealLivingSystem": [],
+  "Logos.OntologicalIncompleteness.ReducedEvilWithoutReducedLifeProgram": [],
+  "ReducedEvilWithoutReducedLifeProgram": [],
   "Logos.OntologicalIncompleteness.RepresentsAlternativeOutcome": [
     "propext",
     "Classical.choice",
@@ -492,12 +712,30 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.SecondaryCausalityPreserved": [],
-  "SecondaryCausalityPreserved": [],
   "Logos.OntologicalIncompleteness.SelectsIntentionally": [],
   "SelectsIntentionally": [],
+  "Logos.OntologicalIncompleteness.SovereignChoiceEfficacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SovereignChoiceEfficacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.StrictReasonsFavor": [],
   "StrictReasonsFavor": [],
+  "Logos.OntologicalIncompleteness.SufferingCappedAt": [],
+  "SufferingCappedAt": [],
+  "Logos.OntologicalIncompleteness.SufferingForbidden": [],
+  "SufferingForbidden": [],
+  "Logos.OntologicalIncompleteness.SufferingFreeLivingRealityProgram": [],
+  "SufferingFreeLivingRealityProgram": [],
+  "Logos.OntologicalIncompleteness.SufferingPermitted": [],
+  "SufferingPermitted": [],
+  "Logos.OntologicalIncompleteness.SufferingPermittedAtDepth": [],
+  "SufferingPermittedAtDepth": [],
   "Logos.OntologicalIncompleteness.SystemFullyInternallyDetermined": [],
   "SystemFullyInternallyDetermined": [],
   "Logos.OntologicalIncompleteness.SystemGroundedBy": [],
@@ -710,8 +948,56 @@
   "UnjustifiedContrastiveAlternativeAt": [],
   "Logos.OntologicalIncompleteness.VoidSelfActualization": [],
   "VoidSelfActualization": [],
-  "Logos.OntologicalIncompleteness.absolute_nothingness_cannot_self_actualize": [],
-  "absolute_nothingness_cannot_self_actualize": [],
+  "Logos.OntologicalIncompleteness.abandoning_explanation_forfeits_argumentation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "abandoning_explanation_forfeits_argumentation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.abolishing_freedom_abolishes_real_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "abolishing_freedom_abolishes_real_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.absolute_nothingness_cannot_self_actualize": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "absolute_nothingness_cannot_self_actualize": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.acts_freely_excludes_necessitating_mode": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "acts_freely_excludes_necessitating_mode": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.acts_freely_refutes_part_fixed_determination": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "acts_freely_refutes_part_fixed_determination": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.agential_action_grounding_derives_actual_choice": [
     "propext",
     "Classical.choice",
@@ -916,6 +1202,14 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.blind_chance_collapses_to_localized_brute_fact": [],
+  "blind_chance_collapses_to_localized_brute_fact": [],
+  "Logos.OntologicalIncompleteness.blind_chance_is_not_free_personal_life": [],
+  "blind_chance_is_not_free_personal_life": [],
+  "Logos.OntologicalIncompleteness.blind_chance_violates_contrastive_explanation": [],
+  "blind_chance_violates_contrastive_explanation": [],
+  "Logos.OntologicalIncompleteness.borrowed_actuality_requires_external_ground_without_wf": [],
+  "borrowed_actuality_requires_external_ground_without_wf": [],
   "Logos.OntologicalIncompleteness.boundaryS": [],
   "boundaryS": [],
   "Logos.OntologicalIncompleteness.boundary_node_is_terminal": [],
@@ -936,10 +1230,28 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.capping_suffering_caps_allowed_evil_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "capping_suffering_caps_allowed_evil_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.causal_determination_fidelity_implies_grounds_outcome": [],
   "causal_determination_fidelity_implies_grounds_outcome": [],
-  "Logos.OntologicalIncompleteness.cessation_of_grounding_entails_system_annihilation": [],
-  "cessation_of_grounding_entails_system_annihilation": [],
+  "Logos.OntologicalIncompleteness.cessation_of_grounding_entails_system_annihilation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cessation_of_grounding_entails_system_annihilation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cfg0_is_maximal": [
     "propext",
     "Quot.sound"
@@ -1070,6 +1382,36 @@
     "Quot.sound"
   ],
   "corrected_principles_jointly_satisfiable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cosmic_bruteness_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cosmic_bruteness_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cosmic_bruteness_equalizes_node_necessity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cosmic_bruteness_equalizes_node_necessity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cosmic_bruteness_forces_modal_flattening": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cosmic_bruteness_forces_modal_flattening": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -1298,6 +1640,26 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.creation_adds_nothing_to_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "creation_adds_nothing_to_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.creaturely_contingency_excludes_autonomous_sufficiency": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "creaturely_contingency_excludes_autonomous_sufficiency": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cremation_c10_deism": [
     "propext",
     "Classical.choice",
@@ -1308,8 +1670,70 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.cremation_c11_occasionalism": [],
-  "cremation_c11_occasionalism": [],
+  "Logos.OntologicalIncompleteness.cremation_c11_occasionalism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c11_occasionalism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c12_problem_of_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c12_problem_of_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c13_compatibilist_clockwork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c13_compatibilist_clockwork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c14_suffering_free_utopia": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c14_suffering_free_utopia": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c15_capped_evil_utopia": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c15_capped_evil_utopia": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c16_intra_systemic_explanation_fallacy": [],
+  "cremation_c16_intra_systemic_explanation_fallacy": [],
+  "Logos.OntologicalIncompleteness.cremation_c17_blind_chance_luck": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c17_blind_chance_luck": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.cremation_c18_infinite_borrowed_actuality": [],
+  "cremation_c18_infinite_borrowed_actuality": [],
   "Logos.OntologicalIncompleteness.cremation_c1_normative_nihilism": [],
   "cremation_c1_normative_nihilism": [],
   "Logos.OntologicalIncompleteness.cremation_c2_physicalist_mechanism": [
@@ -1322,8 +1746,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.cremation_c3_spinozistic_pantheism": [],
-  "cremation_c3_spinozistic_pantheism": [],
+  "Logos.OntologicalIncompleteness.cremation_c3_spinozistic_pantheism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c3_spinozistic_pantheism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cremation_c4_leibnizian_determinism": [
     "propext",
     "Classical.choice",
@@ -1334,8 +1766,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.cremation_c5_cosmic_brute_fact": [],
-  "cremation_c5_cosmic_brute_fact": [],
+  "Logos.OntologicalIncompleteness.cremation_c5_cosmic_brute_fact": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c5_cosmic_brute_fact": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cremation_c6_infinite_regress": [],
   "cremation_c6_infinite_regress": [],
   "Logos.OntologicalIncompleteness.cremation_c7_closed_circularity": [],
@@ -1426,14 +1866,102 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.deistic_withdrawal_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "deistic_withdrawal_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.deistic_withdrawal_reduces_to_cosmic_bruteness": [],
+  "deistic_withdrawal_reduces_to_cosmic_bruteness": [],
+  "Logos.OntologicalIncompleteness.dependent_creature_vs_ungrounded_ground_freedom_asymmetry": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependent_creature_vs_ungrounded_ground_freedom_asymmetry": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.dialectical_engagement_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject",
+    "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
+  ],
+  "dialectical_engagement_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject",
+    "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
+  ],
+  "Logos.OntologicalIncompleteness.dialectical_engagement_entails_contingent_system": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dialectical_engagement_entails_contingent_system": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.dialectical_engagement_forces_unforced_simple_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dialectical_engagement_forces_unforced_simple_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.direct_consequence_mode_fails_well_foundedness": [],
   "direct_consequence_mode_fails_well_foundedness": [],
+  "Logos.OntologicalIncompleteness.direct_cosmological_fork_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "direct_cosmological_fork_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.direct_cosmological_fork_without_creaturely_freedom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "direct_cosmological_fork_without_creaturely_freedom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.dualChoosesOutcomeAt": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "dualChoosesOutcomeAt": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.dualDialecticalEngagement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dualDialecticalEngagement": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -1568,6 +2096,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.dualWorldT_frame_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dualWorldT_frame_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.dualWorldT_free_personal_source": [
     "propext",
     "Classical.choice",
@@ -1644,6 +2182,16 @@
     "Quot.sound"
   ],
   "dualWorldT_ultimate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.dualWorldT_witness_explains": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dualWorldT_witness_explains": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -1748,12 +2296,32 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.external_ground_prior_to_all_nodes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_ground_prior_to_all_nodes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.false_not_maximal": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "false_not_maximal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.final_fork_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final_fork_non_vacuity_witness": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -1778,12 +2346,96 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.forbidding_evil_destroys_creaturely_freedom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidding_evil_destroys_creaturely_freedom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.forbidding_suffering_destroys_freedom_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidding_suffering_destroys_freedom_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.forbidding_suffering_destroys_real_evil": [],
+  "forbidding_suffering_destroys_real_evil": [],
   "Logos.OntologicalIncompleteness.fortified_rational_intellectualist_control_model": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "fortified_rational_intellectualist_control_model": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.frame_agential_action_derives_selects_intentionally": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "frame_agential_action_derives_selects_intentionally": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.frame_agential_determination_entails_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "frame_agential_determination_entails_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.frame_ofGround_ne_ofSubject": [],
+  "frame_ofGround_ne_ofSubject": [],
+  "Logos.OntologicalIncompleteness.free_ground_instantiates_divine_simplicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ground_instantiates_divine_simplicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_ground_instantiates_foundational_unicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ground_instantiates_foundational_unicity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_ground_instantiates_supreme_goodness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ground_instantiates_supreme_goodness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_ground_is_mereologically_simple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ground_is_mereologically_simple": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -1797,6 +2449,18 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_personal_source_instantiates_classical_divine_reality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Subject"
+  ],
+  "free_personal_source_instantiates_classical_divine_reality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Subject"
   ],
   "Logos.OntologicalIncompleteness.free_personal_source_instantiates_divine_reality": [
     "propext",
@@ -1815,6 +2479,36 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole",
     "Logos.TrinitarianSubjectBridge.three_divine_persons_exist_with_roles"
+  ],
+  "Logos.OntologicalIncompleteness.free_personal_source_instantiates_pure_classical_divine_reality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_personal_source_instantiates_pure_classical_divine_reality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_ultimate_ground_cannot_depend_on_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ultimate_ground_cannot_depend_on_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.free_ultimate_ground_has_no_proper_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_ultimate_ground_has_no_proper_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ],
   "Logos.OntologicalIncompleteness.fully_internally_determined_is_impossible": [],
   "fully_internally_determined_is_impossible": [],
@@ -1864,6 +2558,10 @@
   ],
   "Logos.OntologicalIncompleteness.independent_condition_contradicts_ultimacy": [],
   "independent_condition_contradicts_ultimacy": [],
+  "Logos.OntologicalIncompleteness.infinite_borrowed_actuality_non_vacuity_witness": [],
+  "infinite_borrowed_actuality_non_vacuity_witness": [],
+  "Logos.OntologicalIncompleteness.infinite_borrowed_chain_cannot_ground_totality_without_external_ground": [],
+  "infinite_borrowed_chain_cannot_ground_totality_without_external_ground": [],
   "Logos.OntologicalIncompleteness.infinite_regress_cannot_self_ground": [],
   "infinite_regress_cannot_self_ground": [],
   "Logos.OntologicalIncompleteness.infinite_regress_conditional_rules_satisfied_by_vacuity": [],
@@ -1946,8 +2644,62 @@
   "internal_priority_irrefl_from_constitutive": [],
   "Logos.OntologicalIncompleteness.internal_rules_fail_contrastive_distinction": [],
   "internal_rules_fail_contrastive_distinction": [],
+  "Logos.OntologicalIncompleteness.intra_systemic_calculation_cannot_ground_arena_or_rules": [],
+  "intra_systemic_calculation_cannot_ground_arena_or_rules": [],
+  "Logos.OntologicalIncompleteness.intra_systemic_empiricism_forces_external_ground_or_refusal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "intra_systemic_empiricism_forces_external_ground_or_refusal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.intra_systemic_transition_non_vacuity_witness": [],
+  "intra_systemic_transition_non_vacuity_witness": [],
   "Logos.OntologicalIncompleteness.isEvaluativelyMaximal": [],
   "isEvaluativelyMaximal": [],
+  "Logos.OntologicalIncompleteness.libertarian_judgment_grounds_dialectical_engagement_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "libertarian_judgment_grounds_dialectical_engagement_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.living_scope_contained_in_allowed_evil_scope": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "living_scope_contained_in_allowed_evil_scope": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.malicious_ground_hypothesis_incoherent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "malicious_ground_hypothesis_incoherent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.master_deduction_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "master_deduction_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.master_premises_consistent_with_contingency": [
     "propext",
     "Classical.choice",
@@ -1968,12 +2720,32 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.mereological_simplicity_yields_ungrounded_ultimacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mereological_simplicity_yields_ungrounded_ultimacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.modal_necessitation_distinct_from_rational_actualization": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "modal_necessitation_distinct_from_rational_actualization": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.modal_non_flattening_derives_contrastive_psr": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modal_non_flattening_derives_contrastive_psr": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -2008,10 +2780,106 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
   ],
+  "Logos.OntologicalIncompleteness.monotonic_life_evil_coupling_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "monotonic_life_evil_coupling_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.much_life_permits_both_little_and_much_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "much_life_permits_both_little_and_much_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.natural_agential_action_derives_actual_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "natural_agential_action_derives_actual_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.natural_agential_action_derives_selects_intentionally": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "natural_agential_action_derives_selects_intentionally": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.natural_agential_determination_entails_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "natural_agential_determination_entails_choice": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.natural_reason_dialectical_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
+  "natural_reason_dialectical_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject"
+  ],
   "Logos.OntologicalIncompleteness.necessary_ground_cannot_rigidly_necessitate_contingent_system": [],
   "necessary_ground_cannot_rigidly_necessitate_contingent_system": [],
   "Logos.OntologicalIncompleteness.necessary_impersonal_ground_contradicts_contingency": [],
   "necessary_impersonal_ground_contradicts_contingency": [],
+  "Logos.OntologicalIncompleteness.no_programmed_reality_allows_life_without_suffering": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_programmed_reality_allows_life_without_suffering": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.no_reduced_evil_without_reduced_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_reduced_evil_without_reduced_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.node_has_ancestral_ultimate_source": [
     "propext",
     "Classical.choice",
@@ -2052,8 +2920,18 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.omnipotence_excludes_logical_contradiction": [],
-  "omnipotence_excludes_logical_contradiction": [],
+  "Logos.OntologicalIncompleteness.omnipotence_excludes_logical_contradiction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "omnipotence_excludes_logical_contradiction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.ontic_condition_of_totality_must_be_external": [],
+  "ontic_condition_of_totality_must_be_external": [],
   "Logos.OntologicalIncompleteness.ontic_conditioning_exhaustive": [
     "propext",
     "Classical.choice",
@@ -2066,6 +2944,16 @@
   ],
   "Logos.OntologicalIncompleteness.ontic_location_exhaustive": [],
   "ontic_location_exhaustive": [],
+  "Logos.OntologicalIncompleteness.ontic_modality_derives_contrastive_modality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ontic_modality_derives_contrastive_modality": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.ontological_nature_exhaustive": [
     "propext",
     "Classical.choice",
@@ -2264,6 +3152,36 @@
   "priorityWithoutBoundary": [],
   "Logos.OntologicalIncompleteness.priorityWithoutBoundary_wf": [],
   "priorityWithoutBoundary_wf": [],
+  "Logos.OntologicalIncompleteness.pure_act_excludes_ontological_privation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pure_act_excludes_ontological_privation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.pure_frame_contingent_system_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pure_frame_contingent_system_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.pure_frame_dialectical_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pure_frame_dialectical_derives_free_personal_source": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.rational_actualization_distinct_from_outcome_fixed": [
     "propext",
     "Classical.choice",
@@ -2316,6 +3234,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.rational_dispute_forces_external_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rational_dispute_forces_external_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.rational_forcing_in_priority_dilemma": [],
   "rational_forcing_in_priority_dilemma": [],
   "Logos.OntologicalIncompleteness.rational_intellectualist_control_model": [
@@ -2328,6 +3256,48 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.real_life_requires_freedom_and_permission_of_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "real_life_requires_freedom_and_permission_of_evil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.real_life_requires_freedom_evil_and_suffering_vulnerability": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "real_life_requires_freedom_evil_and_suffering_vulnerability": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.reasonable_doubt_of_libertarian_agency_is_self_refuting": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reasonable_doubt_of_libertarian_agency_is_self_refuting": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.rigid_ground_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rigid_ground_destroys_rational_dispute": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.rigid_ground_forces_modal_flattening": [],
+  "rigid_ground_forces_modal_flattening": [],
   "Logos.OntologicalIncompleteness.rivalPriority": [],
   "rivalPriority": [],
   "Logos.OntologicalIncompleteness.rivalPriority_wf": [],
@@ -2370,11 +3340,37 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.rule_and_arena_ground_must_be_external": [],
+  "rule_and_arena_ground_must_be_external": [],
   "Logos.OntologicalIncompleteness.simplicity_entails_foundational_unicity": [
-    "Logos.Agency.Subject"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ],
   "simplicity_entails_foundational_unicity": [
-    "Logos.Agency.Subject"
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.sovereign_freedom_excludes_rival_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sovereign_freedom_excludes_rival_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.step1_eliminates_all_unfree_ground_modes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "step1_eliminates_all_unfree_ground_modes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ],
   "Logos.OntologicalIncompleteness.strictOutcomePreference": [],
   "strictOutcomePreference": [],
@@ -2438,6 +3434,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.the_final_fork_god_or_refusal_of_intelligibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "the_final_fork_god_or_refusal_of_intelligibility": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.toyConstitutiveOfTotality": [],
   "toyConstitutiveOfTotality": [],
   "Logos.OntologicalIncompleteness.toyGroundsTotality": [
@@ -2466,6 +3472,22 @@
   "toyPriority_trans": [],
   "Logos.OntologicalIncompleteness.toyPriority_wf": [],
   "toyPriority_wf": [],
+  "Logos.OntologicalIncompleteness.transcendent_correspondence_to_natural_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject",
+    "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
+  ],
+  "transcendent_correspondence_to_natural_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "Logos.Agency.Means",
+    "Logos.Agency.Subject",
+    "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
+  ],
   "Logos.OntologicalIncompleteness.triCfg0": [],
   "triCfg0": [],
   "Logos.OntologicalIncompleteness.triCfg0_ne_triCfg1": [],
@@ -2748,6 +3770,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.ultimate_ground_derives_aseity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ultimate_ground_derives_aseity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.unexplained_absence_fails_explanation": [
     "propext",
     "Classical.choice",
@@ -2768,6 +3800,36 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.unforced_ground_is_mereologically_simple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unforced_ground_is_mereologically_simple": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.unforced_ultimate_ground_cannot_depend_on_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unforced_ultimate_ground_cannot_depend_on_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.unforced_ultimate_ground_has_no_proper_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unforced_ultimate_ground_has_no_proper_parts": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.unfounded_boundary_model_fails_causal_determination": [
     "propext",
     "Classical.choice",
@@ -2778,6 +3840,28 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.ungrounded_ground_is_necessary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ungrounded_ground_is_necessary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.ungrounded_grounds_unique_under_non_bruteness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ungrounded_grounds_unique_under_non_bruteness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.ungrounded_ultimacy_excludes_proper_parts": [],
+  "ungrounded_ultimacy_excludes_proper_parts": [],
   "Logos.OntologicalIncompleteness.unified_actualization_compossible_with_non_forcing": [
     "propext",
     "Classical.choice",
@@ -2798,6 +3882,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.unitActionFrame": [],
+  "unitActionFrame": [],
   "Logos.OntologicalIncompleteness.universalGroundToCandidate": [
     "Logos.Agency.Subject"
   ],
@@ -2854,21 +3940,36 @@
   "unjustified_alternative_fails_contrastive_at": [],
   "Logos.OntologicalIncompleteness.well_founded_irrefl": [],
   "well_founded_irrefl": [],
+  "Logos.OntologicalIncompleteness.well_founded_priority_forces_partless_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "well_founded_priority_forces_partless_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.witnessPriority": [],
+  "witnessPriority": [],
+  "Logos.OntologicalIncompleteness.witnessPriority_cand_tot_unit": [],
+  "witnessPriority_cand_tot_unit": [],
+  "Logos.OntologicalIncompleteness.witnessPriority_trans": [],
+  "witnessPriority_trans": [],
+  "Logos.OntologicalIncompleteness.witnessPriority_wf": [],
+  "witnessPriority_wf": [],
+  "Logos.OntologicalIncompleteness.witness_node_totality": [],
+  "witness_node_totality": [],
   "Logos.Person.Person": [
-    "Logos.Agency.Means",
-    "Logos.Agency.Subject"
-  ],
-  "Person": [
-    "Logos.Agency.Means",
-    "Logos.Agency.Subject"
-  ],
-  "Logos.OntologicalIncompleteness.Person": [
     "Logos.Agency.Means",
     "Logos.Agency.Subject"
   ],
   "Logos.RetorsiveBridgeInvestigation.ActAncestralDeterminationIsAgential": [],
   "ActAncestralDeterminationIsAgential": [],
   "Logos.OntologicalIncompleteness.ActAncestralDeterminationIsAgential": [],
+  "Logos.RetorsiveBridgeInvestigation.ActualRationalJudgment": [],
+  "ActualRationalJudgment": [],
+  "Logos.OntologicalIncompleteness.ActualRationalJudgment": [],
   "Logos.RetorsiveBridgeInvestigation.DenialOfFreedomAssertion": [],
   "DenialOfFreedomAssertion": [],
   "Logos.OntologicalIncompleteness.DenialOfFreedomAssertion": [],
@@ -2893,6 +3994,9 @@
   "Logos.RetorsiveBridgeInvestigation.IncompatibilistJustificationBridge": [],
   "IncompatibilistJustificationBridge": [],
   "Logos.OntologicalIncompleteness.IncompatibilistJustificationBridge": [],
+  "Logos.RetorsiveBridgeInvestigation.IsOneStateClockwork": [],
+  "IsOneStateClockwork": [],
+  "Logos.OntologicalIncompleteness.IsOneStateClockwork": [],
   "Logos.RetorsiveBridgeInvestigation.IsRationallyJustified": [],
   "IsRationallyJustified": [],
   "Logos.OntologicalIncompleteness.IsRationallyJustified": [],
@@ -2923,6 +4027,24 @@
   "Logos.RetorsiveBridgeInvestigation.VerdictTracksAlternative": [],
   "VerdictTracksAlternative": [],
   "Logos.OntologicalIncompleteness.VerdictTracksAlternative": [],
+  "Logos.RetorsiveBridgeInvestigation.actual_rational_judgment_entails_constitutive_bridge": [],
+  "actual_rational_judgment_entails_constitutive_bridge": [],
+  "Logos.OntologicalIncompleteness.actual_rational_judgment_entails_constitutive_bridge": [],
+  "Logos.RetorsiveBridgeInvestigation.actual_rational_judgment_excludes_compatibilist_clockwork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_rational_judgment_excludes_compatibilist_clockwork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.actual_rational_judgment_excludes_compatibilist_clockwork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.RetorsiveBridgeInvestigation.alternative_verdict_yields_libertarian_choice": [],
   "alternative_verdict_yields_libertarian_choice": [],
   "Logos.OntologicalIncompleteness.alternative_verdict_yields_libertarian_choice": [],
@@ -2974,6 +4096,9 @@
   "Logos.RetorsiveBridgeInvestigation.divergence_propagates_to_verdict": [],
   "divergence_propagates_to_verdict": [],
   "Logos.OntologicalIncompleteness.divergence_propagates_to_verdict": [],
+  "Logos.RetorsiveBridgeInvestigation.minimal_justification_admits_one_state_clockwork": [],
+  "minimal_justification_admits_one_state_clockwork": [],
+  "Logos.OntologicalIncompleteness.minimal_justification_admits_one_state_clockwork": [],
   "Logos.RetorsiveBridgeInvestigation.non_empty_countermodel_justified_denial_without_freedom": [],
   "non_empty_countermodel_justified_denial_without_freedom": [],
   "Logos.OntologicalIncompleteness.non_empty_countermodel_justified_denial_without_freedom": [],
@@ -3087,5 +4212,23 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole",
     "Logos.TrinitarianSubjectBridge.three_divine_persons_exist_with_roles"
+  ],
+  "Logos.canonicalActionFrame": [
+    "Logos.Agency.Initiates",
+    "Logos.Agency.Means",
+    "Logos.Agency.State",
+    "Logos.Agency.Subject"
+  ],
+  "canonicalActionFrame": [
+    "Logos.Agency.Initiates",
+    "Logos.Agency.Means",
+    "Logos.Agency.State",
+    "Logos.Agency.Subject"
+  ],
+  "Logos.OntologicalIncompleteness.canonicalActionFrame": [
+    "Logos.Agency.Initiates",
+    "Logos.Agency.Means",
+    "Logos.Agency.State",
+    "Logos.Agency.Subject"
   ]
 }
