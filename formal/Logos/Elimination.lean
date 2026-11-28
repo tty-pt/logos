@@ -4475,5 +4475,233 @@ theorem multiverse_dilemma_non_vacuity_witness :
   exact ⟨⟨S_plen, hPlen, hHorn1.1, hHorn1.2.1, hHorn1.2.2⟩,
          ⟨S_sel, CP, T_sel, hWF, hTrans, hConst, hCont, hNotPlen, hOntic, ⟨(), rfl⟩, ⟨rfl, rfl⟩, hNotBrute⟩⟩
 
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-K: DIVINE HIDDENNESS — COERCIVE EPISTEMIC IMMEDIACY VS. FREE
+              RELATIONAL OPENNESS (C21, TIGHT COROLLARY OF C12 / C14)
+--------------------------------------------------------------------------------
+Directly extends the *Unde Malum* / Suffering-Free Utopia lock-out (`C12`, `C14`)
+from moral coercion to **epistemic coercion**:
+
+1. **Exact Distinction (Disarming Schellenberg's "Mere Knowledge ≠ Coercion" Reply):**
+   This theorem does NOT claim that mere knowledge or belief about God turns a creature
+   into an automaton (`NonCoerciveEpistemicAwareness` is constructively witnessed as
+   jointly compatible with `RealLivingSystem`, `RealCreaturelyFreedom`, and
+   `UnforcedNonResponsePermitted` in `divine_hiddenness_epistemic_coercion_non_vacuity_witness`).
+   Rather, it targets **Coercive Epistemic Immediacy** (`CoerciveEpistemicImmediacy`):
+   an overwhelming, unignorable epistemic presence that structurally compels every
+   creaturely locus's relational orientation (`CompelledAt w n → Oriented w n`), leaving
+   zero modal space for unforced rejection or indifference (`UnforcedNonResponseForbidden`).
+2. **Direct Corollary of `C12` / `C14` (`coercive_epistemic_immediacy_destroys_freedom_and_life`):**
+   Under an objective discriminating relational orientation (`ObjectiveRelationalOrientation`,
+   definitionally `ObjectiveNormativeOrder`), epistemic compulsion forbids all unforced
+   non-response, destroys two-way creaturely freedom (`∀ n, ¬ RealCreaturelyFreedom S n`),
+   freezes every instantiated world into mechanical clockwork, and extinguishes
+   `RealLivingSystem S` (`no_coercive_immediacy_allows_free_living_creation → ⊥`).
+3. **Honest Scope Fence (Zero Overclaiming):**
+   - **Closed (`⊥`):** Demanding *coercive/compelled epistemic immediacy* (making unforced
+     rejection or indifference structurally impossible) alongside genuinely living, free
+     relational creatures (`CoerciveImmediacyLivingRealityProgram → False`).
+   - **Explicitly fenced (outside deductive `⊥`):** The evidential/pastoral degree question
+     of *how much* non-coercive awareness or evidence God could supply to particular finite
+     persons without crossing into epistemic compulsion.
+--------------------------------------------------------------------------------
+-/
+
+/-- Objective Discriminating Relational Orientation on a Creaturely Locus:
+    Reuses `ObjectiveNormativeOrder` directly: genuine relational orientation toward the
+    Ground discriminates between incompatible concrete states on `n`—two instantiated worlds
+    with opposite states on `n` cannot both count as positively oriented. -/
+abbrev ObjectiveRelationalOrientation
+    (S : ConcreteSystem.{u})
+    (Oriented : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  ObjectiveNormativeOrder S Oriented n
+
+/-- Unforced Non-Response / Non-Orientation at World `w` on Locus `n`:
+    In instantiated world `w`, creaturely locus `n` is not relationally oriented toward the
+    Ground (exercising unforced rejection, turning away, or indifference).
+    Definitionally `CreaturelyPrivationAt S Oriented w n`. -/
+abbrev UnforcedNonResponseAt
+    (S : ConcreteSystem.{u})
+    (Oriented : S.World → S.Node → Prop)
+    (w : S.World)
+    (n : S.Node) : Prop :=
+  CreaturelyPrivationAt S Oriented w n
+
+/-- Unforced Non-Response Permitted for Locus `n` (`EvilPermittedForCreature` specialized
+    to relational orientation): there exists a realizable instantiated world where locus `n`
+    can freely refrain from positive relational orientation. -/
+abbrev UnforcedNonResponsePermitted
+    (S : ConcreteSystem.{u})
+    (Oriented : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  EvilPermittedForCreature S Oriented n
+
+/-- Unforced Non-Response Forbidden for Locus `n` (`EvilForbiddenForCreature` specialized
+    to relational orientation): no realizable instantiated world admits non-orientation on `n`. -/
+abbrev UnforcedNonResponseForbidden
+    (S : ConcreteSystem.{u})
+    (Oriented : S.World → S.Node → Prop)
+    (n : S.Node) : Prop :=
+  EvilForbiddenForCreature S Oriented n
+
+/-- Coercive / Compelled Epistemic Immediacy (`C21` Target):
+    An overwhelming, unignorable epistemic presence (`CompelledAt`) holding across every
+    realizable instantiated world and creaturely locus such that epistemic compulsion
+    structurally forces positive relational orientation (`CompelledAt w n → Oriented w n`),
+    eliminating modal openness for unforced rejection or indifference. -/
+def CoerciveEpistemicImmediacy
+    (S : ConcreteSystem.{u})
+    (CompelledAt : S.World → S.Node → Prop)
+    (Oriented : S.World → S.Node → Prop) : Prop :=
+  (∀ (w : S.World) (n : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    CompelledAt w n) ∧
+  (∀ (w : S.World) (n : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    CompelledAt w n →
+    Oriented w n)
+
+/-- Non-Coercive Epistemic Awareness (Schellenberg Distinction):
+    A creaturely locus possesses genuine epistemic awareness/knowledge across realizable
+    instantiated worlds (`AwareAt w n`) WITHOUT structurally compelling its relational
+    orientation (`Oriented w n`). Constructively shown compatible with free living
+    creation below. -/
+def NonCoerciveEpistemicAwareness
+    (S : ConcreteSystem.{u})
+    (AwareAt : S.World → S.Node → Prop) : Prop :=
+  ∀ (w : S.World) (n : S.Node),
+    (w = S.actualWorld ∨ S.Accessible S.actualWorld w) →
+    S.InstantiatedIn w →
+    AwareAt w n
+
+/-- Formal Specification of a Coercive-Immediacy Living Reality Program (`C21`):
+    Claims to combine:
+    (1) Objective discriminating relational orientation (`ObjectiveRelationalOrientation`);
+    (2) Genuinely living, unforced creatures (`RealLivingSystem S`);
+    (3) Overwhelming, unignorable epistemic compulsion forbidding unforced non-response
+        (`CoerciveEpistemicImmediacy`). -/
+structure CoerciveImmediacyLivingRealityProgram where
+  S : ConcreteSystem.{u}
+  CompelledAt : S.World → S.Node → Prop
+  Oriented : S.World → S.Node → Prop
+  objective_orientation : ∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n
+  living_creation : RealLivingSystem S
+  coercive_immediacy : CoerciveEpistemicImmediacy S CompelledAt Oriented
+
+/-- COERCIVE EPISTEMIC IMMEDIACY FORBIDS UNFORCED NON-RESPONSE (0 Axioms):
+    If epistemic immediacy structurally compels orientation across every realizable
+    instantiated world, unforced rejection or indifference is impossible for every locus. -/
+theorem coercive_epistemic_immediacy_forbids_unforced_non_response
+    (S : ConcreteSystem.{u})
+    (CompelledAt : S.World → S.Node → Prop)
+    (Oriented : S.World → S.Node → Prop)
+    (hCoerce : CoerciveEpistemicImmediacy S CompelledAt Oriented) :
+    ∀ n : S.Node, UnforcedNonResponseForbidden S Oriented n := by
+  intro n w hW hNonResp
+  exact hNonResp.2 (hCoerce.2 w n hW hNonResp.1 (hCoerce.1 w n hW hNonResp.1))
+
+/-- EPISTEMIC COERCION COLLAPSES FREEDOM AND LIFE INTO CLOCKWORK (Corollary of C12/C14, 0 Axioms):
+    Under `ObjectiveRelationalOrientation`, `CoerciveEpistemicImmediacy` forbids unforced
+    non-response, extinguishes `RealCreaturelyFreedom` for every locus, freezes all
+    instantiated worlds into dead lockstep, and abolishes `RealLivingSystem S`. -/
+theorem coercive_epistemic_immediacy_destroys_freedom_and_life
+    (S : ConcreteSystem.{u})
+    (CompelledAt : S.World → S.Node → Prop)
+    (Oriented : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n)
+    (hCoerce : CoerciveEpistemicImmediacy S CompelledAt Oriented) :
+    (∀ n : S.Node, UnforcedNonResponseForbidden S Oriented n) ∧
+    (∀ n : S.Node, ¬ RealCreaturelyFreedom S n) ∧
+    (S.InstantiatedIn S.actualWorld →
+      ∀ w : S.World, S.Accessible S.actualWorld w → S.InstantiatedIn w →
+        S.ConfigurationIn w = S.ConfigurationIn S.actualWorld) ∧
+    ¬ RealLivingSystem S := by
+  have hNoNonResp := coercive_epistemic_immediacy_forbids_unforced_non_response
+    S CompelledAt Oriented hCoerce
+  have hNoFreedom : ∀ n : S.Node, ¬ RealCreaturelyFreedom S n :=
+    fun n => (forbidding_evil_destroys_creaturely_freedom S Oriented n (hObj n)).1 (hNoNonResp n)
+  have hNoLife := abolishing_freedom_abolishes_real_life S hNoFreedom
+  exact ⟨hNoNonResp, hNoFreedom, hNoLife.1, hNoLife.2⟩
+
+/-- FREE RELATIONAL LIFE REQUIRES OPENNESS TO NON-RESPONSE & EXCLUDES EPISTEMIC COERCION (0 Axioms):
+    Any genuinely living creation under `ObjectiveRelationalOrientation` necessarily contains
+    a free creaturely locus admitting unforced non-response (`UnforcedNonResponsePermitted`),
+    and strictly excludes `CoerciveEpistemicImmediacy`. -/
+theorem free_relational_life_excludes_coercive_immediacy
+    (S : ConcreteSystem.{u})
+    (CompelledAt : S.World → S.Node → Prop)
+    (Oriented : S.World → S.Node → Prop)
+    (hObj : ∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n)
+    (hLife : RealLivingSystem S) :
+    (∃ n_life : S.Node,
+      RealCreaturelyFreedom S n_life ∧
+      UnforcedNonResponsePermitted S Oriented n_life) ∧
+    ¬ CoerciveEpistemicImmediacy S CompelledAt Oriented := by
+  have hPerm := (real_life_requires_freedom_and_permission_of_evil S Oriented hObj).1 hLife
+  refine ⟨hPerm, fun hCoerce =>
+    (coercive_epistemic_immediacy_destroys_freedom_and_life S CompelledAt Oriented hObj hCoerce).2.2.2 hLife⟩
+
+/-- IMPOSSIBILITY OF COERCIVE EPISTEMIC IMMEDIACY IN A FREE LIVING CREATION (C21 Core, 0 Axioms):
+    No concrete reality can simultaneously host genuinely living, free relational creatures
+    and compel their orientation via unignorable epistemic coercion (`False`). -/
+theorem no_coercive_immediacy_allows_free_living_creation
+    (P : CoerciveImmediacyLivingRealityProgram.{u}) :
+    False :=
+  (coercive_epistemic_immediacy_destroys_freedom_and_life
+    P.S P.CompelledAt P.Oriented P.objective_orientation P.coercive_immediacy).2.2.2
+    P.living_creation
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS OF THE EPISTEMIC COERCION VS. NON-COERCIVE AWARENESS DISTINCTION (`C21`):
+    Constructs a concrete living 2-world model in which:
+    (1) `NonCoerciveEpistemicAwareness` holds across ALL worlds (`AwareAt _ _ := True` — proving
+        mere knowledge/awareness does NOT turn creatures into machines);
+    (2) `ObjectiveRelationalOrientation`, `RealLivingSystem`, `RealCreaturelyFreedom`, and
+        `UnforcedNonResponsePermitted` all hold simultaneously;
+    (3) Yet ANY `CoerciveEpistemicImmediacy` predicate is strictly excluded (`¬ CoerciveEpistemicImmediacy`). -/
+theorem divine_hiddenness_epistemic_coercion_non_vacuity_witness :
+    ∃ (S : ConcreteSystem.{0})
+      (AwareAt : S.World → S.Node → Prop)
+      (Oriented : S.World → S.Node → Prop)
+      (n_life : S.Node),
+      NonCoerciveEpistemicAwareness S AwareAt ∧
+      (∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n) ∧
+      RealLivingSystem S ∧
+      RealCreaturelyFreedom S n_life ∧
+      UnforcedNonResponsePermitted S Oriented n_life ∧
+      (∀ CompelledAt : S.World → S.Node → Prop,
+        ¬ CoerciveEpistemicImmediacy S CompelledAt Oriented) := by
+  let S : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Unit
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun _ => True
+    ConfigurationIn := fun w _ => w
+  }
+  let AwareAt : S.World → S.Node → Prop := fun _ _ => True
+  let Oriented : S.World → S.Node → Prop := fun w _ => w = true
+  have hAware : NonCoerciveEpistemicAwareness S AwareAt := fun _ _ _ _ => trivial
+  have hObj : ∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n := by
+    intro n w₁ w₂ _ _ hNe ⟨hO₁, hO₂⟩
+    exact hNe (hO₁.trans hO₂.symm)
+  have hLife : RealLivingSystem S :=
+    ⟨trivial, (), false, trivial, trivial, fun h => Bool.noConfusion h⟩
+  have hFree : RealCreaturelyFreedom S () :=
+    ⟨true, false, Or.inl rfl, Or.inr trivial, trivial, trivial, fun h => Bool.noConfusion h⟩
+  have hPerm : UnforcedNonResponsePermitted S Oriented () :=
+    ⟨false, Or.inr trivial, trivial, fun h => Bool.noConfusion h⟩
+  have hNoCoerce : ∀ CompelledAt : S.World → S.Node → Prop,
+      ¬ CoerciveEpistemicImmediacy S CompelledAt Oriented :=
+    fun CompelledAt => (free_relational_life_excludes_coercive_immediacy S CompelledAt Oriented hObj hLife).2
+  exact ⟨S, AwareAt, Oriented, (), hAware, hObj, hLife, hFree, hPerm, hNoCoerce⟩
+
 end OntologicalIncompleteness
 end Logos

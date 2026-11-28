@@ -3368,21 +3368,23 @@ theorem free_personal_source_instantiates_pure_classical_divine_reality
     hGoodness
   ⟩
 
-/-- DIRECT COSMOLOGICAL ZERO-AXIOM MASTER DEDUCTION (ZERO CREATURELY LIBERTARIAN FREEDOM REQUIRED):
+/-- DIRECT COSMOLOGICAL ZERO-AXIOM MASTER DEDUCTION (ZERO CREATURELY LIBERTARIAN FREEDOM
+    AND ZERO NORMATIVE/MORAL PREMISES REQUIRED):
     Derives the Classical God (`FreePersonalSource`, `PureClassicalDivineReality` with all 14
     classical attributes including `DivineSupremeGoodness`, `DivineSimplicity`,
     `FoundationalGroundUnicity`, and creaturely dependence) directly from cosmic contingency
     (`ContingentSystem S`) + `OnticModalityPrinciple S ConstitutivePriority`—WITHOUT requiring
-    human libertarian agency (`ActualRationalJudgment`) or `DialecticalEngagement`.
-    Even if every internal creature were a deterministic clockwork machine, as long as the
-    cosmos `S` (its laws or initial configuration) could have been otherwise, the Classical
-    Free Personal Source necessarily follows. (0 declared axioms). -/
+    human libertarian agency (`ActualRationalJudgment`), `DialecticalEngagement`, or any
+    creaturely normative order (`AlignedWithOrder` / `ObjectiveNormativeOrder`).
+    Furthermore, `hFrameCorr` is strictly guarded by `IsPersonalAgent S T →` (invoked ONLY
+    after personal agency is proved by `eliminative_deduction_of_unforced_personal_agent`),
+    and `ReasonGuidedAgencyBridge` is exposed explicitly rather than bundled inside
+    `FrameAgentialActionCorrespondence`. (0 declared axioms). -/
 theorem pure_frame_contingent_system_derives_free_personal_source
     (F : Logos.ActionFrame.{0})
     (S : ConcreteSystem.{0})
     (ConstitutivePriority : (Ext : Type 0) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
     (IsOnticGround : CandidateGround S → Prop)
-    (AlignedWithOrder : S.World → S.Node → Prop)
     (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
     (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
       ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
@@ -3426,9 +3428,11 @@ theorem pure_frame_contingent_system_derives_free_personal_source
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
-      FrameAgentialActionCorrespondence F S T)
-    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
+      IsPersonalAgent S T →
+      FrameAgentialActionCorrespondence F S T) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
       IsOnticGround T ∧
       T.ground = GroundIdentity.external e ∧
@@ -3441,11 +3445,7 @@ theorem pure_frame_contingent_system_derives_free_personal_source
       (CompositeAgencyTrilemma S T ConstitutivePriority →
         ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
         IsMereologicallySimple ConstitutivePriority e ∧
-        IsUngroundedInPriority ConstitutivePriority e) ∧
-      (RealLivingSystem S →
-        ∃ n_life : S.Node,
-          RealCreaturelyFreedom S n_life ∧
-          EvilPermittedForCreature S AlignedWithOrder n_life) := by
+        IsUngroundedInPriority ConstitutivePriority e) := by
   obtain ⟨w_div, hAccDiv, hDisjDiv⟩ := hCont.2
   have hOutDiff : SystemOutcomeAt S w_div ≠ SystemOutcomeAt S S.actualWorld :=
     (system_outcome_diff_iff S w_div hCont.1).mpr hDisjDiv
@@ -3463,7 +3463,6 @@ theorem pure_frame_contingent_system_derives_free_personal_source
   have hGT := hGroundsTotality T hOntic
   have hUltT := hUlt T hOntic
   have hCaus := hCausal T hOntic
-  have hFC := hFrameCorr T hOntic
   obtain ⟨e₀, hExtT⟩ := candidate_ground_must_be_structurally_external
     S T ConstitutivePriority prior_wf (fun Ext {_a _b _c} => prior_trans Ext)
     hConstitutiveOfTotality hIntT
@@ -3474,11 +3473,13 @@ theorem pure_frame_contingent_system_derives_free_personal_source
     hConstitutiveOfTotality hIntT hGT
     hAseity (hAseityNature T hOntic) (hSymmPrinciple T hOntic) hUltT
     (hPersonalNature T hOntic) (hCond T hOntic) hCaus
-  obtain ⟨⟨e, hExt⟩, hNec, hPersonalNat, hAgentIs, hUltG, _hGuided, _hNoIntell⟩ := hAgent
+  obtain ⟨⟨e, hExt⟩, hNec, hPersonalNat, hAgentIs, hUltG, hGuided, _hNoIntell⟩ := hAgent
+  have hFC := hFrameCorr T hOntic hAgentIs
   have hScope : UltimateGroundExplanatoryScope S T ConstitutivePriority :=
     mediated_scope_to_ultimate_scope_under_transmission S T ConstitutivePriority
       (hMed T hOntic) (hTrans T hOntic)
-  have hSel := frame_agential_action_derives_selects_intentionally F S T hCont hPersonalNat hFC
+  have hSel := frame_agential_action_derives_selects_intentionally
+    F S T hCont hPersonalNat hAgentIs hGuided (hReasons T hOntic) hFC
   have hChoiceEntails := frame_agential_determination_entails_choice F S T hFC
   have hSovereign := agential_sovereignty_derived_from_neutral_psr S T ConstitutivePriority
     hUniversalPSR hScope hChoiceEntails (fun _ _ => hPersonalNat) hNec
@@ -3497,8 +3498,7 @@ theorem pure_frame_contingent_system_derives_free_personal_source
     intro n hAuto
     exact creaturely_contingency_excludes_autonomous_sufficiency S T ConstitutivePriority
       prior_trans hCaus.1 hCaus.2.1 e hExt n hAuto
-  have hUndeMalum := (real_life_requires_freedom_and_permission_of_evil S AlignedWithOrder hObj).1
-  refine ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoCreatureAuto, ?_, hUndeMalum⟩
+  refine ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoCreatureAuto, ?_⟩
   intro hTrilemma
   have hRes := free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority
     prior_wf prior_trans hGrounds hFree hCaus.1 hCaus.2.1 hGT hUltT hTrilemma
@@ -3511,7 +3511,8 @@ theorem pure_frame_contingent_system_derives_free_personal_source
        `D.upholds_explanation` (`OnticModalityPrinciple`), deriving `FreePersonalSource S T`,
        `PureClassicalDivineReality F S T` (all 14 classical attributes including
        `DivineSupremeGoodness S T`), `DivineSimplicity S T`, `FoundationalGroundUnicity S T`,
-       creaturely dependence, and the *Malum in Mundo* law. -/
+       and creaturely dependence;
+    3. Combines the result with the *Malum in Mundo* law (`real_life_requires_freedom_and_permission_of_evil`). -/
 theorem pure_frame_dialectical_derives_free_personal_source
     (F : Logos.ActionFrame.{0})
     (S : ConcreteSystem.{0})
@@ -3560,7 +3561,10 @@ theorem pure_frame_dialectical_derives_free_personal_source
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
+      IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -3579,15 +3583,18 @@ theorem pure_frame_dialectical_derives_free_personal_source
       (RealLivingSystem S →
         ∃ n_life : S.Node,
           RealCreaturelyFreedom S n_life ∧
-          EvilPermittedForCreature S AlignedWithOrder n_life) :=
-  pure_frame_contingent_system_derives_free_personal_source
-    F S ConstitutivePriority IsOnticGround AlignedWithOrder
-    prior_wf prior_trans hConstitutiveOfTotality
-    (dialectical_engagement_entails_contingent_system S ConstitutivePriority D)
-    D.upholds_explanation
-    hNonBruteDiff hInternalGroundsTotality hGroundsTotality hContCond
-    hAseityNature hSymmPrinciple hUlt hPersonalNature hCond hCausal
-    hUniversalPSR hMed hTrans hFrameCorr hObj
+          EvilPermittedForCreature S AlignedWithOrder n_life) := by
+  obtain ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts⟩ :=
+    pure_frame_contingent_system_derives_free_personal_source
+      F S ConstitutivePriority IsOnticGround
+      prior_wf prior_trans hConstitutiveOfTotality
+      (dialectical_engagement_entails_contingent_system S ConstitutivePriority D)
+      D.upholds_explanation
+      hNonBruteDiff hInternalGroundsTotality hGroundsTotality hContCond
+      hAseityNature hSymmPrinciple hUlt hPersonalNature hCond hCausal
+      hUniversalPSR hMed hTrans hReasons hFrameCorr
+  exact ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts,
+    (real_life_requires_freedom_and_permission_of_evil S AlignedWithOrder hObj).1⟩
 
 /-!
 --------------------------------------------------------------------------------
@@ -3718,7 +3725,7 @@ theorem dualWorldT_frame_correspondence :
       (some (dualWorldS.ConfigurationIn dualWorldS.actualWorld)) := by
     dsimp [dualWorldT, dualChoosesOutcomeAt]
     exact outcome_dual_true.symm
-  exact FrameAgentialActionCorrespondence.mk () hPerson hActIff hReal (fun _ _ => trivial) hDetAct
+  exact FrameAgentialActionCorrespondence.mk () hPerson hActIff hReal hDetAct
 
 /-- MASTER METATHEOREM NON-VACUITY WITNESS (0 Declared Axioms):
     Directly invokes `pure_frame_dialectical_derives_free_personal_source` on concrete
@@ -3786,7 +3793,8 @@ theorem master_deduction_non_vacuity_witness :
       intro T hT _ w_alt _ _
       subst hT
       exact dualWorldT_witness_explains w_alt)
-    (by intro T hT; subst hT; exact dualWorldT_frame_correspondence)
+    (by intro T hT _ _ _ _; subst hT; trivial)
+    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
     hObj
   obtain ⟨T, e, _hOntic, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, _hParts, hUndeMalum⟩ := hRes
   have hLife : RealLivingSystem dualWorldS := ⟨trivial, (), false, trivial, trivial, by decide⟩
@@ -4004,7 +4012,10 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
+      IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
     (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt) :
@@ -4051,7 +4062,7 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
         prior_wf prior_trans hConstitutiveOfTotality D hNonBruteDiff
         hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
         hSymmPrinciple hUlt hPersonalNature hCond hCausal
-        hUniversalPSR hMed hTrans hFrameCorr hObj
+        hUniversalPSR hMed hTrans hReasons hFrameCorr hObj
     refine ⟨hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts,
       free_personal_source_escapes_modal_collapse S T hFPS,
       deistic_withdrawal_destroys_rational_dispute S ConstitutivePriority prior_wf prior_trans
@@ -4199,18 +4210,21 @@ theorem final_fork_non_vacuity_witness :
       intro T hT _ w_alt _ _
       subst hT
       exact dualWorldT_witness_explains w_alt)
-    (by intro T hT; subst hT; exact dualWorldT_frame_correspondence)
+    (by intro T hT _ _ _ _; subst hT; trivial)
+    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
     hObj hRealHarm
   obtain ⟨⟨_hNF, _hNC, _hLF, hCF, hLife, hEvil, hSuff⟩, hBranch⟩ := hFork
   rcases hBranch with ⟨_hOntic, T, e, _hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, _hParts, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
   · exact ⟨T, e, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hLife, hCF, hEvil, hSuff, hNoCollapse, hNoDeism⟩
   · exact False.elim (hNotOntic dualDialecticalEngagement.upholds_explanation)
 
-/-- DIRECT COSMOLOGICAL FINAL FORK — ZERO CREATURELY LIBERTARIAN FREEDOM REQUIRED (0 AXIOMS):
+/-- DIRECT COSMOLOGICAL FINAL FORK — ZERO CREATURELY LIBERTARIAN FREEDOM AND ZERO
+    NORMATIVE/MORAL PREMISES REQUIRED (0 AXIOMS):
     Even if one grants that internal creatures are mere deterministic clockwork machines (no
-    `ActualRationalJudgment`, no human libertarian agency, no `DialecticalEngagement`), as
-    long as the cosmos `S` itself (its laws or initial configuration) is contingent
-    (`ContingentSystem S`), the Classical God STILL follows exhaustively:
+    `ActualRationalJudgment`, no human libertarian agency, no `DialecticalEngagement`, and no
+    creaturely `ObjectiveNormativeOrder`), as long as the cosmos `S` itself (its laws or
+    initial configuration) is contingent (`ContingentSystem S`), the Classical God STILL
+    follows exhaustively:
     - No intra-systemic `State A → State B` calculation can ever ground the arena `S` or its
       rules (`∀ _, False`, C16);
     - **Branch A (`OnticModalityPrinciple` holds):** The Necessary Free Personal Source MUST
@@ -4224,7 +4238,6 @@ theorem direct_cosmological_fork_without_creaturely_freedom
     (S : ConcreteSystem.{0})
     (ConstitutivePriority : (Ext : Type 0) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
     (IsOnticGround : CandidateGround S → Prop)
-    (AlignedWithOrder : S.World → S.Node → Prop)
     (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
     (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
       ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
@@ -4267,9 +4280,11 @@ theorem direct_cosmological_fork_without_creaturely_freedom
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
-      FrameAgentialActionCorrespondence F S T)
-    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
+      IsPersonalAgent S T →
+      FrameAgentialActionCorrespondence F S T) :
     (∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False) ∧
     ((OnticModalityPrinciple S ConstitutivePriority ∧
       ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -4293,13 +4308,13 @@ theorem direct_cosmological_fork_without_creaturely_freedom
       S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality claim, ?_⟩
   by_cases hOntic : OnticModalityPrinciple S ConstitutivePriority
   · left
-    obtain ⟨T, e, hOnticT, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts, _hUnde⟩ :=
+    obtain ⟨T, e, hOnticT, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts⟩ :=
       pure_frame_contingent_system_derives_free_personal_source
-        F S ConstitutivePriority IsOnticGround AlignedWithOrder
+        F S ConstitutivePriority IsOnticGround
         prior_wf prior_trans hConstitutiveOfTotality hCont hOntic hNonBruteDiff
         hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
         hSymmPrinciple hUlt hPersonalNature hCond hCausal
-        hUniversalPSR hMed hTrans hFrameCorr hObj
+        hUniversalPSR hMed hTrans hReasons hFrameCorr
     have hNoLuck : ¬ BlindChanceSelection S T :=
       fun hChance => blind_chance_is_not_free_personal_life S T hChance hFPS.selects_intentionally
     have hNoDeism : ¬ DeisticWithdrawal S ConstitutivePriority :=
@@ -4312,8 +4327,9 @@ theorem direct_cosmological_fork_without_creaturely_freedom
 
 /-- CONSTRUCTIVE 0-AXIOM NON-VACUITY WITNESS FOR THE DIRECT COSMOLOGICAL FORK:
     Invokes `direct_cosmological_fork_without_creaturely_freedom` directly on `dualWorldS`
-    (WITHOUT constructing any `ActualRationalJudgment` or human libertarian agent), proving
-    that the Direct Cosmological Fork is non-vacuously inhabited with ZERO declared axioms. -/
+    (WITHOUT constructing any `ActualRationalJudgment`, human libertarian agent, or
+    creaturely `ObjectiveNormativeOrder`), proving that the Direct Cosmological Fork is
+    non-vacuously inhabited with ZERO declared axioms. -/
 theorem direct_cosmological_fork_non_vacuity_witness :
     ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
@@ -4324,16 +4340,10 @@ theorem direct_cosmological_fork_non_vacuity_witness :
       ¬ BlindChanceSelection dualWorldS T ∧
       ¬ ModalCollapse dualWorldS ∧
       ¬ DeisticWithdrawal dualWorldS witnessPriority := by
-  let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-    fun w _ => dualWorldS.ConfigurationIn w () = true
-  have hObj : ∀ n : dualWorldS.Node, ObjectiveNormativeOrder dualWorldS Aligned n := by
-    intro n w₁ w₂ _ _ hNe ⟨hA₁, hA₂⟩
-    cases n
-    exact hNe (hA₁.trans hA₂.symm)
   have hCont : ContingentSystem dualWorldS :=
     dialectical_engagement_entails_contingent_system dualWorldS witnessPriority dualDialecticalEngagement
   have hFork := direct_cosmological_fork_without_creaturely_freedom
-    unitActionFrame dualWorldS witnessPriority (fun T => T = dualWorldT) Aligned
+    unitActionFrame dualWorldS witnessPriority (fun T => T = dualWorldT)
     witnessPriority_wf (fun Ext => witnessPriority_trans Ext) witness_node_totality
     hCont
     (fun _ => ⟨dualWorldT, rfl, rfl, fun _ _ _ => trivial⟩)
@@ -4373,8 +4383,8 @@ theorem direct_cosmological_fork_non_vacuity_witness :
       intro T hT _ w_alt _ _
       subst hT
       exact dualWorldT_witness_explains w_alt)
-    (by intro T hT; subst hT; exact dualWorldT_frame_correspondence)
-    hObj
+    (by intro T hT _ _ _ _; subst hT; trivial)
+    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
   rcases hFork.2 with ⟨_hOntic, T, e, _hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, _hNoAuto, _hParts, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
   · exact ⟨T, e, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, hNoCollapse, hNoDeism⟩
   · exact False.elim (hNotOntic dualDialecticalEngagement.upholds_explanation)
@@ -4405,6 +4415,7 @@ C17. Blind Chance / Stochastic "Luck" Grounding (Luck Is Localized Brute Fact, N
 C18. Metaphysical Infinitism / Infinite Borrowed-Actuality Regress (Infinity ≠ Grounding, No WF Needed)
 C19. Natural-Evil / Magic-Physics Utopia (No Embodied Law-Governed Life Without Natural Hazard)
 C20. Modal Realism / Multiverse / Mathematical Pluriverse (Plenitude = C3 Collapse; Contingent Multiverse = Needs External Ground)
+C21. Divine Hiddenness / Coercive Epistemic Immediacy Demand (Epistemic Compulsion → No Freedom → No Life, Corollary of C12/C14)
 ================================================================================
 -/
 
@@ -4749,5 +4760,26 @@ theorem cremation_c20_modal_realism_multiverse_pluriverse
     (P : ModalRealismPluriverseEscapeProgram.{u}) :
     False :=
   no_modal_realism_or_multiverse_escape P
+
+/-- CREMATION C21 (Divine Hiddenness / Coercive Epistemic Immediacy Demand):
+    Tight corollary of `C12` and `C14` extending moral-coercion lock-out to epistemic
+    coercion: demanding overwhelming, unignorable epistemic immediacy that structurally
+    compels every creaturely locus's relational orientation (`CoerciveEpistemicImmediacy`)
+    while preserving genuinely living, unforced creatures (`CoerciveImmediacyLivingRealityProgram`)
+    derives `False` (`⊥`): epistemic compulsion forbids unforced non-response
+    (`coercive_epistemic_immediacy_forbids_unforced_non_response`), destroys two-way
+    creaturely freedom, freezes creation into clockwork, and extinguishes `RealLivingSystem`
+    (`coercive_epistemic_immediacy_destroys_freedom_and_life`,
+    `no_coercive_immediacy_allows_free_living_creation`).
+    Explicit Schellenberg distinction & honest scope fence: mere non-coercive epistemic
+    awareness (`NonCoerciveEpistemicAwareness`) does NOT turn creatures into machines (witnessed
+    constructively in `divine_hiddenness_epistemic_coercion_non_vacuity_witness`), and the
+    evidential/pastoral degree question of how much non-coercive evidence is given without
+    crossing into compulsion remains outside deductive `⊥`.
+    Terminator: ⊥ CONTRADICTION. -/
+theorem cremation_c21_divine_hiddenness_epistemic_coercion
+    (P : CoerciveImmediacyLivingRealityProgram.{u}) :
+    False :=
+  no_coercive_immediacy_allows_free_living_creation P
 
 end Logos.OntologicalIncompleteness

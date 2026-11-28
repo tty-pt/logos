@@ -315,7 +315,10 @@ theorem pure_frame_ontological_incompleteness_master_metatheorem
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
+      IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -340,7 +343,7 @@ theorem pure_frame_ontological_incompleteness_master_metatheorem
     pure_frame_dialectical_derives_free_personal_source F S ConstitutivePriority IsOnticGround AlignedWithOrder
       prior_wf prior_trans hConstitutiveOfTotality D hNonBruteDiff hInternalGroundsTotality hGroundsTotality
       hContCond hAseityNature hSymmPrinciple hUlt hPersonalNature hCond hCausal
-      hUniversalPSR hMed hTrans hFrameCorr hObj
+      hUniversalPSR hMed hTrans hReasons hFrameCorr hObj
   exact ⟨T, e, hOntic, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hNoParts, hUndeMalum,
     free_personal_source_escapes_modal_collapse S T hFPS,
     deistic_withdrawal_destroys_rational_dispute S ConstitutivePriority prior_wf prior_trans
@@ -437,7 +440,10 @@ theorem the_final_fork_master_metatheorem
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
+      IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
     (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt) :
@@ -471,7 +477,7 @@ theorem the_final_fork_master_metatheorem
     J_act anchor hNonBruteDiff
     hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
     hSymmPrinciple hUlt hPersonalNature hCond hCausal
-    hUniversalPSR hMed hTrans hFrameCorr hObj hRealHarm
+    hUniversalPSR hMed hTrans hReasons hFrameCorr hObj hRealHarm
 
 /-- END-TO-END 0-AXIOM NON-VACUITY WITNESS OF THE FINAL FORK METATHEOREM: -/
 theorem final_fork_master_non_vacuity_witness :
@@ -529,8 +535,10 @@ theorem monotonic_life_evil_coupling_witness_metatheorem
       (∀ maxSuff : Nat, maxSuff < large → ¬ SufferingCappedAt S SuffersAtDepth maxSuff) :=
   monotonic_life_evil_coupling_non_vacuity_witness small large hLt
 
-/-- DIRECT COSMOLOGICAL FINAL FORK METATHEOREM (0 Declared Axioms — Zero Creaturely Freedom Needed):
-    Even without human libertarian agency (`ActualRationalJudgment`) or `DialecticalEngagement`,
+/-- DIRECT COSMOLOGICAL FINAL FORK METATHEOREM (0 Declared Axioms — Zero Creaturely Freedom
+    and Zero Normative/Moral Premises Needed):
+    Even without human libertarian agency (`ActualRationalJudgment`), `DialecticalEngagement`,
+    or any creaturely normative order (`AlignedWithOrder` / `ObjectiveNormativeOrder`),
     any contingent concrete cosmos `S` (`ContingentSystem S`) rules out intra-systemic
     rule/arena grounding (`C16`) and forces the exhaustive fork:
     - Branch A (`OnticModalityPrinciple`): The Classical God (`FreePersonalSource`,
@@ -542,7 +550,6 @@ theorem direct_cosmological_fork_metatheorem
     (S : ConcreteSystem.{0})
     (ConstitutivePriority : (Ext : Type 0) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop)
     (IsOnticGround : CandidateGround S → Prop)
-    (AlignedWithOrder : S.World → S.Node → Prop)
     (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
     (prior_trans : ∀ Ext {a b c : CandidateOnticItem S.Node Ext},
       ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
@@ -585,9 +592,11 @@ theorem direct_cosmological_fork_metatheorem
       MediatedExplanatoryScope S T ConstitutivePriority)
     (hTrans : ∀ T : CandidateGround S, IsOnticGround T →
       ExplanatoryTransmission S T ConstitutivePriority)
+    (hReasons : ∀ T : CandidateGround S, IsOnticGround T →
+      ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
-      FrameAgentialActionCorrespondence F S T)
-    (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
+      IsPersonalAgent S T →
+      FrameAgentialActionCorrespondence F S T) :
     (∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False) ∧
     ((OnticModalityPrinciple S ConstitutivePriority ∧
       ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -608,12 +617,12 @@ theorem direct_cosmological_fork_metatheorem
      (¬ OnticModalityPrinciple S ConstitutivePriority ∧
       ∀ _ : DialecticalEngagement S ConstitutivePriority, False)) :=
   direct_cosmological_fork_without_creaturely_freedom
-    F S ConstitutivePriority IsOnticGround AlignedWithOrder
+    F S ConstitutivePriority IsOnticGround
     prior_wf prior_trans hConstitutiveOfTotality
     hCont hNonBruteDiff
     hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
     hSymmPrinciple hUlt hPersonalNature hCond hCausal
-    hUniversalPSR hMed hTrans hFrameCorr hObj
+    hUniversalPSR hMed hTrans hReasons hFrameCorr
 
 /-- CONSTRUCTIVE 0-AXIOM WITNESS OF THE DIRECT COSMOLOGICAL FORK: -/
 theorem direct_cosmological_fork_witness_metatheorem :
@@ -768,3 +777,32 @@ theorem multiverse_dilemma_witness_metatheorem :
       T_sel.GroundsConcreteActuality T_sel.ground S_sel.actualWorld ∧
       ¬ CosmicBruteFact S_sel) :=
   multiverse_dilemma_non_vacuity_witness
+
+/-- C21 METATHEOREM (Divine Hiddenness — Coercive Epistemic Immediacy vs. Free Relational Openness,
+    Tight Corollary of `C12`/`C14`, 0 Axioms):
+    Any reality program demanding overwhelming, unignorable epistemic compulsion
+    (`CoerciveEpistemicImmediacy`) alongside genuinely living, free relational creatures
+    (`CoerciveImmediacyLivingRealityProgram`) collapses to `False` (`⊥`).
+    Explicit Schellenberg distinction & honest scope fence: mere non-coercive epistemic
+    awareness (`NonCoerciveEpistemicAwareness`) is compatible with free living creation
+    (witnessed constructively below), and the evidential degree question of how much
+    non-coercive evidence is given without crossing into compulsion remains outside `⊥`. -/
+theorem no_coercive_immediacy_allows_free_living_creation_metatheorem
+    (P : CoerciveImmediacyLivingRealityProgram.{u}) :
+    False :=
+  cremation_c21_divine_hiddenness_epistemic_coercion P
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS OF THE EPISTEMIC COERCION VS. NON-COERCIVE AWARENESS DISTINCTION (`C21`): -/
+theorem divine_hiddenness_epistemic_coercion_witness_metatheorem :
+    ∃ (S : ConcreteSystem.{0})
+      (AwareAt : S.World → S.Node → Prop)
+      (Oriented : S.World → S.Node → Prop)
+      (n_life : S.Node),
+      NonCoerciveEpistemicAwareness S AwareAt ∧
+      (∀ n : S.Node, ObjectiveRelationalOrientation S Oriented n) ∧
+      RealLivingSystem S ∧
+      RealCreaturelyFreedom S n_life ∧
+      UnforcedNonResponsePermitted S Oriented n_life ∧
+      (∀ CompelledAt : S.World → S.Node → Prop,
+        ¬ CoerciveEpistemicImmediacy S CompelledAt Oriented) :=
+  divine_hiddenness_epistemic_coercion_non_vacuity_witness

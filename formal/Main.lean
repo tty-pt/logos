@@ -63,7 +63,8 @@ def cremations : List (String × String × String × String) := [
   ("C17", "Blind Chance / Stochastic 'Luck' Grounding (Luck = Localized Brute Fact, Not Life)", "cremation_c17_blind_chance_luck", "⊥ CONTRADICTION"),
   ("C18", "Metaphysical Infinitism / Infinite Borrowed-Actuality Regress (Infinity ≠ Grounding, No WF Needed)", "cremation_c18_infinite_borrowed_actuality", "⊥ CONTRADICTION"),
   ("C19", "Natural-Evil / Magic-Physics Utopia (No Embodied Law-Governed Life Without Natural Hazard)", "cremation_c19_natural_evil_magic_utopia", "⊥ CONTRADICTION"),
-  ("C20", "Modal Realism / Multiverse / Mathematical Pluriverse (Plenitude = C3 Collapse; Contingent Multiverse Needs External Ground)", "cremation_c20_modal_realism_multiverse_pluriverse", "⊥ CONTRADICTION")
+  ("C20", "Modal Realism / Multiverse / Mathematical Pluriverse (Plenitude = C3 Collapse; Contingent Multiverse Needs External Ground)", "cremation_c20_modal_realism_multiverse_pluriverse", "⊥ CONTRADICTION"),
+  ("C21", "Divine Hiddenness / Coercive Epistemic Immediacy Demand (Epistemic Compulsion → No Freedom → No Life, Corollary of C12/C14)", "cremation_c21_divine_hiddenness_epistemic_coercion", "⊥ CONTRADICTION")
 ]
 
 def printHeader : IO Unit := do
@@ -109,10 +110,11 @@ def printFinalFork : IO Unit := do
   IO.println s!"  2. {bold "Finite free agents cannot self-ground:"}"
   IO.println "     Contingent internal thinkers depend constitutively on an external ground (candidate e ≺ node n)."
   IO.println "     Anchor: closed_system_has_unexplained_boundary, cremation_c11_occasionalism"
-  IO.println s!"  3. {bold "Suffering-free (C14), capped-evil (C15) & natural-evil / magic-physics (C19) utopias LOCKED OUT:"}"
+  IO.println s!"  3. {bold "Suffering-free (C14), capped-evil (C15), natural-evil / magic-physics (C19) & coercive-immediacy (C21) utopias LOCKED OUT:"}"
   IO.println "     Moral stakes: No Suffering → No Evil → No Choice → No Life (C14); Much Life ↔ Much Evil (C15)."
+  IO.println "     Epistemic stakes: Coercive epistemic immediacy collapses relational openness into clockwork (C21 — mere non-coercive awareness witnessed compatible; evidential degree fenced)."
   IO.println "     Physical substrate: Embodied existence under uniform physical law carries proportional natural hazard vulnerability (C19 — anti-natalism & rare miracles honestly fenced)."
-  IO.println "     Anchor: no_programmed_reality_allows_life_without_suffering, no_reduced_evil_without_reduced_life, no_embodied_life_without_natural_hazard_vulnerability, cremation_c12/c14/c15/c19"
+  IO.println "     Anchor: no_programmed_reality_allows_life_without_suffering, no_reduced_evil_without_reduced_life, no_embodied_life_without_natural_hazard_vulnerability, no_coercive_immediacy_allows_free_living_creation, cremation_c12/c14/c15/c19/c21"
   IO.println s!"  4. {bold "Local calculation (C16), blind luck (C17), non-WF infinity (C18) & Modal Realism / Multiverse (C20) LOCKED OUT — + Direct Cosmological Fork:"}"
   IO.println "     State A → State B presupposes S & its rules (C16); luck is a localized brute fact (C17); infinite borrowers ≠ a lender without WF (C18)."
   IO.println "     Modal Realism / Tegmark IV collapses to C3 ModalCollapse; a contingent multiverse still needs an external ground (C20 — contingent physics fenced)."

@@ -2381,7 +2381,10 @@ structure FrameAgentialActionRealization
     F.Chooses s (OutcomeAt S w out) q →
     T.ChoosesOutcomeAt T.ground w out
 
-/-- Zero-Axiom Parameterized Agential Action Correspondence over `F : Logos.ActionFrame`: -/
+/-- Zero-Axiom Parameterized Agential Action Correspondence over `F : Logos.ActionFrame`:
+    Purely bridges an already-proved personal ground's cosmological determination of `S`
+    to originating agential action in `F` (with `ReasonsFavor` explicitly unbundled into
+    `ReasonGuidedAgencyBridge` rather than hidden inside the action correspondence). -/
 inductive FrameAgentialActionCorrespondence
     (F : Logos.ActionFrame.{v})
     (S : ConcreteSystem.{u})
@@ -2392,11 +2395,23 @@ inductive FrameAgentialActionCorrespondence
         T.DeterminesOutcomeAt T.ground w out ↔
           (out = SystemOutcomeAt S w ∧ F.Act agent (OutcomeAt S w out))) →
       FrameAgentialActionRealization F S T agent →
-      (∀ (w_alt : S.World),
-        S.Accessible S.actualWorld w_alt →
-        T.ReasonsFavor T.ground S.actualWorld w_alt) →
       T.DeterminesOutcomeAt T.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) →
       FrameAgentialActionCorrespondence F S T
+
+/-- Explicit Guarded Reason-Guidance Bridge (Unbundled from `FrameAgentialActionCorrespondence`):
+    For an already-proved personal agent (`IsPersonalAgent S T`) operating in a mode guided
+    by contrastive justification (`GuidedByJustificationMode S T`), contrastive justification
+    constitutes rational favoring (`T.ReasonsFavor`) of `S.actualWorld` over accessible worlds.
+    Explicitly exposed as a standalone, guarded bridge premise rather than bundled inside
+    `FrameAgentialActionCorrespondence`. (0 axioms). -/
+def ReasonGuidedAgencyBridge
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S) : Prop :=
+  IsPersonalAgent S T →
+  GuidedByJustificationMode S T →
+  ∀ (w_alt : S.World),
+    S.Accessible S.actualWorld w_alt →
+    T.ReasonsFavor T.ground S.actualWorld w_alt
 
 /-- Zero-Axiom Derivation of Counterfactual Choice Entailment over `F : ActionFrame`:
     (0 declared axioms — pure core logic). -/
@@ -2406,7 +2421,7 @@ theorem frame_agential_determination_entails_choice
     (T : CandidateGround S)
     (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
     AgentialDeterminationEntailsChoice S T := by
-  obtain ⟨agent, _hPers, hActIff, hReal, _hFavor, _hDetAct⟩ := hFrameCorr
+  obtain ⟨agent, _hPers, hActIff, hReal, _hDetAct⟩ := hFrameCorr
   intro _hAgent _hNature w_alt hAcc hDiff out hDet
   have hOutEq : out = SystemOutcomeAt S w_alt := (hActIff w_alt out).mp hDet |>.1
   subst hOutEq
@@ -2421,16 +2436,22 @@ theorem frame_agential_determination_entails_choice
   exact hReal.choice_reflection w_alt out_alt out_act (OutcomeAt S w_alt out_act) hDiff hRep hAct hChooses
 
 /-- Zero-Axiom Derivation of `SelectsIntentionally` over `F : ActionFrame`:
-    (0 declared axioms — pure core logic). -/
+    Combines actual-world choice from `FrameAgentialActionCorrespondence` with explicit
+    reason-favoring from `ReasonGuidedAgencyBridge` (guarded by already-proved
+    `IsPersonalAgent` and `GuidedByJustificationMode`). (0 declared axioms — pure core logic). -/
 theorem frame_agential_action_derives_selects_intentionally
     (F : Logos.ActionFrame.{v})
     (S : ConcreteSystem.{u})
     (T : CandidateGround S)
     (hCont : ContingentSystem S)
     (hNature : NatureInvariant S T)
+    (hAgent : IsPersonalAgent S T)
+    (hGuided : GuidedByJustificationMode S T)
+    (hReasons : ReasonGuidedAgencyBridge S T)
     (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
     SelectsIntentionally S T := by
-  obtain ⟨agent, _hPers, hActIff, hReal, hFavor, hDetAct⟩ := hFrameCorr
+  obtain ⟨agent, _hPers, hActIff, hReal, hDetAct⟩ := hFrameCorr
+  have hFavor := hReasons hAgent hGuided
   have hInstAct := hCont.1
   obtain ⟨w_alt, hAcc, _hEss, hDiff⟩ :=
     contingent_system_yields_divergent_accessible_world_under_invariant_nature S T hCont hNature

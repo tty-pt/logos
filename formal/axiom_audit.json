@@ -248,6 +248,10 @@
     "Quot.sound",
     "Logos.Agency.Subject"
   ],
+  "Logos.OntologicalIncompleteness.CoerciveEpistemicImmediacy": [],
+  "CoerciveEpistemicImmediacy": [],
+  "Logos.OntologicalIncompleteness.CoerciveImmediacyLivingRealityProgram": [],
+  "CoerciveImmediacyLivingRealityProgram": [],
   "Logos.OntologicalIncompleteness.CompleteExplanatoryChain": [],
   "CompleteExplanatoryChain": [],
   "Logos.OntologicalIncompleteness.CompleteRationalDetermination": [],
@@ -612,6 +616,8 @@
   "NecessitatingMode": [],
   "Logos.OntologicalIncompleteness.NonBruteGroundDifferentiation": [],
   "NonBruteGroundDifferentiation": [],
+  "Logos.OntologicalIncompleteness.NonCoerciveEpistemicAwareness": [],
+  "NonCoerciveEpistemicAwareness": [],
   "Logos.OntologicalIncompleteness.ObjectiveNormativeOrder": [],
   "ObjectiveNormativeOrder": [],
   "Logos.OntologicalIncompleteness.OldExplainsOutcomeAt": [
@@ -720,6 +726,8 @@
   "RealEvilRequiresPossibleSuffering": [],
   "Logos.OntologicalIncompleteness.RealLivingSystem": [],
   "RealLivingSystem": [],
+  "Logos.OntologicalIncompleteness.ReasonGuidedAgencyBridge": [],
+  "ReasonGuidedAgencyBridge": [],
   "Logos.OntologicalIncompleteness.ReducedEvilWithoutReducedLifeProgram": [],
   "ReducedEvilWithoutReducedLifeProgram": [],
   "Logos.OntologicalIncompleteness.ReducedNaturalHazardWithoutReducedComplexityProgram": [],
@@ -1330,6 +1338,18 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.coercive_epistemic_immediacy_destroys_freedom_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "coercive_epistemic_immediacy_destroys_freedom_and_life": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.coercive_epistemic_immediacy_forbids_unforced_non_response": [],
+  "coercive_epistemic_immediacy_forbids_unforced_non_response": [],
   "Logos.OntologicalIncompleteness.complete_rational_determination_refutes_libertarian_freedom": [
     "propext",
     "Classical.choice",
@@ -1778,6 +1798,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.cremation_c21_divine_hiddenness_epistemic_coercion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c21_divine_hiddenness_epistemic_coercion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cremation_c2_physicalist_mechanism": [
     "propext",
     "Classical.choice",
@@ -1984,6 +2014,16 @@
     "Quot.sound"
   ],
   "direct_cosmological_fork_without_creaturely_freedom": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.divine_hiddenness_epistemic_coercion_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "divine_hiddenness_epistemic_coercion_non_vacuity_witness": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -2544,6 +2584,16 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.free_relational_life_excludes_coercive_immediacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "free_relational_life_excludes_coercive_immediacy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.free_ultimate_ground_cannot_depend_on_parts": [
     "propext",
     "Classical.choice",
@@ -2936,6 +2986,16 @@
   "necessary_ground_cannot_rigidly_necessitate_contingent_system": [],
   "Logos.OntologicalIncompleteness.necessary_impersonal_ground_contradicts_contingency": [],
   "necessary_impersonal_ground_contradicts_contingency": [],
+  "Logos.OntologicalIncompleteness.no_coercive_immediacy_allows_free_living_creation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_coercive_immediacy_allows_free_living_creation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.no_embodied_life_without_natural_hazard_vulnerability": [],
   "no_embodied_life_without_natural_hazard_vulnerability": [],
   "Logos.OntologicalIncompleteness.no_modal_realism_or_multiverse_escape": [
