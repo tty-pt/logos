@@ -62,7 +62,8 @@ def cremations : List (String × String × String × String) := [
   ("C16", "Intra-Systemic Calculation Fallacy (State A → State B Cannot Ground Arena S or Rules)", "cremation_c16_intra_systemic_explanation_fallacy", "⊥ CONTRADICTION"),
   ("C17", "Blind Chance / Stochastic 'Luck' Grounding (Luck = Localized Brute Fact, Not Life)", "cremation_c17_blind_chance_luck", "⊥ CONTRADICTION"),
   ("C18", "Metaphysical Infinitism / Infinite Borrowed-Actuality Regress (Infinity ≠ Grounding, No WF Needed)", "cremation_c18_infinite_borrowed_actuality", "⊥ CONTRADICTION"),
-  ("C19", "Natural-Evil / Magic-Physics Utopia (No Embodied Law-Governed Life Without Natural Hazard)", "cremation_c19_natural_evil_magic_utopia", "⊥ CONTRADICTION")
+  ("C19", "Natural-Evil / Magic-Physics Utopia (No Embodied Law-Governed Life Without Natural Hazard)", "cremation_c19_natural_evil_magic_utopia", "⊥ CONTRADICTION"),
+  ("C20", "Modal Realism / Multiverse / Mathematical Pluriverse (Plenitude = C3 Collapse; Contingent Multiverse Needs External Ground)", "cremation_c20_modal_realism_multiverse_pluriverse", "⊥ CONTRADICTION")
 ]
 
 def printHeader : IO Unit := do
@@ -112,8 +113,9 @@ def printFinalFork : IO Unit := do
   IO.println "     Moral stakes: No Suffering → No Evil → No Choice → No Life (C14); Much Life ↔ Much Evil (C15)."
   IO.println "     Physical substrate: Embodied existence under uniform physical law carries proportional natural hazard vulnerability (C19 — anti-natalism & rare miracles honestly fenced)."
   IO.println "     Anchor: no_programmed_reality_allows_life_without_suffering, no_reduced_evil_without_reduced_life, no_embodied_life_without_natural_hazard_vulnerability, cremation_c12/c14/c15/c19"
-  IO.println s!"  4. {bold "Local calculation (C16), blind luck (C17) & non-WF infinity (C18) LOCKED OUT — + Direct Cosmological Fork:"}"
-  IO.println "     State A → State B presupposes S & its rules (C16); luck is a localized brute fact, not life (C17); infinite borrowers ≠ a lender even without WellFounded (C18)."
+  IO.println s!"  4. {bold "Local calculation (C16), blind luck (C17), non-WF infinity (C18) & Modal Realism / Multiverse (C20) LOCKED OUT — + Direct Cosmological Fork:"}"
+  IO.println "     State A → State B presupposes S & its rules (C16); luck is a localized brute fact (C17); infinite borrowers ≠ a lender without WF (C18)."
+  IO.println "     Modal Realism / Tegmark IV collapses to C3 ModalCollapse; a contingent multiverse still needs an external ground (C20 — contingent physics fenced)."
   IO.println "     Even WITHOUT human libertarian agency, any contingent cosmos forces the Classical God (direct_cosmological_fork_without_creaturely_freedom)."
   IO.println s!"  5. {bold "THE FINAL FORK (the_final_fork_god_or_refusal_of_intelligibility):"} Zero rival ontology remains:"
   IO.println s!"     • {green "Branch A (Accept Ultimate Intelligibility — OnticModalityPrinciple):"} The Necessary Free Personal Source MUST exist (PureClassicalDivineReality, 14 attributes; Trinity revealed per C9)."
@@ -139,7 +141,7 @@ def printHelp : IO Unit := do
   IO.println "Options:"
   IO.println "  --steps         Display only Part I: The 10 Deductive Steps"
   IO.println "  --attributes    Display only Part II: The 15 Divine Characteristics"
-  IO.println "  --cremations    Display only Part III: The 19 Philosophical Cremations"
+  IO.println "  --cremations    Display only Part III: The 20 Philosophical Cremations"
   IO.println "  --fork          Display only Part IV: The Final Fork (God vs. Refusal of Intelligibility)"
   IO.println "  --check         Quiet mode: verify consistency and exit with code 0"
   IO.println "  --help, -h      Display this help manual and exit"

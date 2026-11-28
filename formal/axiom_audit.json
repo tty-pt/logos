@@ -386,10 +386,14 @@
   ],
   "Logos.OntologicalIncompleteness.EmbodiedLifeRequiresUniformLaw": [],
   "EmbodiedLifeRequiresUniformLaw": [],
+  "Logos.OntologicalIncompleteness.EveryAlternativeConcretelyRealized": [],
+  "EveryAlternativeConcretelyRealized": [],
   "Logos.OntologicalIncompleteness.EvilForbiddenForCreature": [],
   "EvilForbiddenForCreature": [],
   "Logos.OntologicalIncompleteness.EvilPermittedForCreature": [],
   "EvilPermittedForCreature": [],
+  "Logos.OntologicalIncompleteness.ExclusiveOutcomeRealization": [],
+  "ExclusiveOutcomeRealization": [],
   "Logos.OntologicalIncompleteness.ExplainsOutcomeAt": [
     "propext",
     "Classical.choice",
@@ -576,6 +580,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.ModalRealismPluriverseEscapeProgram": [],
+  "ModalRealismPluriverseEscapeProgram": [],
   "Logos.OntologicalIncompleteness.NaturalAgentialActionCorrespondence": [
     "propext",
     "Classical.choice",
@@ -966,6 +972,8 @@
   ],
   "Logos.OntologicalIncompleteness.UnjustifiedContrastiveAlternativeAt": [],
   "UnjustifiedContrastiveAlternativeAt": [],
+  "Logos.OntologicalIncompleteness.UnrestrictedModalPlenitude": [],
+  "UnrestrictedModalPlenitude": [],
   "Logos.OntologicalIncompleteness.VoidSelfActualization": [],
   "VoidSelfActualization": [],
   "Logos.OntologicalIncompleteness.abandoning_explanation_forfeits_argumentation": [
@@ -1760,6 +1768,16 @@
   "cremation_c19_natural_evil_magic_utopia": [],
   "Logos.OntologicalIncompleteness.cremation_c1_normative_nihilism": [],
   "cremation_c1_normative_nihilism": [],
+  "Logos.OntologicalIncompleteness.cremation_c20_modal_realism_multiverse_pluriverse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "cremation_c20_modal_realism_multiverse_pluriverse": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.cremation_c2_physicalist_mechanism": [
     "propext",
     "Classical.choice",
@@ -2836,6 +2854,26 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.multiverse_dilemma_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "multiverse_dilemma_non_vacuity_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.multiverse_pluriverse_dilemma_fork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "multiverse_pluriverse_dilemma_fork": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.natural_agential_action_derives_actual_choice": [
     "propext",
     "Classical.choice",
@@ -2900,6 +2938,16 @@
   "necessary_impersonal_ground_contradicts_contingency": [],
   "Logos.OntologicalIncompleteness.no_embodied_life_without_natural_hazard_vulnerability": [],
   "no_embodied_life_without_natural_hazard_vulnerability": [],
+  "Logos.OntologicalIncompleteness.no_modal_realism_or_multiverse_escape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_modal_realism_or_multiverse_escape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.no_programmed_reality_allows_life_without_suffering": [
     "propext",
     "Classical.choice",
@@ -3178,6 +3226,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.plenitude_of_contraries_excludes_contrastive_selection": [],
+  "plenitude_of_contraries_excludes_contrastive_selection": [],
   "Logos.OntologicalIncompleteness.pre_correction_psr_vacuously_provable_by_synthetic_candidate": [
     "propext",
     "Classical.choice",
@@ -3384,6 +3434,16 @@
   ],
   "Logos.OntologicalIncompleteness.rule_and_arena_ground_must_be_external": [],
   "rule_and_arena_ground_must_be_external": [],
+  "Logos.OntologicalIncompleteness.selective_multiverse_requires_external_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "selective_multiverse_requires_external_ground": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.simplicity_entails_foundational_unicity": [
     "propext",
     "Classical.choice",
@@ -3980,6 +4040,16 @@
   ],
   "Logos.OntologicalIncompleteness.unjustified_alternative_fails_contrastive_at": [],
   "unjustified_alternative_fails_contrastive_at": [],
+  "Logos.OntologicalIncompleteness.unrestricted_modal_realism_collapses_to_rigid_necessitarianism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unrestricted_modal_realism_collapses_to_rigid_necessitarianism": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.well_founded_irrefl": [],
   "well_founded_irrefl": [],
   "Logos.OntologicalIncompleteness.well_founded_priority_forces_partless_ground": [

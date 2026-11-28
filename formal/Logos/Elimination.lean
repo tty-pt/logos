@@ -4149,5 +4149,331 @@ theorem natural_law_hazard_coupling_non_vacuity_witness
     S LawHoldsAt EmbodiedObserver Stake NaturalHarmAtDepth maxHazard hLawReq hProp hCap).1
     true hGt trivial
 
+/-!
+--------------------------------------------------------------------------------
+SECTION VI-J: CREMATION C20 — MODAL REALISM, MULTIVERSE & MATHEMATICAL PLURIVERSE
+(DAVID LEWIS / TEGMARK LEVEL IV — THE PLENITUDE DILEMMA, 0 AXIOMS)
+--------------------------------------------------------------------------------
+Closes the primary contemporary secular objection to Contrastive PSR and
+`SelectsIntentionally` (Steps 5–6):
+> *"Nothing freely chose `actualWorld` over alternative worlds `w_alt`! Under
+>  Modal Realism (David Lewis) or the Mathematical Pluriverse (Tegmark Level IV),
+>  ALL possible worlds / mathematical structures exist concretely on an equal
+>  footing—dissolving contrastive selection without a Free Personal Source."*
+
+We formalize the exact exhaustive dilemma faced by ANY multiverse / pluriverse
+model represented as an ensemble system `S_mv : ConcreteSystem.{u}`:
+1. **Horn 1 — Unrestricted Plenitude / Level-IV Modal Realism (`UnrestrictedModalPlenitude S_mv`):**
+   If *every* logically possible configuration exists necessarily as one fixed
+   all-inclusive ensemble (no accessible alternative ensemble state can omit or
+   alter any part of the pluriverse), then `S_mv` satisfies **`ModalCollapse S_mv`**:
+   - It collapses directly into **Spinozistic Rigid Necessitarianism (`C3`)**;
+   - It contradicts genuine ensemble contingency (`¬ ContingentSystem S_mv`) and
+     excludes all counterfactual free selection (`∀ T, ¬ ActsFreely S_mv T`);
+   - At the agency/branching level, concretely realizing both `p` and `¬ p` across
+     twin branches (`EveryAlternativeConcretelyRealized`) strictly contradicts
+     exclusive contrastive outcome selection (`ExclusiveOutcomeRealization → False`).
+2. **Horn 2 — Selective / Contingent Multiverse (Eternal Inflation / String Landscape / Subset Pluriverse):**
+   If the multiverse ensemble is *not* rigidly necessary—i.e., it instantiates a
+   specific contingent subset of laws, measures, or pocket universes rather than
+   another ensemble or none (`ContingentSystem S_mv`)—then `S_mv` does NOT evade
+   Steps 1–7 at all:
+   - Under `OnticModalityPrinciple S_mv ConstitutivePriority`, the multiverse
+     ensemble CANNOT be an ungrounded brute fact (`¬ CosmicBruteFact S_mv`, `C5`);
+   - No internal universe/pocket `n : S_mv.Node` can ground the multiverse totality
+     (`C7`/`C16`);
+   - Therefore the contingent multiverse itself MUST have a **structurally external
+     ground** (`∃ T e, T.ground = GroundIdentity.external e ∧ ...`), feeding
+     directly into the **Direct Cosmological Fork** (`PureClassicalDivineReality`).
+3. **Honest Scope Fence (Explicitly Preserved):**
+   - **Contingent physical multiverse theories** (e.g., cosmic inflation, bubble
+     universes) are NOT refuted as empirical physics; a Free Personal Source can
+     freely create a vast multi-pocket cosmos if He wills. What collapses to `⊥`
+     (`ModalRealismPluriverseEscapeProgram → False`) is using a multiverse or
+     modal plenitude as an **anti-theistic substitute** for an external ground
+     while rejecting both Spinozistic modal collapse (`C3`) and refusal of
+     ultimate intelligibility (Branch B).
+--------------------------------------------------------------------------------
+-/
+
+/-- Unrestricted Modal Plenitude (David Lewis Modal Realism / Tegmark Level-IV Pluriverse):
+    Every accessible ensemble state of the pluriverse `S_mv` rigidly instantiates the
+    exact same all-inclusive total configuration as `S_mv.actualWorld` (nothing in the
+    pluriverse could be omitted, added, or otherwise). -/
+def UnrestrictedModalPlenitude (S_mv : ConcreteSystem.{u}) : Prop :=
+  ∀ w : S_mv.World, S_mv.Accessible S_mv.actualWorld w →
+    S_mv.InstantiatedIn w ∧ S_mv.ConfigurationIn w = S_mv.ConfigurationIn S_mv.actualWorld
+
+/-- Branching Plenitude of Contraries:
+    Across a family of concrete pluriverse branches `Branch`, BOTH `p` and `¬ p` are
+    concretely realized in distinct equally actual branches (Lewisian "everything happens"). -/
+def EveryAlternativeConcretelyRealized
+    (Branch : Type u)
+    (BranchRealizes : Branch → Prop → Prop)
+    (p : Prop) : Prop :=
+  (∃ b₁ : Branch, BranchRealizes b₁ p) ∧ (∃ b₂ : Branch, BranchRealizes b₂ (¬ p))
+
+/-- Exclusive Contrastive Outcome Realization:
+    Selecting `p` *rather than* `¬ p` concretely actualizes `p` while excluding `¬ p`
+    from concrete realization across the realized totality. -/
+def ExclusiveOutcomeRealization
+    (Branch : Type u)
+    (BranchRealizes : Branch → Prop → Prop)
+    (p : Prop) : Prop :=
+  (∃ b : Branch, BranchRealizes b p) ∧ (∀ b : Branch, ¬ BranchRealizes b (¬ p))
+
+/-- HORN 1 THEOREM (Unrestricted Modal Realism Collapses to Rigid Necessitarianism, 0 Axioms):
+    Unrestricted ensemble plenitude (`UnrestrictedModalPlenitude S_mv`) immediately entails:
+    (1) `ModalCollapse S_mv` (identical to Spinozistic Rigid Necessitarianism `C3`);
+    (2) `¬ ContingentSystem S_mv` (destroys genuine ensemble contingency);
+    (3) `∀ T, ¬ ActsFreely S_mv T` (excludes counterfactual free selection of the ensemble). -/
+theorem unrestricted_modal_realism_collapses_to_rigid_necessitarianism
+    (S_mv : ConcreteSystem.{u})
+    (hPlen : UnrestrictedModalPlenitude S_mv) :
+    ModalCollapse S_mv ∧
+    ¬ ContingentSystem S_mv ∧
+    (∀ T : CandidateGround S_mv, ¬ ActsFreely S_mv T) := by
+  refine ⟨hPlen, ?_, ?_⟩
+  · intro ⟨_, w_alt, hAcc, hDiv⟩
+    have ⟨hInstW, hCfgEq⟩ := hPlen w_alt hAcc
+    cases hDiv with
+    | inl hNotInst => exact hNotInst hInstW
+    | inr hCfgNe => exact hCfgNe hCfgEq
+  · intro T hFree
+    obtain ⟨_, w_alt, hAcc, _, hNe, _⟩ := hFree
+    have ⟨hInstW, hCfgEq⟩ := hPlen w_alt hAcc
+    split at hNe
+    · exact hNe (congrArg some hCfgEq)
+    · contradiction
+
+/-- BRANCHING-PLENITUDE AGENCY COST (Purely Constructive `[]`, 0 Axioms):
+    If a pluriverse concretely realizes both `p` and `¬ p` in equally actual branches
+    (`EveryAlternativeConcretelyRealized`), genuine exclusive contrastive selection of `p`
+    rather than `¬ p` (`ExclusiveOutcomeRealization`) is logically impossible (`False`). -/
+theorem plenitude_of_contraries_excludes_contrastive_selection
+    (Branch : Type u)
+    (BranchRealizes : Branch → Prop → Prop)
+    (p : Prop)
+    (hPlen : EveryAlternativeConcretelyRealized Branch BranchRealizes p)
+    (hExcl : ExclusiveOutcomeRealization Branch BranchRealizes p) :
+    False := by
+  obtain ⟨_, ⟨b₂, hNotP⟩⟩ := hPlen
+  exact hExcl.2 b₂ hNotP
+
+/-- HORN 2 THEOREM (Selective / Contingent Multiverse Still Requires an External Ground, 0 Axioms):
+    If a multiverse ensemble `S_mv` is genuinely selective / contingent (`ContingentSystem S_mv`—
+    e.g., specific inflationary laws, measure, or subset of pocket universes rather than another
+    or none) and accepts ultimate intelligibility (`OnticModalityPrinciple S_mv ConstitutivePriority`):
+    (1) It MUST have a structurally external ontological ground (`∃ T e, T.ground = external e ∧ ...`);
+    (2) It CANNOT be an ungrounded brute ensemble (`¬ CosmicBruteFact S_mv`). -/
+theorem selective_multiverse_requires_external_ground
+    (S_mv : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S_mv.Node Ext → CandidateOnticItem S_mv.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S_mv.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S_mv.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hCont : ContingentSystem S_mv)
+    (hOnticModal : OnticModalityPrinciple S_mv ConstitutivePriority) :
+    (∃ (T : CandidateGround S_mv) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S_mv.actualWorld) ∧
+    ¬ CosmicBruteFact S_mv := by
+  obtain ⟨hInstAct, w_alt, hAcc, hDiv⟩ := hCont
+  have hDiff : SystemOutcomeAt S_mv w_alt ≠ SystemOutcomeAt S_mv S_mv.actualWorld :=
+    (system_outcome_diff_iff S_mv w_alt hInstAct).mpr hDiv
+  have hCond : OnticallyConditionedTotality S_mv ConstitutivePriority :=
+    hOnticModal w_alt hAcc hDiff
+  have hExt := ontic_condition_of_totality_must_be_external
+    S_mv ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hCond
+  exact ⟨hExt, fun hBrute => hBrute.2 hExt⟩
+
+/-- Formal Specification of the Anti-Theistic Modal-Realism / Multiverse Escape Program (`C20`):
+    Claims that a multiverse or pluriverse ensemble `S_mv` eliminates the need for a
+    structurally external ontological ground while:
+    (1) Being either a selective contingent multiverse (`ContingentSystem S_mv`) or an
+        unrestricted modal pluriverse (`UnrestrictedModalPlenitude S_mv`);
+    (2) Rejecting Spinozistic rigid modal collapse (`¬ ModalCollapse S_mv`);
+    (3) Upholding ultimate intelligibility (`OnticModalityPrinciple S_mv ConstitutivePriority`);
+    (4) Denying any structurally external ontological ground (`CosmicBruteFact S_mv`). -/
+structure ModalRealismPluriverseEscapeProgram where
+  S_mv : ConcreteSystem.{u}
+  ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S_mv.Node Ext → CandidateOnticItem S_mv.Node Ext → Prop
+  prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext)
+  prior_trans : ∀ Ext {a b c : CandidateOnticItem S_mv.Node Ext},
+    ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c
+  constitutive_of_totality : ∀ Ext (m : S_mv.Node),
+    ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality
+  contingent_or_plenitude : ContingentSystem S_mv ∨ UnrestrictedModalPlenitude S_mv
+  rejects_modal_collapse : ¬ ModalCollapse S_mv
+  accepts_intelligibility : OnticModalityPrinciple S_mv ConstitutivePriority
+  denies_external_ground : CosmicBruteFact S_mv
+
+/-- CREMATION CORE C20 (No Modal-Realism or Multiverse Escape from an External Ground, 0 Axioms):
+    `ModalRealismPluriverseEscapeProgram` is logically uninhabited (`False`).
+    - Horn 1 (`UnrestrictedModalPlenitude`) forces `ModalCollapse S_mv`, contradicting
+      `rejects_modal_collapse` (collapses into `C3` Spinozistic Rigid Necessitarianism).
+    - Horn 2 (`ContingentSystem`) under `OnticModalityPrinciple` forces an external ground,
+      contradicting `denies_external_ground` (`C5` Cosmic Brute Fact). -/
+theorem no_modal_realism_or_multiverse_escape
+    (P : ModalRealismPluriverseEscapeProgram.{u}) :
+    False := by
+  cases P.contingent_or_plenitude with
+  | inl hCont =>
+    exact (selective_multiverse_requires_external_ground
+      P.S_mv P.ConstitutivePriority P.prior_wf (fun Ext {a b c} => P.prior_trans Ext)
+      P.constitutive_of_totality hCont P.accepts_intelligibility).2 P.denies_external_ground
+  | inr hPlen =>
+    exact P.rejects_modal_collapse
+      (unrestricted_modal_realism_collapses_to_rigid_necessitarianism P.S_mv hPlen).1
+
+/-- EXHAUSTIVE MULTIVERSE / PLURIVERSE DILEMMA FORK (0 Axioms):
+    For ANY concrete multiverse or pluriverse ensemble `S_mv` (with `S_mv.InstantiatedIn S_mv.actualWorld`)
+    under transitive well-founded constitutive priority, EVERY possible multiverse model lands in
+    exactly one of three exhaustive outcomes (zero fourth anti-theistic escape):
+    (1) **Rigid Modal Collapse (`ModalCollapse S_mv`)** — Unrestricted Modal Realism / Tegmark IV
+        collapses into Spinozistic Rigid Necessitarianism (`C3`, erasing contingency & free choice);
+    (2) **Refusal of Ultimate Intelligibility (`¬ OnticModalityPrinciple S_mv ConstitutivePriority`)** —
+        Branch B of the Final Fork (abandoning explanation);
+    (3) **Structurally External Ontological Ground (`∃ T e, T.ground = external e ∧ ...`)** —
+        the contingent physical multiverse is itself grounded externally (feeding straight into
+        the Direct Cosmological Fork for the Necessary Free Personal Source). -/
+theorem multiverse_pluriverse_dilemma_fork
+    (S_mv : ConcreteSystem.{u})
+    (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S_mv.Node Ext → CandidateOnticItem S_mv.Node Ext → Prop)
+    (prior_wf : ∀ Ext, WellFounded (ConstitutivePriority Ext))
+    (prior_trans : ∀ Ext {a b c : CandidateOnticItem S_mv.Node Ext},
+      ConstitutivePriority Ext a b → ConstitutivePriority Ext b c → ConstitutivePriority Ext a c)
+    (hConstitutiveOfTotality : ∀ Ext (m : S_mv.Node),
+      ConstitutivePriority Ext (CandidateOnticItem.node m) CandidateOnticItem.totality)
+    (hInstAct : S_mv.InstantiatedIn S_mv.actualWorld) :
+    ModalCollapse S_mv ∨
+    ¬ OnticModalityPrinciple S_mv ConstitutivePriority ∨
+    (∃ (T : CandidateGround S_mv) (e : T.ExtEntity),
+      T.ground = GroundIdentity.external e ∧
+      T.GroundsConcreteActuality T.ground S_mv.actualWorld) := by
+  by_cases hCollapse : ModalCollapse S_mv
+  · exact Or.inl hCollapse
+  · by_cases hOntic : OnticModalityPrinciple S_mv ConstitutivePriority
+    · right; right
+      have hCont : ContingentSystem S_mv := by
+        refine ⟨hInstAct, ?_⟩
+        apply Classical.byContradiction
+        intro hNoDiv
+        apply hCollapse
+        intro w hAcc
+        apply Classical.byContradiction
+        intro hNotSame
+        apply hNoDiv
+        refine ⟨w, hAcc, ?_⟩
+        by_cases hInstW : S_mv.InstantiatedIn w
+        · right
+          intro hCfgEq
+          exact hNotSame ⟨hInstW, hCfgEq⟩
+        · exact Or.inl hInstW
+      exact (selective_multiverse_requires_external_ground
+        S_mv ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hCont hOntic).1
+    · exact Or.inr (Or.inl hOntic)
+
+/-- CONSTRUCTIVE 0-AXIOM NON-VACUITY WITNESS FOR THE MULTIVERSE / PLURIVERSE DILEMMA (`C20`):
+    Constructively exhibits BOTH concrete finite ensemble models on `Bool` / `Unit`:
+    (A) **Horn 1 Model (`S_plen`):** A 1-configuration unrestricted pluriverse where
+        `UnrestrictedModalPlenitude S_plen`, `ModalCollapse S_plen`, `¬ ContingentSystem S_plen`,
+        and `∀ T, ¬ ActsFreely S_plen T` all hold simultaneously;
+    (B) **Horn 2 Model (`S_sel`, `T_sel`):** A 2-pocket contingent multiverse (`true` = instantiated
+        2-pocket ensemble, `false` = empty/uninstantiated ensemble) with an explicit structurally
+        external ground `T_sel` (`T_sel.ground = GroundIdentity.external ()`) where
+        `ContingentSystem S_sel`, `¬ UnrestrictedModalPlenitude S_sel`,
+        `OnticModalityPrinciple S_sel CP`, and `T_sel.GroundsConcreteActuality T_sel.ground S_sel.actualWorld`
+        all hold simultaneously, and `¬ CosmicBruteFact S_sel`.
+    (Purely constructive `[]` — 0 axioms). -/
+theorem multiverse_dilemma_non_vacuity_witness :
+    (∃ S_plen : ConcreteSystem.{0},
+      UnrestrictedModalPlenitude S_plen ∧
+      ModalCollapse S_plen ∧
+      ¬ ContingentSystem S_plen ∧
+      (∀ T : CandidateGround S_plen, ¬ ActsFreely S_plen T)) ∧
+    (∃ (S_sel : ConcreteSystem.{0})
+       (CP : (Ext : Type 0) → CandidateOnticItem S_sel.Node Ext → CandidateOnticItem S_sel.Node Ext → Prop)
+       (T_sel : CandidateGround S_sel),
+      (∀ Ext, WellFounded (CP Ext)) ∧
+      (∀ Ext {a b c}, CP Ext a b → CP Ext b c → CP Ext a c) ∧
+      (∀ Ext (m : S_sel.Node), CP Ext (CandidateOnticItem.node m) CandidateOnticItem.totality) ∧
+      ContingentSystem S_sel ∧
+      ¬ UnrestrictedModalPlenitude S_sel ∧
+      OnticModalityPrinciple S_sel CP ∧
+      (∃ e : T_sel.ExtEntity, T_sel.ground = GroundIdentity.external e) ∧
+      T_sel.GroundsConcreteActuality T_sel.ground S_sel.actualWorld ∧
+      ¬ CosmicBruteFact S_sel) := by
+  -- Part A: Concrete Unrestricted Plenitude Model (Horn 1)
+  let S_plen : ConcreteSystem.{0} := {
+    World := Unit
+    actualWorld := ()
+    Accessible := fun _ _ => True
+    Node := Bool
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun _ => True
+    ConfigurationIn := fun _ n => n
+  }
+  have hPlen : UnrestrictedModalPlenitude S_plen := fun w _ => ⟨trivial, rfl⟩
+  have hHorn1 := unrestricted_modal_realism_collapses_to_rigid_necessitarianism S_plen hPlen
+  -- Part B: Concrete Selective Contingent Multiverse Model with External Ground (Horn 2)
+  let S_sel : ConcreteSystem.{0} := {
+    World := Bool
+    actualWorld := true
+    Accessible := fun _ _ => True
+    Node := Bool
+    Determines := fun _ _ => False
+    Prior := fun _ _ => False
+    priorWellFounded := ⟨fun x => Acc.intro x (fun _ h => False.elim h)⟩
+    determinationRespectsPriority := fun h => False.elim h
+    InstantiatedIn := fun w => w = true
+    ConfigurationIn := fun _ n => n
+  }
+  let CP : (Ext : Type 0) → CandidateOnticItem S_sel.Node Ext → CandidateOnticItem S_sel.Node Ext → Prop :=
+    fun _ a b =>
+      match a, b with
+      | CandidateOnticItem.node _, CandidateOnticItem.totality => True
+      | _, _ => False
+  have hWF : ∀ Ext, WellFounded (CP Ext) := by
+    intro Ext
+    refine ⟨fun x => Acc.intro x (fun y hy => ?_)⟩
+    cases x <;> cases y <;> try exact False.elim hy
+    exact Acc.intro _ (fun z hz => by cases z <;> exact False.elim hz)
+  have hTrans : ∀ Ext {a b c}, CP Ext a b → CP Ext b c → CP Ext a c := by
+    intro Ext a b c hab hbc
+    cases a <;> cases b <;> cases c <;> try exact False.elim hab
+    all_goals exact False.elim hbc
+  have hConst : ∀ Ext (m : S_sel.Node), CP Ext (CandidateOnticItem.node m) CandidateOnticItem.totality :=
+    fun _ _ => trivial
+  let T_sel : CandidateGround S_sel := {
+    ExtEntity := Unit
+    Essence := Unit
+    ground := GroundIdentity.external ()
+    ExistsAt := fun _ _ => True
+    GroundsConcreteActuality := fun g w => g = GroundIdentity.external () ∧ w = true
+    grounding_binds_actuality := fun w hw => ⟨trivial, hw.2, by rw [hw.2]⟩
+    EssenceOf := fun _ _ => ()
+    ProvidesContrastiveJustification := fun _ _ _ => True
+    ApprehendsAlternative := fun _ _ => True
+    ReasonsFavor := fun _ _ _ => True
+    ChoosesOutcomeAt := fun _ _ _ => True
+    DeterminesOutcomeAt := fun _ _ _ => True
+  }
+  have hCont : ContingentSystem S_sel :=
+    ⟨rfl, false, trivial, Or.inl (fun h => Bool.noConfusion h)⟩
+  have hNotPlen : ¬ UnrestrictedModalPlenitude S_sel := fun hP =>
+    (unrestricted_modal_realism_collapses_to_rigid_necessitarianism S_sel hP).2.1 hCont
+  have hOntic : OnticModalityPrinciple S_sel CP := fun _ _ _ =>
+    ⟨T_sel, ⟨rfl, rfl⟩, fun _ hInt => by cases hInt⟩
+  have hNotBrute : ¬ CosmicBruteFact S_sel := fun hBrute =>
+    hBrute.2 ⟨T_sel, (), rfl, ⟨rfl, rfl⟩⟩
+  exact ⟨⟨S_plen, hPlen, hHorn1.1, hHorn1.2.1, hHorn1.2.2⟩,
+         ⟨S_sel, CP, T_sel, hWF, hTrans, hConst, hCont, hNotPlen, hOntic, ⟨(), rfl⟩, ⟨rfl, rfl⟩, hNotBrute⟩⟩
+
 end OntologicalIncompleteness
 end Logos

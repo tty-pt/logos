@@ -6,7 +6,7 @@ Verifies:
 2. Strict axiom census: exactly 6 declared axioms across formal/Logos/*.lean.
 3. Integrity of the 10 deductive steps in Part I.
 4. Integrity of all 15 derived divine characteristics in Part II.
-5. Integrity of all 19 philosophical cremations (C1–C19) with valid terminators.
+5. Integrity of all 20 philosophical cremations (C1–C20) with valid terminators.
 6. Zero-axiom pure frame master deduction & concrete non-vacuity witness audit.
 7. Clean compilation of root OntologicalIncompletenessTheorem.lean.
 """
@@ -65,7 +65,8 @@ EXPECTED_CREMATIONS = [
     ("cremation_c16_intra_systemic_explanation_fallacy", "⊥ CONTRADICTION"),
     ("cremation_c17_blind_chance_luck", "⊥ CONTRADICTION"),
     ("cremation_c18_infinite_borrowed_actuality", "⊥ CONTRADICTION"),
-    ("cremation_c19_natural_evil_magic_utopia", "⊥ CONTRADICTION")
+    ("cremation_c19_natural_evil_magic_utopia", "⊥ CONTRADICTION"),
+    ("cremation_c20_modal_realism_multiverse_pluriverse", "⊥ CONTRADICTION")
 ]
 
 EXPECTED_DIVINE_FIELDS = [
@@ -108,13 +109,13 @@ def test_deductive_steps(footprints: dict[str, list[str]]) -> None:
     print(f"      ✔ PASS: All 10 deductive steps verified in kernel footprints.")
 
 def test_cremations(footprints: dict[str, list[str]]) -> None:
-    print("[4/7] Testing 19 Philosophical Cremations...")
+    print("[4/7] Testing 20 Philosophical Cremations...")
     for thm, expected_term in EXPECTED_CREMATIONS:
         assert thm in footprints, f"Cremation theorem '{thm}' missing from kernel audit!"
         assert any(t in expected_term for t in ["CONTRADICTION", "REFUTED", "COLLAPSE", "COUNTERMODEL", "REVEALED"]), (
             f"Invalid terminator '{expected_term}' on {thm}"
         )
-    print(f"      ✔ PASS: All 19 cremations resolve with derived terminators.")
+    print(f"      ✔ PASS: All 20 cremations resolve with derived terminators.")
 
 def test_divine_characteristics() -> None:
     print(f"[5/7] Testing {EXPECTED_CHARACTERISTICS} Divine Characteristics in DivineReality...")
@@ -184,6 +185,13 @@ def test_zero_axiom_master_and_non_vacuity(footprints: dict[str, list[str]]) -> 
         "no_reduced_natural_hazard_without_reduced_complexity",
         "natural_law_hazard_coupling_non_vacuity_witness",
         "cremation_c19_natural_evil_magic_utopia",
+        "unrestricted_modal_realism_collapses_to_rigid_necessitarianism",
+        "plenitude_of_contraries_excludes_contrastive_selection",
+        "selective_multiverse_requires_external_ground",
+        "no_modal_realism_or_multiverse_escape",
+        "multiverse_pluriverse_dilemma_fork",
+        "multiverse_dilemma_non_vacuity_witness",
+        "cremation_c20_modal_realism_multiverse_pluriverse",
         "pure_frame_contingent_system_derives_free_personal_source",
         "direct_cosmological_fork_without_creaturely_freedom",
         "direct_cosmological_fork_non_vacuity_witness",
@@ -196,7 +204,7 @@ def test_zero_axiom_master_and_non_vacuity(footprints: dict[str, list[str]]) -> 
         assert target in footprints, f"Target '{target}' missing from kernel audit!"
         extra = set(footprints[target]) - core_meta
         assert not extra, f"Expected 0 declared axioms on '{target}', found: {extra}"
-    print("      ✔ PASS: Pure frame master deduction, Direct & Final Forks, C12–C19 lock-outs, and witnesses carry 0 declared axioms.")
+    print("      ✔ PASS: Pure frame master deduction, Direct & Final Forks, C12–C20 lock-outs, and witnesses carry 0 declared axioms.")
 
 def test_master_metatheorem() -> None:
     print("[7/7] Testing compilation of OntologicalIncompletenessTheorem.lean...")

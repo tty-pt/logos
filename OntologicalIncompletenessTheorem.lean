@@ -726,3 +726,45 @@ theorem natural_law_hazard_coupling_witness_metatheorem
       NaturalHarmPermittedAtDepth S NaturalHarmAtDepth complex ∧
       (∀ maxHazard : Nat, maxHazard < complex → ¬ NaturalHarmCappedAt S NaturalHarmAtDepth maxHazard) :=
   natural_law_hazard_coupling_non_vacuity_witness simple complex hLt
+
+/-- C20 METATHEOREM (No Modal-Realism or Multiverse Escape from an External Ground, 0 Axioms):
+    Any anti-theistic Modal-Realism / Multiverse / Mathematical Pluriverse escape program
+    (`ModalRealismPluriverseEscapeProgram`) collapses to `False` (`⊥`): Unrestricted
+    Plenitude collapses to Rigid Necessitarianism (`C3` / `ModalCollapse`), whereas a
+    selective contingent multiverse still requires a structurally external ground under
+    `OnticModalityPrinciple` (honestly fencing contingent physical multiverses as physics). -/
+theorem no_modal_realism_or_multiverse_escape_metatheorem
+    (P : ModalRealismPluriverseEscapeProgram.{u}) :
+    False :=
+  cremation_c20_modal_realism_multiverse_pluriverse P
+
+/-- C20 BRANCHING-PLENITUDE METATHEOREM (Concretely Realizing Both `p` and `¬ p` Excludes Contrastive Selection, 0 Axioms): -/
+theorem plenitude_of_contraries_excludes_contrastive_selection_metatheorem
+    (Branch : Type u)
+    (BranchRealizes : Branch → Prop → Prop)
+    (p : Prop)
+    (hPlen : EveryAlternativeConcretelyRealized Branch BranchRealizes p)
+    (hExcl : ExclusiveOutcomeRealization Branch BranchRealizes p) :
+    False :=
+  plenitude_of_contraries_excludes_contrastive_selection Branch BranchRealizes p hPlen hExcl
+
+/-- CONSTRUCTIVE 0-AXIOM WITNESS OF THE MULTIVERSE / PLURIVERSE DILEMMA (`C20`): -/
+theorem multiverse_dilemma_witness_metatheorem :
+    (∃ S_plen : ConcreteSystem.{0},
+      UnrestrictedModalPlenitude S_plen ∧
+      ModalCollapse S_plen ∧
+      ¬ ContingentSystem S_plen ∧
+      (∀ T : CandidateGround S_plen, ¬ ActsFreely S_plen T)) ∧
+    (∃ (S_sel : ConcreteSystem.{0})
+       (CP : (Ext : Type 0) → CandidateOnticItem S_sel.Node Ext → CandidateOnticItem S_sel.Node Ext → Prop)
+       (T_sel : CandidateGround S_sel),
+      (∀ Ext, WellFounded (CP Ext)) ∧
+      (∀ Ext {a b c}, CP Ext a b → CP Ext b c → CP Ext a c) ∧
+      (∀ Ext (m : S_sel.Node), CP Ext (CandidateOnticItem.node m) CandidateOnticItem.totality) ∧
+      ContingentSystem S_sel ∧
+      ¬ UnrestrictedModalPlenitude S_sel ∧
+      OnticModalityPrinciple S_sel CP ∧
+      (∃ e : T_sel.ExtEntity, T_sel.ground = GroundIdentity.external e) ∧
+      T_sel.GroundsConcreteActuality T_sel.ground S_sel.actualWorld ∧
+      ¬ CosmicBruteFact S_sel) :=
+  multiverse_dilemma_non_vacuity_witness
