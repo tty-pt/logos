@@ -32,30 +32,46 @@ def Person (s : Logos.Agency.Subject) : Prop :=
   ∃ (p q : Prop), Logos.Choice.Chooses s p q
 end Person
 
-/-- Axiom-Free Parameterized Action Frame:
-    Allows pure natural-reason agency deductions and concrete non-vacuity models to be
-    stated and verified with ZERO global axioms (`[propext, Classical.choice, Quot.sound]`),
+/-- Axiom-Free Parameterized Intensional Action Frame:
+    Separates intensional content (`Content : Type v`) from bare extensional `Prop` so that
+    `propext` cannot collapse counterfactual alternatives to `False` or force `Means s True ∧ Means s False`.
+    Allows pure natural-reason agency deductions and non-degenerate concrete witnesses
+    (`NonDegenerateFrame`) to be verified with ZERO global axioms (`[propext, Classical.choice, Quot.sound]`),
     while `canonicalActionFrame` bridges seamlessly to the declared `Logos.Agency` vocabulary. -/
 structure ActionFrame : Type (v + 1) where
   Subject : Type v
   State : Type v
-  Means : Subject → Prop → Prop
-  Initiates : Subject → State → State → Prop → Prop
+  Content : Type v
+  Incompatible : Content → Content → Prop
+  Impossible : Content → Prop
+  Means : Subject → Content → Prop
+  Initiates : Subject → State → State → Content → Prop
 
 namespace ActionFrame
-def Act (F : ActionFrame.{v}) (s : F.Subject) (p : Prop) : Prop :=
-  F.Means s p ∧ ∃ w w' : F.State, F.Initiates s w w' p
+def Act (F : ActionFrame.{v}) (s : F.Subject) (c : F.Content) : Prop :=
+  F.Means s c ∧ ∃ w w' : F.State, F.Initiates s w w' c
 
-def Chooses (F : ActionFrame.{v}) (s : F.Subject) (p q : Prop) : Prop :=
-  F.Means s p ∧ F.Means s q ∧ Logos.Alternatives.Incompatible p q
+def Chooses (F : ActionFrame.{v}) (s : F.Subject) (c₁ c₂ : F.Content) : Prop :=
+  F.Means s c₁ ∧ F.Means s c₂ ∧ F.Incompatible c₁ c₂
 
 def Person (F : ActionFrame.{v}) (s : F.Subject) : Prop :=
-  ∃ (p q : Prop), F.Chooses s p q
+  ∃ (c₁ c₂ : F.Content), F.Chooses s c₁ c₂
+
+/-- Non-Degeneracy of an Action Frame:
+    Rules out trivializing frames where `Means := fun _ _ => True` (in which an agent
+    vacuously "means" impossible contents). An impossible content exists and no subject
+    can ever mean an impossible content. -/
+def NonDegenerateFrame (F : ActionFrame.{v}) : Prop :=
+  (∃ c : F.Content, F.Impossible c) ∧
+  (∀ (s : F.Subject) (c : F.Content), F.Impossible c → ¬ F.Means s c)
 end ActionFrame
 
 noncomputable def canonicalActionFrame : ActionFrame.{0} where
   Subject := Logos.Agency.Subject
   State := Logos.Agency.State
+  Content := Prop
+  Incompatible := Logos.Alternatives.Incompatible
+  Impossible := fun p => ¬ p
   Means := Logos.Agency.Means
   Initiates := Logos.Agency.Initiates
 

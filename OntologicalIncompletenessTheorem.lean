@@ -320,6 +320,10 @@ theorem pure_frame_ontological_incompleteness_master_metatheorem
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
       IsOnticGround T ∧
@@ -329,22 +333,26 @@ theorem pure_frame_ontological_incompleteness_master_metatheorem
       DivineSimplicity S T ∧
       FoundationalGroundUnicity S T ∧
       (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-      (CompositeAgencyTrilemma S T ConstitutivePriority →
-        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-        IsMereologicallySimple ConstitutivePriority e ∧
-        IsUngroundedInPriority ConstitutivePriority e) ∧
+      ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+      ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
       (RealLivingSystem S →
         ∃ n_life : S.Node,
           RealCreaturelyFreedom S n_life ∧
           EvilPermittedForCreature S AlignedWithOrder n_life) ∧
       ¬ ModalCollapse S ∧
       ¬ DeisticWithdrawal S ConstitutivePriority := by
-  obtain ⟨T, e, hOntic, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hNoParts, hUndeMalum⟩ :=
+  obtain ⟨T, e, hOntic, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hUndeMalum⟩ :=
     pure_frame_dialectical_derives_free_personal_source F S ConstitutivePriority IsOnticGround AlignedWithOrder
       prior_wf prior_trans hConstitutiveOfTotality D hNonBruteDiff hInternalGroundsTotality hGroundsTotality
       hContCond hAseityNature hSymmPrinciple hUlt hPersonalNature hCond hCausal
-      hUniversalPSR hMed hTrans hReasons hFrameCorr hObj
-  exact ⟨T, e, hOntic, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hNoParts, hUndeMalum,
+      hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv hObj
+  exact ⟨T, e, hOntic, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+    hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hUndeMalum,
     free_personal_source_escapes_modal_collapse S T hFPS,
     deistic_withdrawal_destroys_rational_dispute S ConstitutivePriority prior_wf prior_trans
       hConstitutiveOfTotality D⟩
@@ -352,21 +360,46 @@ theorem pure_frame_ontological_incompleteness_master_metatheorem
 /-- END-TO-END NON-VACUITY WITNESS OF THE ZERO-AXIOM MASTER METATHEOREM:
     Proves with ZERO global axioms (`[propext, Classical.choice, Quot.sound]`) that
     all hypotheses of `pure_frame_ontological_incompleteness_master_metatheorem` are
-    simultaneously satisfied on `dualWorldS` alongside `RealLivingSystem dualWorldS`. -/
+    simultaneously satisfied on the non-degenerate intensional `triActionFrame`,
+    3-world `triRealizableS`, 2-element `ExtCarrier` (`richPriority`), and active
+    impersonal candidate `triImpersonalBlindT`, alongside `RealLivingSystem triRealizableS`. -/
 theorem master_metatheorem_non_vacuity_witness :
-    let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-      fun w _ => dualWorldS.ConfigurationIn w () = true
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+      fun w n => triRealizableS.ConfigurationIn w n = true
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      (∀ n : dualWorldS.Node, ¬ CreaturelyAutonomousSufficiency dualWorldS witnessPriority T.ExtEntity n) ∧
-      (∃ n_life : dualWorldS.Node,
-        RealCreaturelyFreedom dualWorldS n_life ∧
-        EvilPermittedForCreature dualWorldS Aligned n_life) :=
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      (∀ n : triRealizableS.Node, ¬ CreaturelyAutonomousSufficiency triRealizableS richPriority T.ExtEntity n) ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      (∃ n_life : triRealizableS.Node,
+        RealCreaturelyFreedom triRealizableS n_life ∧
+        EvilPermittedForCreature triRealizableS Aligned n_life) :=
   master_deduction_non_vacuity_witness
+
+/-- ACTIVE ELIMINATION METATHEOREM FOR `ExplanatorySymmetryPrinciple` (0 Declared Axioms):
+    Proves that on `triImpersonalCondT` (grounded at `ExtCarrier.subordinate`), all five
+    antecedents of `ExplanatorySymmetryPrinciple` hold simultaneously as `True` and actively
+    derive `¬ IsUltimateGround`. -/
+theorem impersonal_symmetry_active_elimination_metatheorem :
+    triImpersonalCondT.ground = GroundIdentity.external ExtCarrier.subordinate ∧
+    IsImpersonal triRealizableS triImpersonalCondT ∧
+    NatureInvariant triRealizableS triImpersonalCondT ∧
+    ¬ NecessitatingMode triRealizableS triImpersonalCondT ∧
+    GuidedByJustificationMode triRealizableS triImpersonalCondT ∧
+    ExplanatorySymmetryPrinciple triRealizableS triImpersonalCondT richPriority ∧
+    ¬ IsUltimateGround triRealizableS triImpersonalCondT richPriority :=
+  impersonal_symmetry_active_elimination_witness
 
 /-- THE FINAL FORK MASTER METATHEOREM (0 Declared Axioms):
     Unifies the retorsive proof of libertarian agency with the cosmological deduction:
@@ -445,6 +478,10 @@ theorem the_final_fork_master_metatheorem
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
     (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt) :
     (¬ RetorsiveBridgeInvestigation.MechanicallyForced M s M.actualWorld p ∧
@@ -463,10 +500,12 @@ theorem the_final_fork_master_metatheorem
         DivineSimplicity S T ∧
         FoundationalGroundUnicity S T ∧
         (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-        (CompositeAgencyTrilemma S T ConstitutivePriority →
-          ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-          IsMereologicallySimple ConstitutivePriority e ∧
-          IsUngroundedInPriority ConstitutivePriority e) ∧
+        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+        IsMereologicallySimple ConstitutivePriority e ∧
+        IsUngroundedInPriority ConstitutivePriority e ∧
+        (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+        ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+        ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
         ¬ ModalCollapse S ∧
         ¬ DeisticWithdrawal S ConstitutivePriority) ∨
      (¬ OnticModalityPrinciple S ConstitutivePriority ∧
@@ -477,27 +516,36 @@ theorem the_final_fork_master_metatheorem
     J_act anchor hNonBruteDiff
     hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
     hSymmPrinciple hUlt hPersonalNature hCond hCausal
-    hUniversalPSR hMed hTrans hReasons hFrameCorr hObj hRealHarm
+    hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv hObj hRealHarm
 
 /-- END-TO-END 0-AXIOM NON-VACUITY WITNESS OF THE FINAL FORK METATHEOREM: -/
 theorem final_fork_master_non_vacuity_witness :
-    let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-      fun w _ => dualWorldS.ConfigurationIn w () = true
-    let Suffers : dualWorldS.World → dualWorldS.Node → Prop :=
+    let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+      fun w n => triRealizableS.ConfigurationIn w n = true
+    let Suffers : triRealizableS.World → triRealizableS.Node → Prop :=
       fun w n => ¬ Aligned w n
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      (∀ n : dualWorldS.Node, ¬ CreaturelyAutonomousSufficiency dualWorldS witnessPriority T.ExtEntity n) ∧
-      RealLivingSystem dualWorldS ∧
-      RealCreaturelyFreedom dualWorldS () ∧
-      EvilPermittedForCreature dualWorldS Aligned () ∧
-      SufferingPermitted dualWorldS Suffers ∧
-      ¬ ModalCollapse dualWorldS ∧
-      ¬ DeisticWithdrawal dualWorldS witnessPriority :=
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      (∀ n : triRealizableS.Node, ¬ CreaturelyAutonomousSufficiency triRealizableS richPriority T.ExtEntity n) ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      RealLivingSystem triRealizableS ∧
+      RealCreaturelyFreedom triRealizableS true ∧
+      EvilPermittedForCreature triRealizableS Aligned true ∧
+      SufferingPermitted triRealizableS Suffers ∧
+      ¬ ModalCollapse triRealizableS ∧
+      ¬ DeisticWithdrawal triRealizableS richPriority :=
   final_fork_non_vacuity_witness
 
 /-- MONOTONIC LIFE–EVIL COUPLING METATHEOREM (0 Declared Axioms — Cremation C15):
@@ -596,7 +644,11 @@ theorem direct_cosmological_fork_metatheorem
       ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
-      FrameAgentialActionCorrespondence F S T) :
+      FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority) :
     (∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False) ∧
     ((OnticModalityPrinciple S ConstitutivePriority ∧
       ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -608,10 +660,12 @@ theorem direct_cosmological_fork_metatheorem
         FoundationalGroundUnicity S T ∧
         ¬ BlindChanceSelection S T ∧
         (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-        (CompositeAgencyTrilemma S T ConstitutivePriority →
-          ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-          IsMereologicallySimple ConstitutivePriority e ∧
-          IsUngroundedInPriority ConstitutivePriority e) ∧
+        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+        IsMereologicallySimple ConstitutivePriority e ∧
+        IsUngroundedInPriority ConstitutivePriority e ∧
+        (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+        ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+        ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
         ¬ ModalCollapse S ∧
         ¬ DeisticWithdrawal S ConstitutivePriority) ∨
      (¬ OnticModalityPrinciple S ConstitutivePriority ∧
@@ -622,19 +676,28 @@ theorem direct_cosmological_fork_metatheorem
     hCont hNonBruteDiff
     hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
     hSymmPrinciple hUlt hPersonalNature hCond hCausal
-    hUniversalPSR hMed hTrans hReasons hFrameCorr
+    hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv
 
 /-- CONSTRUCTIVE 0-AXIOM WITNESS OF THE DIRECT COSMOLOGICAL FORK: -/
 theorem direct_cosmological_fork_witness_metatheorem :
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      ¬ BlindChanceSelection dualWorldS T ∧
-      ¬ ModalCollapse dualWorldS ∧
-      ¬ DeisticWithdrawal dualWorldS witnessPriority :=
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      ¬ BlindChanceSelection triRealizableS T ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      ¬ ModalCollapse triRealizableS ∧
+      ¬ DeisticWithdrawal triRealizableS richPriority :=
   direct_cosmological_fork_non_vacuity_witness
 
 /-- C16 METATHEOREM (Intra-Systemic Calculation Cannot Ground Arena or Rules, 0 Axioms): -/

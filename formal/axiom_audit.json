@@ -24,6 +24,9 @@
     "Logos.Agency.Means",
     "Logos.Agency.Subject"
   ],
+  "Logos.ActionFrame.NonDegenerateFrame": [],
+  "NonDegenerateFrame": [],
+  "Logos.OntologicalIncompleteness.NonDegenerateFrame": [],
   "Logos.ActionFrame.Person": [],
   "Person": [
     "Logos.Agency.Means",
@@ -432,6 +435,8 @@
   ],
   "Logos.OntologicalIncompleteness.ExplanatoryUltimacyRequirement": [],
   "ExplanatoryUltimacyRequirement": [],
+  "Logos.OntologicalIncompleteness.ExtCarrier": [],
+  "ExtCarrier": [],
   "Logos.OntologicalIncompleteness.FoundationalCausalDetermination": [],
   "FoundationalCausalDetermination": [],
   "Logos.OntologicalIncompleteness.FoundationalGroundUnicity": [
@@ -2038,16 +2043,6 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.dualDialecticalEngagement": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "dualDialecticalEngagement": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
   "Logos.OntologicalIncompleteness.dualPriority": [],
   "dualPriority": [],
   "Logos.OntologicalIncompleteness.dualPriority_trans": [],
@@ -2178,16 +2173,6 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.dualWorldT_frame_correspondence": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "dualWorldT_frame_correspondence": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
   "Logos.OntologicalIncompleteness.dualWorldT_free_personal_source": [
     "propext",
     "Classical.choice",
@@ -2264,16 +2249,6 @@
     "Quot.sound"
   ],
   "dualWorldT_ultimate": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "Logos.OntologicalIncompleteness.dualWorldT_witness_explains": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "dualWorldT_witness_explains": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -2388,6 +2363,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.extCarrier_apex_ne_subordinate": [],
+  "extCarrier_apex_ne_subordinate": [],
   "Logos.OntologicalIncompleteness.external_ground_prior_to_all_nodes": [
     "propext",
     "Classical.choice",
@@ -2472,6 +2449,8 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.frame_agential_action_derives_perfect_rational_goodness": [],
+  "frame_agential_action_derives_perfect_rational_goodness": [],
   "Logos.OntologicalIncompleteness.frame_agential_action_derives_selects_intentionally": [
     "propext",
     "Classical.choice",
@@ -2646,6 +2625,16 @@
     "Quot.sound"
   ],
   "impersonal_ground_forces_consequence_or_independent_condition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.impersonal_symmetry_active_elimination_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "impersonal_symmetry_active_elimination_witness": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -3206,6 +3195,36 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.outcome_triRealizable_w0": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "outcome_triRealizable_w0": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.outcome_triRealizable_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "outcome_triRealizable_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.outcome_triRealizable_w2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "outcome_triRealizable_w2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.outcome_tri_actual": [
     "propext",
     "Classical.choice",
@@ -3438,6 +3457,18 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.richPriority": [],
+  "richPriority": [],
+  "Logos.OntologicalIncompleteness.richPriority_cand_tot_ext": [],
+  "richPriority_cand_tot_ext": [],
+  "Logos.OntologicalIncompleteness.richPriority_indiv": [],
+  "richPriority_indiv": [],
+  "Logos.OntologicalIncompleteness.richPriority_node_totality": [],
+  "richPriority_node_totality": [],
+  "Logos.OntologicalIncompleteness.richPriority_trans": [],
+  "richPriority_trans": [],
+  "Logos.OntologicalIncompleteness.richPriority_wf": [],
+  "richPriority_wf": [],
   "Logos.OntologicalIncompleteness.rigid_ground_destroys_rational_dispute": [
     "propext",
     "Classical.choice",
@@ -3650,6 +3681,12 @@
     "Logos.Agency.Subject",
     "Logos.TrinitarianSubjectBridge.DivineSubjectRole"
   ],
+  "Logos.OntologicalIncompleteness.triActionFrame": [],
+  "triActionFrame": [],
+  "Logos.OntologicalIncompleteness.triActionFrame_non_degenerate": [],
+  "triActionFrame_non_degenerate": [],
+  "Logos.OntologicalIncompleteness.triActionFrame_rejects_inferior": [],
+  "triActionFrame_rejects_inferior": [],
   "Logos.OntologicalIncompleteness.triCfg0": [],
   "triCfg0": [],
   "Logos.OntologicalIncompleteness.triCfg0_ne_triCfg1": [],
@@ -3668,6 +3705,50 @@
   "triConfigurationValue": [],
   "Logos.OntologicalIncompleteness.triConfigurationValue_le_one": [],
   "triConfigurationValue_le_one": [],
+  "Logos.OntologicalIncompleteness.triDialecticalEngagement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triDialecticalEngagement": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triImpersonalBlindT": [],
+  "triImpersonalBlindT": [],
+  "Logos.OntologicalIncompleteness.triImpersonalBlindT_explains_w01": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triImpersonalBlindT_explains_w01": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triImpersonalBlindT_impersonal": [],
+  "triImpersonalBlindT_impersonal": [],
+  "Logos.OntologicalIncompleteness.triImpersonalCondT": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triImpersonalCondT": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triImpersonalCondT_impersonal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triImpersonalCondT_impersonal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "Logos.OntologicalIncompleteness.triIsEvaluativelyMaximal": [],
   "triIsEvaluativelyMaximal": [],
   "Logos.OntologicalIncompleteness.triModalCfgActual": [],
@@ -3816,12 +3897,94 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "Logos.OntologicalIncompleteness.triProvidesJust_w0_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triProvidesJust_w0_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRealizableS": [],
+  "triRealizableS": [],
   "Logos.OntologicalIncompleteness.triReasonsFavor": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "triReasonsFavor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_explains_w01": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_explains_w01": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_favor_w0_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_favor_w0_w1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_frame_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_frame_correspondence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_personal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_personal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_reason_guided_bridge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_reason_guided_bridge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Logos.OntologicalIncompleteness.triRichT_strict_favor_w0_w2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "triRichT_strict_favor_w0_w2": [
     "propext",
     "Classical.choice",
     "Quot.sound"
@@ -4044,8 +4207,6 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.unitActionFrame": [],
-  "unitActionFrame": [],
   "Logos.OntologicalIncompleteness.universalGroundToCandidate": [
     "Logos.Agency.Subject"
   ],
@@ -4122,16 +4283,6 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "Logos.OntologicalIncompleteness.witnessPriority": [],
-  "witnessPriority": [],
-  "Logos.OntologicalIncompleteness.witnessPriority_cand_tot_unit": [],
-  "witnessPriority_cand_tot_unit": [],
-  "Logos.OntologicalIncompleteness.witnessPriority_trans": [],
-  "witnessPriority_trans": [],
-  "Logos.OntologicalIncompleteness.witnessPriority_wf": [],
-  "witnessPriority_wf": [],
-  "Logos.OntologicalIncompleteness.witness_node_totality": [],
-  "witness_node_totality": [],
   "Logos.Person.Person": [
     "Logos.Agency.Means",
     "Logos.Agency.Subject"

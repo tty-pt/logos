@@ -680,22 +680,9 @@ We strictly distinguish two concepts often conflated in rationalist determinism:
 ================================================================================
 -/
 
-/-- Strict Reasons Favoring:
-Reasons favor wa over wb, but do not favor wb over wa. -/
-def StrictReasonsFavor (S : ConcreteSystem.{u}) (T : CandidateGround S) (wa wb : S.World) : Prop :=
-  T.ReasonsFavor T.ground wa wb ∧ ¬ T.ReasonsFavor T.ground wb wa
-
-/-- Perfect Rational Goodness (Optimific Rational Agency):
-The personal ground chooses ONLY outcomes that are evaluatively maximal (or optimal):
-it can never choose an outcome at a world if there is an accessible world whose outcome
-is strictly favored by its reasons.
-Crucially, this does NOT forbid choosing between two equally maximal outcomes. -/
-def PerfectRationalGoodness (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
-  NatureInvariant S T ∧
-  ∀ w : S.World, ∀ out : Option (S.Node → Bool),
-    T.ChoosesOutcomeAt T.ground w out →
-    ∀ w_alt : S.World, S.Accessible w w_alt →
-      ¬ StrictReasonsFavor S T w_alt w
+/- `StrictReasonsFavor` and `PerfectRationalGoodness` are defined upstream in `Logos.Elimination`
+   so they are shared across `Agency.lean` (`ReasonGuidedAgencyBridge`), `Elimination.lean`
+   (`DivineSupremeGoodness`), and the `TriWorld` evaluative models below. -/
 
 /-- 3-World Evaluative Model with Two Distinct Maximally Good Configurations and One Inferior:
 Mundus Triplex:
@@ -3325,14 +3312,15 @@ structure PureClassicalDivineReality
   incorporeality : ∀ n : S.Node, T.ground ≠ GroundIdentity.internal n
   anti_pantheism : (∀ n : S.Node, T.ground ≠ GroundIdentity.internal n) ∧
                    (∀ s : F.Subject, FrameEntity.ofSubject (F := F) s ≠ FrameEntity.ofGround)
-  supreme_goodness : DivineSupremeGoodness S T
+  supreme_goodness : DivineSupremeGoodness S T ∧ PerfectRationalGoodness S T
 
 theorem free_personal_source_instantiates_pure_classical_divine_reality
     (F : Logos.ActionFrame.{0})
     (S : ConcreteSystem.{0})
     (T : CandidateGround S)
     (hGrounds : T.GroundsConcreteActuality T.ground S.actualWorld)
-    (hFPS : FreePersonalSource S T) :
+    (hFPS : FreePersonalSource S T)
+    (hOpt : PerfectRationalGoodness S T) :
     PureClassicalDivineReality F S T := by
   have hNotInternal : ∀ n : S.Node, T.ground ≠ GroundIdentity.internal n := by
     intro n hn
@@ -3365,17 +3353,19 @@ theorem free_personal_source_instantiates_pure_classical_divine_reality
     hFPS.selects_intentionally,
     hNotInternal,
     ⟨hNotInternal, fun s => frame_ofGround_ne_ofSubject F s⟩,
-    hGoodness
+    ⟨hGoodness, hOpt⟩
   ⟩
 
 /-- DIRECT COSMOLOGICAL ZERO-AXIOM MASTER DEDUCTION (ZERO CREATURELY LIBERTARIAN FREEDOM
     AND ZERO NORMATIVE/MORAL PREMISES REQUIRED):
     Derives the Classical God (`FreePersonalSource`, `PureClassicalDivineReality` with all 14
-    classical attributes including `DivineSupremeGoodness`, `DivineSimplicity`,
-    `FoundationalGroundUnicity`, and creaturely dependence) directly from cosmic contingency
-    (`ContingentSystem S`) + `OnticModalityPrinciple S ConstitutivePriority`—WITHOUT requiring
-    human libertarian agency (`ActualRationalJudgment`), `DialecticalEngagement`, or any
-    creaturely normative order (`AlignedWithOrder` / `ObjectiveNormativeOrder`).
+    classical attributes including `DivineSupremeGoodness ∧ PerfectRationalGoodness`,
+    unconditional mereological simplicity `¬ HasProperConstitutivePart`, `IsMereologicallySimple e`,
+    `IsUngroundedInPriority e`, unconditional unicity `∀ e', IsUngroundedInPriority e' → e' = e`,
+    unconditional `¬ OntologicalPrivationInGround`, unconditional `¬ DefectiveOrMaliciousGround`,
+    and creaturely dependence) directly from cosmic contingency (`ContingentSystem S`) +
+    `OnticModalityPrinciple S ConstitutivePriority`—WITHOUT requiring human libertarian agency
+    (`ActualRationalJudgment`), `DialecticalEngagement`, or any creaturely normative order.
     Furthermore, `hFrameCorr` is strictly guarded by `IsPersonalAgent S T →` (invoked ONLY
     after personal agency is proved by `eliminative_deduction_of_unforced_personal_agent`),
     and `ReasonGuidedAgencyBridge` is exposed explicitly rather than bundled inside
@@ -3432,7 +3422,11 @@ theorem pure_frame_contingent_system_derives_free_personal_source
       ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
-      FrameAgentialActionCorrespondence F S T) :
+      FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
       IsOnticGround T ∧
       T.ground = GroundIdentity.external e ∧
@@ -3442,10 +3436,12 @@ theorem pure_frame_contingent_system_derives_free_personal_source
       DivineSimplicity S T ∧
       FoundationalGroundUnicity S T ∧
       (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-      (CompositeAgencyTrilemma S T ConstitutivePriority →
-        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-        IsMereologicallySimple ConstitutivePriority e ∧
-        IsUngroundedInPriority ConstitutivePriority e) := by
+      ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+      ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e := by
   obtain ⟨w_div, hAccDiv, hDisjDiv⟩ := hCont.2
   have hOutDiff : SystemOutcomeAt S w_div ≠ SystemOutcomeAt S S.actualWorld :=
     (system_outcome_diff_iff S w_div hCont.1).mpr hDisjDiv
@@ -3480,6 +3476,9 @@ theorem pure_frame_contingent_system_derives_free_personal_source
       (hMed T hOntic) (hTrans T hOntic)
   have hSel := frame_agential_action_derives_selects_intentionally
     F S T hCont hPersonalNat hAgentIs hGuided (hReasons T hOntic) hFC
+  have hOpt : PerfectRationalGoodness S T :=
+    frame_agential_action_derives_perfect_rational_goodness
+      S T hPersonalNat hAgentIs hGuided (hReasons T hOntic)
   have hChoiceEntails := frame_agential_determination_entails_choice F S T hFC
   have hSovereign := agential_sovereignty_derived_from_neutral_psr S T ConstitutivePriority
     hUniversalPSR hScope hChoiceEntails (fun _ _ => hPersonalNat) hNec
@@ -3489,7 +3488,7 @@ theorem pure_frame_contingent_system_derives_free_personal_source
     hSovereign hAgentIs hUltG hNotNec
   have hFree := agential_freedom_derived S T hCont hPersonalNat hSel hChoiceBridge
   have hFPS : FreePersonalSource S T := ⟨⟨e, hExt⟩, hNec, hPersonalNat, hAgentIs, hSel, hFree⟩
-  have hPureDiv := free_personal_source_instantiates_pure_classical_divine_reality F S T hGrounds hFPS
+  have hPureDiv := free_personal_source_instantiates_pure_classical_divine_reality F S T hGrounds hFPS hOpt
   have hSimple : DivineSimplicity S T :=
     free_ground_instantiates_divine_simplicity S T ⟨e, hExt⟩ hGrounds hFree
   have hUnicity : FoundationalGroundUnicity S T :=
@@ -3498,11 +3497,22 @@ theorem pure_frame_contingent_system_derives_free_personal_source
     intro n hAuto
     exact creaturely_contingency_excludes_autonomous_sufficiency S T ConstitutivePriority
       prior_trans hCaus.1 hCaus.2.1 e hExt n hAuto
-  refine ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoCreatureAuto, ?_⟩
-  intro hTrilemma
-  have hRes := free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority
-    prior_wf prior_trans hGrounds hFree hCaus.1 hCaus.2.1 hGT hUltT hTrilemma
-  exact ⟨hRes.1, (hRes.2 e hExt).1, (hRes.2 e hExt).2⟩
+  have hTriT := hTrilemma T hOntic
+  have hIndT := hIndiv T hOntic
+  have hParts := free_ultimate_ground_has_no_proper_parts S T ConstitutivePriority
+    prior_wf prior_trans hGrounds hFree hCaus.1 hCaus.2.1 hGT hUltT hTriT
+  have hUngE : IsUngroundedInPriority ConstitutivePriority e := (hParts.2 e hExt).2
+  have hUniqueE : ∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e :=
+    fun e' hUng' => ungrounded_grounds_unique_under_non_bruteness S.Node T.ExtEntity
+      ConstitutivePriority hIndT e' e hUng' hUngE
+  have hNoPriv : ¬ OntologicalPrivationInGround S T ConstitutivePriority e :=
+    pure_act_excludes_ontological_privation S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hNec hFree hCaus.1 hCaus.2.1 hGT hUltT hTriT e hExt
+  have hNoMalice : ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e :=
+    malicious_ground_hypothesis_incoherent S T ConstitutivePriority prior_wf prior_trans
+      hGrounds hNec hAgentIs hFree hCaus.1 hCaus.2.1 hGT hUltT hTriT hIndT e hExt
+  exact ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoCreatureAuto,
+    hParts.1, (hParts.2 e hExt).1, hUngE, hUniqueE, hNoPriv, hNoMalice⟩
 
 /-- ZERO-AXIOM PURE FRAME MASTER DEDUCTION (Closing Formal Seams A, B, and C + Unde Malum):
     Verified with ZERO declared global axioms (`[propext, Classical.choice, Quot.sound]` ONLY):
@@ -3510,8 +3520,8 @@ theorem pure_frame_contingent_system_derives_free_personal_source
     2. Delegates to `pure_frame_contingent_system_derives_free_personal_source` via
        `D.upholds_explanation` (`OnticModalityPrinciple`), deriving `FreePersonalSource S T`,
        `PureClassicalDivineReality F S T` (all 14 classical attributes including
-       `DivineSupremeGoodness S T`), `DivineSimplicity S T`, `FoundationalGroundUnicity S T`,
-       and creaturely dependence;
+       `DivineSupremeGoodness S T ∧ PerfectRationalGoodness S T`), unconditional simplicity,
+       unconditional unicity, unconditional anti-privation & anti-malice, and creaturely dependence;
     3. Combines the result with the *Malum in Mundo* law (`real_life_requires_freedom_and_permission_of_evil`). -/
 theorem pure_frame_dialectical_derives_free_personal_source
     (F : Logos.ActionFrame.{0})
@@ -3566,6 +3576,10 @@ theorem pure_frame_dialectical_derives_free_personal_source
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n) :
     ∃ (T : CandidateGround S) (e : T.ExtEntity),
       IsOnticGround T ∧
@@ -3576,15 +3590,18 @@ theorem pure_frame_dialectical_derives_free_personal_source
       DivineSimplicity S T ∧
       FoundationalGroundUnicity S T ∧
       (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-      (CompositeAgencyTrilemma S T ConstitutivePriority →
-        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-        IsMereologicallySimple ConstitutivePriority e ∧
-        IsUngroundedInPriority ConstitutivePriority e) ∧
+      ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+      IsMereologicallySimple ConstitutivePriority e ∧
+      IsUngroundedInPriority ConstitutivePriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+      ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
       (RealLivingSystem S →
         ∃ n_life : S.Node,
           RealCreaturelyFreedom S n_life ∧
           EvilPermittedForCreature S AlignedWithOrder n_life) := by
-  obtain ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts⟩ :=
+  obtain ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice⟩ :=
     pure_frame_contingent_system_derives_free_personal_source
       F S ConstitutivePriority IsOnticGround
       prior_wf prior_trans hConstitutiveOfTotality
@@ -3592,213 +3609,699 @@ theorem pure_frame_dialectical_derives_free_personal_source
       D.upholds_explanation
       hNonBruteDiff hInternalGroundsTotality hGroundsTotality hContCond
       hAseityNature hSymmPrinciple hUlt hPersonalNature hCond hCausal
-      hUniversalPSR hMed hTrans hReasons hFrameCorr
-  exact ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts,
+      hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv
+  exact ⟨T, e, hOntic, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+    hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice,
     (real_life_requires_freedom_and_permission_of_evil S AlignedWithOrder hObj).1⟩
 
 /-!
 --------------------------------------------------------------------------------
 END-TO-END ZERO-AXIOM NON-VACUITY WITNESS OF THE MASTER DEDUCTION
+(NON-DEGENERATE INTENSIONAL ACTION FRAME + 2-ELEMENT EXTERNAL CARRIER +
+ ACTIVE IMPERSONAL CANDIDATE + ASYMMETRIC EVALUATIVE PREFERENCE)
 --------------------------------------------------------------------------------
-Constructs a concrete `ActionFrame` (`unitActionFrame`) and priority relation (`witnessPriority`)
-on `dualWorldS` and `dualWorldT`, and invokes `pure_frame_dialectical_derives_free_personal_source`
-directly to prove with ZERO global axioms that ALL premises of the master deduction—together
-with `RealLivingSystem` and `ObjectiveNormativeOrder`—are simultaneously satisfiable without
-ex-falso vacuity.
+Constructs:
+1. `triActionFrame`: non-degenerate intensional `ActionFrame` (`Content := TriWorld → Prop`)
+   satisfying `triActionFrame.NonDegenerateFrame` (impossible contents are never meant;
+   inferior world `w2` is rejected; `Person ()` holds via mutually incompatible satisfiable
+   propositions, NOT `Means True ∧ Means False`);
+2. `triRealizableS`: 3-world system (`w0`, `w1` maximal; `w2` strictly inferior) on `Node := Bool`;
+3. `ExtCarrier` (`apex | subordinate`) & `richPriority`: nontrivial 2-element external domain
+   (`apex ≠ subordinate` inhabited, exercising `ContrastiveIndividuationPrinciple` without vacuity,
+   with `apex` strictly ungrounded and `subordinate` grounded by `apex` and `condition`);
+4. `triRichT` (personal, optimific, strictly favoring `w0` over `w2` while choosing freely between
+   equal maximal goods `w0` and `w1`) + `triImpersonalBlindT` (genuinely impersonal candidate in
+   `IsOnticGround`, discharging `ImpersonalAseityPreservesNature` actively WITHOUT `False.elim`);
+5. `impersonal_symmetry_active_elimination_witness` on `triImpersonalCondT` (grounded at
+   `subordinate`), where ALL FIVE antecedents of `ExplanatorySymmetryPrinciple` hold simultaneously
+   as `True` and actively derive `¬ IsUltimateGround`.
 --------------------------------------------------------------------------------
 -/
 
-def unitActionFrame : Logos.ActionFrame.{0} where
+/-- Non-Degenerate Intensional Action Frame over `TriWorld`:
+    Contents are intensional world-predicates `TriWorld → Prop` rather than extensional `Prop`,
+    avoiding `propext` collapse and strictly excluding impossible and inferior contents. -/
+def triActionFrame : Logos.ActionFrame.{0} where
   Subject := Unit
-  State := Unit
-  Means := fun _ _ => True
-  Initiates := fun _ _ _ p => p
+  State := TriWorld
+  Content := TriWorld → Prop
+  Incompatible := fun P Q => ∀ w : TriWorld, ¬ (P w ∧ Q w)
+  Impossible := fun P => ∀ w : TriWorld, ¬ P w
+  Means := fun _ P => ∃ w : TriWorld, (w = TriWorld.w0 ∨ w = TriWorld.w1) ∧ P w
+  Initiates := fun _ _ w' P => (w' = TriWorld.w0 ∨ w' = TriWorld.w1) ∧ P w'
 
-inductive witnessPriority : (Ext : Type 0) → CandidateOnticItem Unit Ext → CandidateOnticItem Unit Ext → Prop
-  | candidate_node : ∀ (e : Unit), witnessPriority Unit (CandidateOnticItem.candidate e) (CandidateOnticItem.node ())
-  | candidate_totality : ∀ (e : Unit), witnessPriority Unit (CandidateOnticItem.candidate e) CandidateOnticItem.totality
-  | node_totality : ∀ (Ext : Type 0) (n : Unit), witnessPriority Ext (CandidateOnticItem.node n) CandidateOnticItem.totality
+theorem triActionFrame_non_degenerate : triActionFrame.NonDegenerateFrame := by
+  refine ⟨⟨fun _ => False, fun _ h => h⟩, ?_⟩
+  intro _ P hImp ⟨w, _, hPw⟩
+  exact hImp w hPw
 
-theorem witnessPriority_wf : ∀ Ext, WellFounded (witnessPriority Ext) := by
+theorem triActionFrame_rejects_inferior :
+    ¬ triActionFrame.Means () (fun w => w = TriWorld.w2) := by
+  rintro ⟨w, h01, h2⟩
+  rcases h01 with h0 | h1
+  · rw [h0] at h2; cases h2
+  · rw [h1] at h2; cases h2
+
+/-- Nontrivial 2-Element External Domain (`apex ≠ subordinate`):
+    Replaces vacuous `ExtEntity := Unit` so `ContrastiveIndividuationPrinciple` and
+    unicity (`∀ e', IsUngroundedInPriority e' → e' = e`) operate over genuine distinct entities. -/
+inductive ExtCarrier : Type 0
+  | apex : ExtCarrier
+  | subordinate : ExtCarrier
+  deriving DecidableEq
+
+theorem extCarrier_apex_ne_subordinate : ExtCarrier.apex ≠ ExtCarrier.subordinate := by
+  decide
+
+/-- 3-World Concrete System with Realizable Maximal Accessibility (`w0`, `w1` accessible;
+    `w2` present as a strictly inferior evaluative alternative with `Accessible w2 w0`). -/
+def triRealizableS : ConcreteSystem.{0} where
+  Node := Bool
+  World := TriWorld
+  actualWorld := TriWorld.w0
+  Accessible := fun _ wb => wb = TriWorld.w0 ∨ wb = TriWorld.w1
+  InstantiatedIn := fun _ => True
+  ConfigurationIn := fun w =>
+    match w with
+    | TriWorld.w0 => triCfg0
+    | TriWorld.w1 => triCfg1
+    | TriWorld.w2 => triCfg2
+  Determines := fun _ _ => False
+  Prior := fun _ _ => False
+  priorWellFounded := emptyBoolWf
+  determinationRespectsPriority := fun h => False.elim h
+
+theorem outcome_triRealizable_w0 : SystemOutcomeAt triRealizableS TriWorld.w0 = some triCfg0 := by
+  dsimp [SystemOutcomeAt]
+  split
+  · rfl
+  · case isFalse h => exact False.elim (h trivial)
+
+theorem outcome_triRealizable_w1 : SystemOutcomeAt triRealizableS TriWorld.w1 = some triCfg1 := by
+  dsimp [SystemOutcomeAt]
+  split
+  · rfl
+  · case isFalse h => exact False.elim (h trivial)
+
+theorem outcome_triRealizable_w2 : SystemOutcomeAt triRealizableS TriWorld.w2 = some triCfg2 := by
+  dsimp [SystemOutcomeAt]
+  split
+  · rfl
+  · case isFalse h => exact False.elim (h trivial)
+
+/-- Rich Strict Partial Order on `CandidateOnticItem Bool ExtCarrier`:
+    Ranks: `apex` & `condition` (rank 0) ≺ `subordinate` (rank 1) ≺ `node b` (rank 2) ≺ `totality` (rank 3).
+    Differentiates `apex ≠ subordinate` substantively and grounds `subordinate` under `condition`. -/
+inductive richPriority : (Ext : Type 0) → CandidateOnticItem Bool Ext → CandidateOnticItem Bool Ext → Prop
+  | apex_subordinate :
+      richPriority ExtCarrier (CandidateOnticItem.candidate ExtCarrier.apex) (CandidateOnticItem.candidate ExtCarrier.subordinate)
+  | cond_subordinate :
+      richPriority ExtCarrier CandidateOnticItem.condition (CandidateOnticItem.candidate ExtCarrier.subordinate)
+  | apex_node : ∀ (b : Bool),
+      richPriority ExtCarrier (CandidateOnticItem.candidate ExtCarrier.apex) (CandidateOnticItem.node b)
+  | sub_node : ∀ (b : Bool),
+      richPriority ExtCarrier (CandidateOnticItem.candidate ExtCarrier.subordinate) (CandidateOnticItem.node b)
+  | cond_node : ∀ (b : Bool),
+      richPriority ExtCarrier CandidateOnticItem.condition (CandidateOnticItem.node b)
+  | apex_totality :
+      richPriority ExtCarrier (CandidateOnticItem.candidate ExtCarrier.apex) CandidateOnticItem.totality
+  | sub_totality :
+      richPriority ExtCarrier (CandidateOnticItem.candidate ExtCarrier.subordinate) CandidateOnticItem.totality
+  | cond_totality :
+      richPriority ExtCarrier CandidateOnticItem.condition CandidateOnticItem.totality
+  | node_totality : ∀ (Ext : Type 0) (n : Bool),
+      richPriority Ext (CandidateOnticItem.node n) CandidateOnticItem.totality
+
+theorem richPriority_wf : ∀ Ext, WellFounded (richPriority Ext) := by
   intro Ext
+  have acc_rank0 : ∀ (E : Type 0) (x : CandidateOnticItem Bool E),
+      (∀ y, ¬ richPriority E y x) → Acc (richPriority E) x :=
+    fun _ x hx => Acc.intro x (fun y hy => False.elim (hx y hy))
+  have acc_apex : Acc (richPriority ExtCarrier) (CandidateOnticItem.candidate ExtCarrier.apex) :=
+    acc_rank0 ExtCarrier _ (fun y hy => by cases hy)
+  have acc_cond_ext : Acc (richPriority ExtCarrier) CandidateOnticItem.condition :=
+    acc_rank0 ExtCarrier _ (fun y hy => by cases hy)
+  have acc_sub : Acc (richPriority ExtCarrier) (CandidateOnticItem.candidate ExtCarrier.subordinate) :=
+    Acc.intro _ (fun y hy => by
+      cases hy with
+      | apex_subordinate => exact acc_apex
+      | cond_subordinate => exact acc_cond_ext)
+  have acc_node : ∀ (E : Type 0) (b : Bool), Acc (richPriority E) (CandidateOnticItem.node b) := by
+    intro E b
+    exact Acc.intro _ (fun y hy => by
+      cases hy with
+      | apex_node _ => exact acc_apex
+      | sub_node _ => exact acc_sub
+      | cond_node _ => exact acc_cond_ext)
   constructor
   intro a
-  constructor
-  intro b hb
-  cases hb with
-  | candidate_node e =>
-    constructor
-    intro c hc
-    cases hc
-  | candidate_totality e =>
-    constructor
-    intro c hc
-    cases hc
-  | node_totality Ext' n =>
-    constructor
-    intro c hc
-    cases hc with
-    | candidate_node e =>
-      constructor
-      intro d hd
-      cases hd
+  cases a with
+  | node b => exact acc_node Ext b
+  | condition => exact acc_rank0 Ext _ (fun y hy => by cases hy)
+  | candidate e =>
+    exact Acc.intro _ (fun y hy => by
+      cases hy with
+      | apex_subordinate => exact acc_apex
+      | cond_subordinate => exact acc_cond_ext)
+  | totality =>
+    exact Acc.intro _ (fun y hy => by
+      cases hy with
+      | apex_totality => exact acc_apex
+      | sub_totality => exact acc_sub
+      | cond_totality => exact acc_cond_ext
+      | node_totality _ n => exact acc_node Ext n)
 
-theorem witnessPriority_trans : ∀ Ext {a b c : CandidateOnticItem Unit Ext},
-    witnessPriority Ext a b → witnessPriority Ext b c → witnessPriority Ext a c := by
+theorem richPriority_trans : ∀ Ext {a b c : CandidateOnticItem Bool Ext},
+    richPriority Ext a b → richPriority Ext b c → richPriority Ext a c := by
   intro Ext a b c hab hbc
   cases hab with
-  | candidate_node e =>
+  | apex_subordinate =>
     cases hbc with
-    | node_totality _ _ => exact witnessPriority.candidate_totality e
-  | candidate_totality e =>
-    cases hbc
-  | node_totality _ _ =>
-    cases hbc
+    | sub_node n => exact richPriority.apex_node n
+    | sub_totality => exact richPriority.apex_totality
+  | cond_subordinate =>
+    cases hbc with
+    | sub_node n => exact richPriority.cond_node n
+    | sub_totality => exact richPriority.cond_totality
+  | apex_node _ =>
+    cases hbc with
+    | node_totality _ _ => exact richPriority.apex_totality
+  | sub_node _ =>
+    cases hbc with
+    | node_totality _ _ => exact richPriority.sub_totality
+  | cond_node _ =>
+    cases hbc with
+    | node_totality _ _ => exact richPriority.cond_totality
+  | apex_totality => cases hbc
+  | sub_totality => cases hbc
+  | cond_totality => cases hbc
+  | node_totality _ _ => cases hbc
 
-theorem witness_node_totality : ∀ Ext (n : Unit),
-    witnessPriority Ext (CandidateOnticItem.node n) CandidateOnticItem.totality :=
-  fun Ext n => witnessPriority.node_totality Ext n
+theorem richPriority_node_totality : ∀ Ext (n : Bool),
+    richPriority Ext (CandidateOnticItem.node n) CandidateOnticItem.totality :=
+  fun Ext n => richPriority.node_totality Ext n
 
-theorem witnessPriority_cand_tot_unit {Ext : Type 0} {e' : Ext}
-    (h : witnessPriority Ext (CandidateOnticItem.candidate e') CandidateOnticItem.totality) :
-    ∃ (he : Ext = Unit), he ▸ e' = () := by
+theorem richPriority_indiv :
+    ContrastiveIndividuationPrinciple Bool ExtCarrier richPriority := by
+  intro e₁ e₂ hNe
+  cases e₁ <;> cases e₂
+  · exact False.elim (hNe rfl)
+  · exact Or.inl richPriority.apex_subordinate
+  · exact Or.inr (Or.inl richPriority.apex_subordinate)
+  · exact False.elim (hNe rfl)
+
+theorem richPriority_cand_tot_ext {Ext : Type 0} {e' : Ext}
+    (h : richPriority Ext (CandidateOnticItem.candidate e') CandidateOnticItem.totality) :
+    ∃ (he : Ext = ExtCarrier),
+      he ▸ e' = ExtCarrier.apex ∨ he ▸ e' = ExtCarrier.subordinate := by
   cases h with
-  | candidate_totality e =>
-    cases e
-    exact ⟨rfl, rfl⟩
+  | apex_totality => exact ⟨rfl, Or.inl rfl⟩
+  | sub_totality => exact ⟨rfl, Or.inr rfl⟩
 
-noncomputable def dualDialecticalEngagement : DialecticalEngagement dualWorldS witnessPriority where
-  disputeNode := ()
+/-- Primary Free Personal Candidate on `triRealizableS` with 2-Element `ExtCarrier`:
+    Grounded at `ExtCarrier.apex`, strictly favors `w0` over inferior `w2`, and freely
+    elects between equally maximal worlds `w0` and `w1`. -/
+noncomputable def triRichT : CandidateGround triRealizableS where
+  ExtEntity := ExtCarrier
+  Essence := Unit
+  ground := GroundIdentity.external ExtCarrier.apex
+  ExistsAt := fun _ _ => True
+  GroundsConcreteActuality := fun _ w => w = TriWorld.w0
+  grounding_binds_actuality := by
+    intro w hw
+    subst hw
+    refine ⟨trivial, trivial, rfl⟩
+  EssenceOf := fun _ _ => ()
+  ProvidesContrastiveJustification := fun _ wa wb => triProvidesContrastiveJustification wa wb
+  ApprehendsAlternative := fun _ _ => True
+  ReasonsFavor := fun _ wa wb => triReasonsFavor wa wb
+  ChoosesOutcomeAt := fun _ w out => triChoosesOutcomeAt w out
+  DeterminesOutcomeAt := fun _ w out => triChoosesOutcomeAt w out
+
+/-- Genuinely Impersonal Blind Candidate on `triRealizableS`:
+    Included directly inside `IsOnticGround` alongside `triRichT` so that
+    `ImpersonalAseityPreservesNature` fires actively on an actual impersonal candidate
+    (WITHOUT `False.elim`), while failing `GuidedByJustificationMode` and `IsPersonalAgent`. -/
+noncomputable def triImpersonalBlindT : CandidateGround triRealizableS where
+  ExtEntity := ExtCarrier
+  Essence := Unit
+  ground := GroundIdentity.external ExtCarrier.apex
+  ExistsAt := fun _ _ => True
+  GroundsConcreteActuality := fun _ w => w = TriWorld.w0
+  grounding_binds_actuality := by
+    intro w hw
+    subst hw
+    refine ⟨trivial, trivial, rfl⟩
+  EssenceOf := fun _ _ => ()
+  ProvidesContrastiveJustification := fun _ _ _ => False
+  ApprehendsAlternative := fun _ _ => False
+  ReasonsFavor := fun _ _ _ => False
+  ChoosesOutcomeAt := fun _ w out => triChoosesOutcomeAt w out
+  DeterminesOutcomeAt := fun _ w out => triChoosesOutcomeAt w out
+
+/-- Conditioned Impersonal Candidate on `triRealizableS` (Grounded at `ExtCarrier.subordinate`):
+    Simultaneously satisfies ALL FIVE antecedents of `ExplanatorySymmetryPrinciple` as `True`,
+    actively firing `richPriority.cond_subordinate` to eliminate ultimacy without `False.elim`. -/
+noncomputable def triImpersonalCondT : CandidateGround triRealizableS where
+  ExtEntity := ExtCarrier
+  Essence := Unit
+  ground := GroundIdentity.external ExtCarrier.subordinate
+  ExistsAt := fun _ _ => True
+  GroundsConcreteActuality := fun _ w => w = TriWorld.w0
+  grounding_binds_actuality := by
+    intro w hw
+    subst hw
+    refine ⟨trivial, trivial, rfl⟩
+  EssenceOf := fun _ _ => ()
+  ProvidesContrastiveJustification := fun _ wa wb => triProvidesContrastiveJustification wa wb
+  ApprehendsAlternative := fun _ _ => False
+  ReasonsFavor := fun _ _ _ => False
+  ChoosesOutcomeAt := fun _ _ _ => False
+  DeterminesOutcomeAt := fun _ w out => triChoosesOutcomeAt w out
+
+theorem triRichT_personal : IsPersonalAgent triRealizableS triRichT :=
+  fun _ _ _ => trivial
+
+theorem triRichT_favor_w0_w1 :
+    triRichT.ReasonsFavor triRichT.ground TriWorld.w0 TriWorld.w1 := by
+  dsimp [triRichT, triReasonsFavor, triOutcomePreference]
+  rw [outcome_w0, outcome_w1]
+  dsimp [triOutcomeValue]
+  rw [cfg0_val, cfg1_val]
+  omega
+
+theorem triRichT_strict_favor_w0_w2 :
+    StrictReasonsFavor triRealizableS triRichT TriWorld.w0 TriWorld.w2 := by
+  constructor
+  · dsimp [triRichT, triReasonsFavor, triOutcomePreference]
+    rw [outcome_w0, outcome_w2]
+    dsimp [triOutcomeValue]
+    rw [cfg0_val, cfg2_val]
+    omega
+  · intro hRev
+    dsimp [triRichT, triReasonsFavor, triOutcomePreference] at hRev
+    rw [outcome_w0, outcome_w2] at hRev
+    dsimp [triOutcomeValue] at hRev
+    rw [cfg0_val, cfg2_val] at hRev
+    omega
+
+theorem triRichT_reason_guided_bridge :
+    ReasonGuidedAgencyBridge triRealizableS triRichT := by
+  intro _ _
+  constructor
+  · intro w_alt hAcc
+    dsimp [triRealizableS]
+    rcases hAcc with rfl | rfl
+    · exact Nat.le_refl _
+    · exact triRichT_favor_w0_w1
+  · intro w out hChoice w_alt hAcc ⟨_, hNotFavorW⟩
+    cases w with
+    | w0 =>
+      rcases hAcc with rfl | rfl
+      · exact hNotFavorW (Nat.le_refl _)
+      · exact hNotFavorW triRichT_favor_w0_w1
+    | w1 =>
+      rcases hAcc with rfl | rfl
+      · apply hNotFavorW
+        dsimp [triRichT, triReasonsFavor, triOutcomePreference]
+        rw [outcome_w0, outcome_w1]
+        dsimp [triOutcomeValue]
+        rw [cfg0_val, cfg1_val]
+        omega
+      · exact hNotFavorW (Nat.le_refl _)
+    | w2 =>
+      dsimp [triRichT, triChoosesOutcomeAt] at hChoice
+
+theorem triImpersonalBlindT_impersonal : IsImpersonal triRealizableS triImpersonalBlindT := by
+  intro hPers
+  have hDiff : triRealizableS.ConfigurationIn TriWorld.w1 ≠ triRealizableS.ConfigurationIn triRealizableS.actualWorld := by
+    dsimp [triRealizableS]
+    exact triCfg0_ne_triCfg1.symm
+  exact hPers TriWorld.w1 (Or.inr rfl) (Or.inr hDiff)
+
+theorem triImpersonalCondT_impersonal : IsImpersonal triRealizableS triImpersonalCondT := by
+  intro hPers
+  have hDiff : triRealizableS.ConfigurationIn TriWorld.w1 ≠ triRealizableS.ConfigurationIn triRealizableS.actualWorld := by
+    dsimp [triRealizableS]
+    exact triCfg0_ne_triCfg1.symm
+  exact hPers TriWorld.w1 (Or.inr rfl) (Or.inr hDiff)
+
+theorem triProvidesJust_w0_w1 : triProvidesContrastiveJustification TriWorld.w0 TriWorld.w1 := by
+  right
+  refine ⟨?_, ?_, ?_, fun h => by cases h⟩
+  · rw [outcome_w0]; exact cfg0_is_maximal
+  · rw [outcome_w1]; exact cfg1_is_maximal
+  · dsimp [triChoosesOutcomeAt]; exact outcome_w0
+
+/-- ACTIVE ELIMINATION WITNESS FOR `ExplanatorySymmetryPrinciple` (0 Declared Axioms):
+    Proves that on `triImpersonalCondT` (grounded at `ExtCarrier.subordinate`), ALL FIVE
+    antecedents of `ExplanatorySymmetryPrinciple` hold simultaneously as `True` (zero `False.elim`),
+    actively invoking `impersonal_ground_forces_consequence_or_independent_condition` to produce
+    `IndependentConditionMode` and refute `IsUltimateGround`. -/
+theorem impersonal_symmetry_active_elimination_witness :
+    triImpersonalCondT.ground = GroundIdentity.external ExtCarrier.subordinate ∧
+    IsImpersonal triRealizableS triImpersonalCondT ∧
+    NatureInvariant triRealizableS triImpersonalCondT ∧
+    ¬ NecessitatingMode triRealizableS triImpersonalCondT ∧
+    GuidedByJustificationMode triRealizableS triImpersonalCondT ∧
+    ExplanatorySymmetryPrinciple triRealizableS triImpersonalCondT richPriority ∧
+    ¬ IsUltimateGround triRealizableS triImpersonalCondT richPriority := by
+  have hExt : triImpersonalCondT.ground = GroundIdentity.external ExtCarrier.subordinate := rfl
+  have hImp : IsImpersonal triRealizableS triImpersonalCondT := triImpersonalCondT_impersonal
+  have hNat : NatureInvariant triRealizableS triImpersonalCondT := fun _ _ => rfl
+  have hNotNec : ¬ NecessitatingMode triRealizableS triImpersonalCondT := by
+    intro hNec
+    have h := hNec TriWorld.w1 (Or.inr rfl) trivial
+    have hDiff : triRealizableS.ConfigurationIn TriWorld.w1 ≠ triRealizableS.ConfigurationIn triRealizableS.actualWorld := by
+      dsimp [triRealizableS]
+      exact triCfg0_ne_triCfg1.symm
+    exact hDiff h.2
+  have hGuided : GuidedByJustificationMode triRealizableS triImpersonalCondT := by
+    intro w_alt hAcc hDiv
+    rcases hAcc with rfl | rfl
+    · rcases hDiv with hNotInst | hCfgNe
+      · exact False.elim (hNotInst trivial)
+      · exact False.elim (hCfgNe rfl)
+    · exact triProvidesJust_w0_w1
+  have hSymm : ExplanatorySymmetryPrinciple triRealizableS triImpersonalCondT richPriority := by
+    intro e he _ _ _ _
+    cases he
+    exact richPriority.cond_subordinate
+  have hBif := impersonal_ground_forces_consequence_or_independent_condition
+    triRealizableS triImpersonalCondT richPriority ExtCarrier.subordinate hExt hSymm hImp hNat hNotNec hGuided
+  have hNotUlt : ¬ IsUltimateGround triRealizableS triImpersonalCondT richPriority := by
+    intro hUlt
+    rcases hBif with hConseq | hIndep
+    · exact consequence_dependent_mode_fails_well_foundedness
+        (richPriority ExtCarrier) (richPriority_wf ExtCarrier) (fun {a b c} => richPriority_trans ExtCarrier)
+        ExtCarrier.subordinate richPriority.sub_totality hConseq
+    · exact independent_condition_contradicts_ultimacy
+        triRealizableS triImpersonalCondT richPriority ExtCarrier.subordinate hExt hIndep hUlt
+  exact ⟨hExt, hImp, hNat, hNotNec, hGuided, hSymm, hNotUlt⟩
+
+noncomputable def triDialecticalEngagement : DialecticalEngagement triRealizableS richPriority where
+  disputeNode := true
   actual_instantiated := trivial
-  revisable_verdict := ⟨false, trivial, by decide⟩
-  upholds_explanation := fun _ _ _ => ⟨dualWorldT, rfl, fun _ hn => by cases hn⟩
+  revisable_verdict := ⟨TriWorld.w1, Or.inr rfl, by decide⟩
+  upholds_explanation := fun _ _ _ => ⟨triRichT, rfl, fun _ hn => by cases hn⟩
 
-theorem dualWorldT_witness_explains (w : Bool) :
-    ExplainsOutcomeAt dualWorldS dualWorldT witnessPriority w (SystemOutcomeAt dualWorldS w) := by
-  have hAccess : ∀ n : Unit, HasFoundationalCausalAccess dualWorldS dualWorldT witnessPriority n := by
+theorem triRichT_explains_w01 (w : TriWorld) (hAcc : triRealizableS.Accessible TriWorld.w0 w) :
+    ExplainsOutcomeAt triRealizableS triRichT richPriority w (SystemOutcomeAt triRealizableS w) := by
+  have hAccess : ∀ n : Bool, HasFoundationalCausalAccess triRealizableS triRichT richPriority n := by
     intro n
-    cases n
-    refine ⟨(), rfl, (), fun ⟨_, ha⟩ => ha, witnessPriority.candidate_node (), Or.inl rfl⟩
-  have hCoherence : CausalDeterminationCoherence dualWorldS dualWorldT witnessPriority := by
+    refine ⟨ExtCarrier.apex, rfl, n, fun ⟨_, ha⟩ => ha, richPriority.apex_node n, Or.inl rfl⟩
+  have hCoherence : CausalDeterminationCoherence triRealizableS triRichT richPriority := by
     intro w' out hDet
     left
     cases w' with
-    | false =>
-      dsimp [dualWorldT, dualChoosesOutcomeAt] at hDet
-      rw [outcome_dual_false] at hDet
-      exact ⟨trivial, hDet, fun b _ => hAccess b, hAccess⟩
-    | true =>
-      dsimp [dualWorldT, dualChoosesOutcomeAt] at hDet
-      rw [outcome_dual_true] at hDet
-      exact ⟨trivial, hDet, fun b _ => hAccess b, hAccess⟩
-  cases w with
-  | false =>
-    refine ⟨trivial, rfl, rfl, ⟨(), rfl, witnessPriority.candidate_totality ()⟩, ?_, hCoherence⟩
-    exact ⟨trivial, Or.inl ⟨trivial, outcome_dual_false, hAccess⟩⟩
-  | true =>
-    refine ⟨trivial, rfl, rfl, ⟨(), rfl, witnessPriority.candidate_totality ()⟩, ?_, hCoherence⟩
-    exact ⟨trivial, Or.inl ⟨trivial, outcome_dual_true, hAccess⟩⟩
+    | w0 =>
+      dsimp [triRichT, triChoosesOutcomeAt] at hDet
+      rw [hDet]
+      exact ⟨trivial, rfl, fun b _ => hAccess b, hAccess⟩
+    | w1 =>
+      dsimp [triRichT, triChoosesOutcomeAt] at hDet
+      rw [hDet]
+      exact ⟨trivial, rfl, fun b _ => hAccess b, hAccess⟩
+    | w2 =>
+      exact False.elim hDet
+  rcases hAcc with rfl | rfl
+  · refine ⟨trivial, rfl, outcome_triRealizable_w0, ⟨ExtCarrier.apex, rfl, richPriority.apex_totality⟩, ?_, hCoherence⟩
+    exact ⟨trivial, Or.inl ⟨trivial, outcome_triRealizable_w0, hAccess⟩⟩
+  · refine ⟨trivial, rfl, outcome_triRealizable_w1, ⟨ExtCarrier.apex, rfl, richPriority.apex_totality⟩, ?_, hCoherence⟩
+    exact ⟨trivial, Or.inl ⟨trivial, outcome_triRealizable_w1, hAccess⟩⟩
 
-theorem dualWorldT_frame_correspondence :
-    FrameAgentialActionCorrespondence unitActionFrame dualWorldS dualWorldT := by
-  have hPerson : unitActionFrame.Person () :=
-    ⟨True, False, trivial, trivial, fun ⟨_, hf⟩ => hf⟩
-  have hActIff : ∀ (w : dualWorldS.World) (out : Option (dualWorldS.Node → Bool)),
-      dualWorldT.DeterminesOutcomeAt dualWorldT.ground w out ↔
-        (out = SystemOutcomeAt dualWorldS w ∧ unitActionFrame.Act () (OutcomeAt dualWorldS w out)) := by
+theorem triImpersonalBlindT_explains_w01 (w : TriWorld) (hAcc : triRealizableS.Accessible TriWorld.w0 w) :
+    ExplainsOutcomeAt triRealizableS triImpersonalBlindT richPriority w (SystemOutcomeAt triRealizableS w) := by
+  have hAccess : ∀ n : Bool, HasFoundationalCausalAccess triRealizableS triImpersonalBlindT richPriority n := by
+    intro n
+    refine ⟨ExtCarrier.apex, rfl, n, fun ⟨_, ha⟩ => ha, richPriority.apex_node n, Or.inl rfl⟩
+  have hCoherence : CausalDeterminationCoherence triRealizableS triImpersonalBlindT richPriority := by
+    intro w' out hDet
+    left
+    cases w' with
+    | w0 =>
+      dsimp [triImpersonalBlindT, triChoosesOutcomeAt] at hDet
+      rw [hDet]
+      exact ⟨trivial, rfl, fun b _ => hAccess b, hAccess⟩
+    | w1 =>
+      dsimp [triImpersonalBlindT, triChoosesOutcomeAt] at hDet
+      rw [hDet]
+      exact ⟨trivial, rfl, fun b _ => hAccess b, hAccess⟩
+    | w2 =>
+      exact False.elim hDet
+  rcases hAcc with rfl | rfl
+  · refine ⟨trivial, rfl, outcome_triRealizable_w0, ⟨ExtCarrier.apex, rfl, richPriority.apex_totality⟩, ?_, hCoherence⟩
+    exact ⟨trivial, Or.inl ⟨trivial, outcome_triRealizable_w0, hAccess⟩⟩
+  · refine ⟨trivial, rfl, outcome_triRealizable_w1, ⟨ExtCarrier.apex, rfl, richPriority.apex_totality⟩, ?_, hCoherence⟩
+    exact ⟨trivial, Or.inl ⟨trivial, outcome_triRealizable_w1, hAccess⟩⟩
+
+theorem triRichT_frame_correspondence :
+    FrameAgentialActionCorrespondence triActionFrame triRealizableS triRichT := by
+  have hPerson : triActionFrame.Person () :=
+    ⟨fun w => w = TriWorld.w0, fun w => w = TriWorld.w1,
+      ⟨TriWorld.w0, Or.inl rfl, rfl⟩,
+      ⟨TriWorld.w1, Or.inr rfl, rfl⟩,
+      fun w ⟨h0, h1⟩ => by rw [h0] at h1; cases h1⟩
+  let emb : Option (triRealizableS.Node → Bool) → (TriWorld → Prop) :=
+    fun out w => SystemOutcomeAt triRealizableS w = out
+  let hReal : FrameAgentialActionRealization triActionFrame triRealizableS triRichT () := {
+    embed := emb
+    embed_incompatible := fun out₁ out₂ hNe w ⟨h1, h2⟩ => hNe (h1.symm.trans h2)
+    originating_act := fun w out hDet => by
+      cases w with
+      | w0 =>
+        have hEq : out = some triCfg0 := hDet
+        subst hEq
+        exact ⟨⟨TriWorld.w0, Or.inl rfl, outcome_triRealizable_w0⟩,
+          TriWorld.w0, TriWorld.w0, Or.inl rfl, outcome_triRealizable_w0⟩
+      | w1 =>
+        have hEq : out = some triCfg1 := hDet
+        subst hEq
+        exact ⟨⟨TriWorld.w1, Or.inr rfl, outcome_triRealizable_w1⟩,
+          TriWorld.w0, TriWorld.w1, Or.inr rfl, outcome_triRealizable_w1⟩
+      | w2 =>
+        exact False.elim hDet
+    contrastive_alternative := fun _ _ out_act _ _ hOutAct _ =>
+      ⟨TriWorld.w0, Or.inl rfl, hOutAct.symm⟩
+    actual_contrastive_alternative := fun w_alt hAcc _ =>
+      ⟨w_alt, hAcc, rfl⟩
+    choice_reflection := fun w out _ hOutW _ hAct _ => by
+      obtain ⟨⟨w', h01, hOutW'⟩, _⟩ := hAct
+      cases w with
+      | w0 =>
+        dsimp [triRichT, triChoosesOutcomeAt]
+        exact hOutW.symm.trans outcome_triRealizable_w0
+      | w1 =>
+        dsimp [triRichT, triChoosesOutcomeAt]
+        exact hOutW.symm.trans outcome_triRealizable_w1
+      | w2 =>
+        rw [outcome_triRealizable_w2] at hOutW
+        dsimp [emb] at hOutW'
+        rcases h01 with rfl | rfl
+        · rw [outcome_triRealizable_w0] at hOutW'
+          have hEq := hOutW'.trans hOutW.symm
+          injection hEq with hCfg
+          exact False.elim (triCfg0_ne_triCfg2 hCfg)
+        · rw [outcome_triRealizable_w1] at hOutW'
+          have hEq := hOutW'.trans hOutW.symm
+          injection hEq with hCfg
+          exact False.elim (triCfg1_ne_triCfg2 hCfg)
+  }
+  have hActIff : ∀ (w : triRealizableS.World) (out : Option (triRealizableS.Node → Bool)),
+      triRichT.DeterminesOutcomeAt triRichT.ground w out ↔
+        (out = SystemOutcomeAt triRealizableS w ∧ triActionFrame.Act () (hReal.embed out)) := by
     intro w out
     constructor
     · intro hDet
-      have hOut : out = SystemOutcomeAt dualWorldS w := hDet
-      exact ⟨hOut, trivial, (), (), hOut.symm⟩
-    · intro ⟨hOut, _⟩
-      exact hOut
-  have hReal : FrameAgentialActionRealization unitActionFrame dualWorldS dualWorldT () := {
-    originating_act := fun w out hDet => ⟨trivial, (), (), hDet.symm⟩
-    contrastive_alternative := fun _ _ _ _ _ _ _ => trivial
-    actual_contrastive_alternative := fun _ _ _ => trivial
-    choice_reflection := fun w out _ _ _ _ hAct _ => by
-      obtain ⟨_, _, _, hInit⟩ := hAct
-      exact hInit.symm
-  }
-  have hDetAct : dualWorldT.DeterminesOutcomeAt dualWorldT.ground dualWorldS.actualWorld
-      (some (dualWorldS.ConfigurationIn dualWorldS.actualWorld)) := by
-    dsimp [dualWorldT, dualChoosesOutcomeAt]
-    exact outcome_dual_true.symm
-  exact FrameAgentialActionCorrespondence.mk () hPerson hActIff hReal hDetAct
+      cases w with
+      | w0 =>
+        have hEq : out = some triCfg0 := hDet
+        subst hEq
+        exact ⟨outcome_triRealizable_w0.symm, hReal.originating_act TriWorld.w0 (some triCfg0) rfl⟩
+      | w1 =>
+        have hEq : out = some triCfg1 := hDet
+        subst hEq
+        exact ⟨outcome_triRealizable_w1.symm, hReal.originating_act TriWorld.w1 (some triCfg1) rfl⟩
+      | w2 => exact False.elim hDet
+    · intro ⟨hOut, hAct⟩
+      obtain ⟨⟨w', h01, hOutW'⟩, _⟩ := hAct
+      cases w with
+      | w0 =>
+        dsimp [triRichT, triChoosesOutcomeAt]
+        exact hOut.trans outcome_triRealizable_w0
+      | w1 =>
+        dsimp [triRichT, triChoosesOutcomeAt]
+        exact hOut.trans outcome_triRealizable_w1
+      | w2 =>
+        rw [outcome_triRealizable_w2] at hOut
+        dsimp [hReal, emb] at hOutW'
+        rcases h01 with rfl | rfl
+        · rw [outcome_triRealizable_w0] at hOutW'
+          have hEq := hOutW'.trans hOut
+          injection hEq with hCfg
+          exact False.elim (triCfg0_ne_triCfg2 hCfg)
+        · rw [outcome_triRealizable_w1] at hOutW'
+          have hEq := hOutW'.trans hOut
+          injection hEq with hCfg
+          exact False.elim (triCfg1_ne_triCfg2 hCfg)
+  have hDetAct : triRichT.DeterminesOutcomeAt triRichT.ground triRealizableS.actualWorld
+      (some (triRealizableS.ConfigurationIn triRealizableS.actualWorld)) := by
+    dsimp [triRichT, triChoosesOutcomeAt, triRealizableS]
+  exact FrameAgentialActionCorrespondence.mk () hReal hPerson hActIff hDetAct
+
+private theorem triWitness_hNonBruteDiff :
+    (∃ (T₀ : CandidateGround triRealizableS) (e₀ : T₀.ExtEntity),
+      T₀.ground = GroundIdentity.external e₀ ∧
+      T₀.GroundsConcreteActuality T₀.ground triRealizableS.actualWorld) →
+    ∃ T : CandidateGround triRealizableS,
+      (T = triRichT ∨ T = triImpersonalBlindT) ∧
+      T.GroundsConcreteActuality T.ground triRealizableS.actualWorld ∧
+      ∀ w_alt : triRealizableS.World, triRealizableS.Accessible triRealizableS.actualWorld w_alt →
+        (¬ triRealizableS.InstantiatedIn w_alt ∨
+          triRealizableS.ConfigurationIn w_alt ≠ triRealizableS.ConfigurationIn triRealizableS.actualWorld) →
+        T.ProvidesContrastiveJustification T.ground triRealizableS.actualWorld w_alt := by
+  intro _
+  refine ⟨triRichT, Or.inl rfl, rfl, ?_⟩
+  intro w_alt hAcc hDiv
+  rcases hAcc with rfl | rfl
+  · rcases hDiv with hNotInst | hCfgNe
+    · exact False.elim (hNotInst trivial)
+    · exact False.elim (hCfgNe rfl)
+  · exact triProvidesJust_w0_w1
+
+private theorem triWitness_hSymm :
+    ∀ T : CandidateGround triRealizableS, (T = triRichT ∨ T = triImpersonalBlindT) →
+      ExplanatorySymmetryPrinciple triRealizableS T richPriority := by
+  intro T hT e _ hImp _ _ hGuided
+  rcases hT with rfl | rfl
+  · exact False.elim (hImp triRichT_personal)
+  · have hDiff : triRealizableS.ConfigurationIn TriWorld.w1 ≠ triRealizableS.ConfigurationIn triRealizableS.actualWorld := by
+      dsimp [triRealizableS]; exact triCfg0_ne_triCfg1.symm
+    exact False.elim (hGuided TriWorld.w1 (Or.inr rfl) (Or.inr hDiff))
+
+private theorem triWitness_hCond :
+    ∀ T : CandidateGround triRealizableS, (T = triRichT ∨ T = triImpersonalBlindT) →
+      DeterminationAsOnticCondition triRealizableS T richPriority := by
+  intro T hT hCRD
+  rcases hT with rfl | rfl
+  · rcases hCRD with h1 | h2
+    · have hChoice := h1.2.2 TriWorld.w1 (Or.inr rfl) (fun h => by cases h) triRichT_favor_w0_w1
+      exact False.elim (hChoice ⟨some triCfg1, rfl⟩)
+    · have hChoice := h2.rational_governance.2.2 TriWorld.w1 (Or.inr rfl) (fun h => by cases h) triRichT_favor_w0_w1
+      exact False.elim (hChoice ⟨some triCfg1, rfl⟩)
+  · rcases hCRD with h1 | h2
+    · exact False.elim (h1.2.1 TriWorld.w0 (some triCfg0) rfl TriWorld.w1 (Or.inr rfl) (fun h => by cases h))
+    · exact False.elim (h2.rational_governance.2.1 TriWorld.w0 (some triCfg0) rfl TriWorld.w1 (Or.inr rfl) (fun h => by cases h))
+
+private theorem triWitness_hMed :
+    ∀ T : CandidateGround triRealizableS, (T = triRichT ∨ T = triImpersonalBlindT) →
+      MediatedExplanatoryScope triRealizableS T richPriority := by
+  intro T hT hAgent _ _ w_alt _ T' hExpT'
+  rcases hT with rfl | rfl
+  · obtain ⟨e', hExt', hCandTot⟩ := hExpT'.2.2.2.1
+    obtain ⟨he, hApexOrSub⟩ := richPriority_cand_tot_ext hCandTot
+    have hUngApex : IsUngroundedInPriority richPriority ExtCarrier.apex := fun x hx => by cases hx
+    refine ⟨he, e', ExtCarrier.apex, hExt', rfl, hCandTot, hUngApex, ?_⟩
+    rcases hApexOrSub with hApex | hSub
+    · exact Or.inl hApex
+    · right
+      have hPath : PriorityPath richPriority ExtCarrier
+          (CandidateOnticItem.candidate ExtCarrier.apex)
+          (CandidateOnticItem.candidate (he ▸ e')) := by
+        rw [hSub]
+        exact PriorityPath.single _ _ richPriority.apex_subordinate
+      exact hPath
+  · exact False.elim (triImpersonalBlindT_impersonal hAgent)
+
+private theorem triWitness_hTrans :
+    ∀ T : CandidateGround triRealizableS, (T = triRichT ∨ T = triImpersonalBlindT) →
+      ExplanatoryTransmission triRealizableS T richPriority := by
+  intro T hT _ w_alt hAcc _ _
+  rcases hT with rfl | rfl
+  · exact triRichT_explains_w01 w_alt hAcc
+  · exact triImpersonalBlindT_explains_w01 w_alt hAcc
 
 /-- MASTER METATHEOREM NON-VACUITY WITNESS (0 Declared Axioms):
-    Directly invokes `pure_frame_dialectical_derives_free_personal_source` on concrete
-    `unitActionFrame`, `dualWorldS`, `witnessPriority`, and `dualWorldT`, proving constructively
-    that ALL master hypotheses—together with `RealLivingSystem dualWorldS`—are jointly
-    satisfiable and yield a concrete `FreePersonalSource`, `PureClassicalDivineReality`,
-    `DivineSupremeGoodness`, `RealCreaturelyFreedom`, and `EvilPermittedForCreature`. -/
+    Directly invokes `pure_frame_dialectical_derives_free_personal_source` on the
+    non-degenerate intensional `triActionFrame`, 3-world `triRealizableS`, 2-element
+    `ExtCarrier` (`richPriority`), and `IsOnticGround := fun T => T = triRichT ∨ T = triImpersonalBlindT`,
+    discharging `ImpersonalAseityPreservesNature` actively on `triImpersonalBlindT` (no `False.elim`),
+    and extracting unconditional simplicity, unicity, anti-privation, anti-malice,
+    `PerfectRationalGoodness`, and asymmetric `StrictReasonsFavor w0 w2`. -/
 theorem master_deduction_non_vacuity_witness :
-    let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-      fun w _ => dualWorldS.ConfigurationIn w () = true
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+      fun w n => triRealizableS.ConfigurationIn w n = true
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      (∀ n : dualWorldS.Node, ¬ CreaturelyAutonomousSufficiency dualWorldS witnessPriority T.ExtEntity n) ∧
-      (∃ n_life : dualWorldS.Node,
-        RealCreaturelyFreedom dualWorldS n_life ∧
-        EvilPermittedForCreature dualWorldS Aligned n_life) := by
-  let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-    fun w _ => dualWorldS.ConfigurationIn w () = true
-  have hObj : ∀ n : dualWorldS.Node, ObjectiveNormativeOrder dualWorldS Aligned n := by
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      (∀ n : triRealizableS.Node, ¬ CreaturelyAutonomousSufficiency triRealizableS richPriority T.ExtEntity n) ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      (∃ n_life : triRealizableS.Node,
+        RealCreaturelyFreedom triRealizableS n_life ∧
+        EvilPermittedForCreature triRealizableS Aligned n_life) := by
+  let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+    fun w n => triRealizableS.ConfigurationIn w n = true
+  have hObj : ∀ n : triRealizableS.Node, ObjectiveNormativeOrder triRealizableS Aligned n := by
     intro n w₁ w₂ _ _ hNe ⟨hA₁, hA₂⟩
-    cases n
     exact hNe (hA₁.trans hA₂.symm)
   have hRes := pure_frame_dialectical_derives_free_personal_source
-    unitActionFrame dualWorldS witnessPriority (fun T => T = dualWorldT) Aligned
-    witnessPriority_wf (fun Ext => witnessPriority_trans Ext) witness_node_totality
-    dualDialecticalEngagement
-    (fun _ => ⟨dualWorldT, rfl, rfl, fun _ _ _ => trivial⟩)
-    (by intro T hT n hn; subst hT; cases hn)
-    (by intro T hT e _; subst hT; exact witnessPriority.candidate_totality e)
-    (by intro T hT e w₀ _ _ _ hNotEx; subst hT; exact False.elim (hNotEx trivial))
-    (by intro T hT hImp _; subst hT; exact False.elim (hImp dualWorldT_personal))
-    (by intro T hT e _ hImp _ _ _; subst hT; exact False.elim (hImp dualWorldT_personal))
+    triActionFrame triRealizableS richPriority
+    (fun T => T = triRichT ∨ T = triImpersonalBlindT) Aligned
+    richPriority_wf (fun Ext => richPriority_trans Ext) richPriority_node_totality
+    triDialecticalEngagement
+    triWitness_hNonBruteDiff
+    (by intro T hT n hn; rcases hT with rfl | rfl <;> cases hn)
+    (by intro T hT e he; rcases hT with rfl | rfl <;> cases he <;> exact richPriority.apex_totality)
+    (by intro T hT e w₀ _ _ _ hNotEx; rcases hT with rfl | rfl <;> exact False.elim (hNotEx trivial))
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hSymm
+    (by intro T hT; rcases hT with rfl | rfl <;> exact ⟨rfl, fun e he ⟨hCond, _⟩ => by cases he; cases hCond⟩)
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hCond
     (by
-      intro T hT; subst hT
-      refine ⟨rfl, ?_⟩
-      intro e _ ⟨hCond, _⟩
-      cases hCond)
-    (by intro T hT _ _; subst hT; exact dualWorldT_nature_invariant)
+      intro T hT
+      rcases hT with rfl | rfl <;>
+        exact ⟨fun a b h => False.elim h,
+          fun e he b _ => by cases he; exact richPriority.apex_node b,
+          fun e he => by cases he; exact richPriority.apex_totality⟩)
+    (fun w_alt hAcc => ⟨triRichT, triRichT_explains_w01 w_alt hAcc⟩)
+    triWitness_hMed
+    triWitness_hTrans
     (by
-      intro T hT hCRD; subst hT
-      rcases hCRD with h1 | h2
-      · have hChoice := h1.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩)
-      · have hChoice := h2.rational_governance.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩))
+      intro T hT
+      rcases hT with rfl | rfl
+      · exact triRichT_reason_guided_bridge
+      · intro hAgent _; exact False.elim (triImpersonalBlindT_impersonal hAgent))
     (by
-      intro T hT; subst hT
-      refine ⟨fun a b h => False.elim h, ?_, ?_⟩
-      · intro e _ b; cases b; intro _; exact witnessPriority.candidate_node e
-      · intro e _; exact witnessPriority.candidate_totality e)
-    (fun w_alt _ => ⟨dualWorldT, dualWorldT_witness_explains w_alt⟩)
-    (by
-      intro T hT _ _ _ w_alt _ T' hExpT'
-      subst hT
-      obtain ⟨e', hExt', hCandTot⟩ := hExpT'.2.2.2.1
-      obtain ⟨he, heUnit⟩ := witnessPriority_cand_tot_unit hCandTot
-      refine ⟨he, e', (), hExt', rfl, hCandTot, ?_, Or.inl heUnit⟩
-      intro x hx
-      cases hx)
-    (by
-      intro T hT _ w_alt _ _
-      subst hT
-      exact dualWorldT_witness_explains w_alt)
-    (by intro T hT _ _ _ _; subst hT; trivial)
-    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
+      intro T hT hAgent
+      rcases hT with rfl | rfl
+      · exact triRichT_frame_correspondence
+      · exact False.elim (triImpersonalBlindT_impersonal hAgent))
+    (by intro T hT e q he hPrio; rcases hT with rfl | rfl <;> (cases he; cases hPrio))
+    (by intro T hT; rcases hT with rfl | rfl <;> exact richPriority_indiv)
     hObj
-  obtain ⟨T, e, _hOntic, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, _hParts, hUndeMalum⟩ := hRes
-  have hLife : RealLivingSystem dualWorldS := ⟨trivial, (), false, trivial, trivial, by decide⟩
-  exact ⟨T, e, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hUndeMalum hLife⟩
+  obtain ⟨T, e, hOntic, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hUndeMalum⟩ := hRes
+  have hStrict02 : StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 := by
+    rcases hOntic with rfl | rfl
+    · exact triRichT_strict_favor_w0_w2
+    · exact False.elim (triImpersonalBlindT_impersonal hFPS.is_agent)
+  have hLife : RealLivingSystem triRealizableS :=
+    ⟨trivial, true, TriWorld.w1, Or.inr rfl, trivial, by decide⟩
+  exact ⟨triActionFrame_non_degenerate, triActionFrame_rejects_inferior,
+    T, e, hExt, hFPS, hPureDiv, hStrict02, hSimple, hUnicity, hNoAuto,
+    hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hUndeMalum hLife⟩
 
 /-!
 --------------------------------------------------------------------------------
@@ -3825,7 +4328,7 @@ Unifies `RetorsiveBridgeInvestigation` directly with `RealLivingSystem`,
      to ask the final "why?", which forfeits explanatory argumentation (`∀ D, False`).
 4. `final_fork_non_vacuity_witness`:
    Concrete 0-axiom model invoking `the_final_fork_god_or_refusal_of_intelligibility` from
-   a concrete anchored rational thinker on `dualWorldS` straight through to Branch A.
+   a concrete anchored rational thinker on `triRealizableS` straight through to Branch A.
 --------------------------------------------------------------------------------
 -/
 
@@ -4017,6 +4520,10 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
       FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority)
     (hObj : ∀ n : S.Node, ObjectiveNormativeOrder S AlignedWithOrder n)
     (hRealHarm : RealEvilRequiresPossibleSuffering S AlignedWithOrder SuffersAt) :
     (¬ RetorsiveBridgeInvestigation.MechanicallyForced M s M.actualWorld p ∧
@@ -4035,10 +4542,12 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
         DivineSimplicity S T ∧
         FoundationalGroundUnicity S T ∧
         (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-        (CompositeAgencyTrilemma S T ConstitutivePriority →
-          ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-          IsMereologicallySimple ConstitutivePriority e ∧
-          IsUngroundedInPriority ConstitutivePriority e) ∧
+        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+        IsMereologicallySimple ConstitutivePriority e ∧
+        IsUngroundedInPriority ConstitutivePriority e ∧
+        (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+        ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+        ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
         ¬ ModalCollapse S ∧
         ¬ DeisticWithdrawal S ConstitutivePriority) ∨
      (¬ OnticModalityPrinciple S ConstitutivePriority ∧
@@ -4056,14 +4565,16 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
   by_cases hOntic : OnticModalityPrinciple S ConstitutivePriority
   · left
     obtain ⟨D, _hDisp⟩ := hDialFn hOntic
-    obtain ⟨T, e, hOnticT, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts, _hUnde⟩ :=
+    obtain ⟨T, e, hOnticT, hExt, _hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+        hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, _hUnde⟩ :=
       pure_frame_dialectical_derives_free_personal_source
         F S ConstitutivePriority IsOnticGround AlignedWithOrder
         prior_wf prior_trans hConstitutiveOfTotality D hNonBruteDiff
         hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
         hSymmPrinciple hUlt hPersonalNature hCond hCausal
-        hUniversalPSR hMed hTrans hReasons hFrameCorr hObj
-    refine ⟨hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts,
+        hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv hObj
+    refine ⟨hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice,
       free_personal_source_escapes_modal_collapse S T hFPS,
       deistic_withdrawal_destroys_rational_dispute S ConstitutivePriority prior_wf prior_trans
         hConstitutiveOfTotality D⟩
@@ -4071,37 +4582,47 @@ theorem the_final_fork_god_or_refusal_of_intelligibility
     exact ⟨hOntic, fun D => abandoning_explanation_forfeits_argumentation S ConstitutivePriority D hOntic⟩
 
 /-- END-TO-END 0-AXIOM NON-VACUITY WITNESS FOR THE FINAL FORK:
-    Constructs a concrete anchored actual rational judge in `dualWorldS` with non-padded
-    harm/suffering (`SuffersAt`), invokes `the_final_fork_god_or_refusal_of_intelligibility`,
-    rules out Branch B via `dualDialecticalEngagement.upholds_explanation`, and extracts a
-    concrete Branch A witness with ZERO declared global axioms. -/
+    Constructs a concrete anchored actual rational judge in `triRealizableS` with non-padded
+    harm/suffering (`SuffersAt`), non-degenerate `triActionFrame`, 2-element `ExtCarrier`
+    (`richPriority`), and `IsOnticGround := fun T => T = triRichT ∨ T = triImpersonalBlindT`,
+    invokes `the_final_fork_god_or_refusal_of_intelligibility`, rules out Branch B via
+    `triDialecticalEngagement.upholds_explanation`, and extracts a concrete Branch A witness
+    with unconditional simplicity, unicity, anti-privation, anti-malice, and ZERO declared axioms. -/
 theorem final_fork_non_vacuity_witness :
-    let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-      fun w _ => dualWorldS.ConfigurationIn w () = true
-    let Suffers : dualWorldS.World → dualWorldS.Node → Prop :=
+    let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+      fun w n => triRealizableS.ConfigurationIn w n = true
+    let Suffers : triRealizableS.World → triRealizableS.Node → Prop :=
       fun w n => ¬ Aligned w n
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      (∀ n : dualWorldS.Node, ¬ CreaturelyAutonomousSufficiency dualWorldS witnessPriority T.ExtEntity n) ∧
-      RealLivingSystem dualWorldS ∧
-      RealCreaturelyFreedom dualWorldS () ∧
-      EvilPermittedForCreature dualWorldS Aligned () ∧
-      SufferingPermitted dualWorldS Suffers ∧
-      ¬ ModalCollapse dualWorldS ∧
-      ¬ DeisticWithdrawal dualWorldS witnessPriority := by
-  let Aligned : dualWorldS.World → dualWorldS.Node → Prop :=
-    fun w _ => dualWorldS.ConfigurationIn w () = true
-  let Suffers : dualWorldS.World → dualWorldS.Node → Prop :=
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      (∀ n : triRealizableS.Node, ¬ CreaturelyAutonomousSufficiency triRealizableS richPriority T.ExtEntity n) ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      RealLivingSystem triRealizableS ∧
+      RealCreaturelyFreedom triRealizableS true ∧
+      EvilPermittedForCreature triRealizableS Aligned true ∧
+      SufferingPermitted triRealizableS Suffers ∧
+      ¬ ModalCollapse triRealizableS ∧
+      ¬ DeisticWithdrawal triRealizableS richPriority := by
+  let Aligned : triRealizableS.World → triRealizableS.Node → Prop :=
+    fun w n => triRealizableS.ConfigurationIn w n = true
+  let Suffers : triRealizableS.World → triRealizableS.Node → Prop :=
     fun w n => ¬ Aligned w n
-  have hObj : ∀ n : dualWorldS.Node, ObjectiveNormativeOrder dualWorldS Aligned n := by
+  have hObj : ∀ n : triRealizableS.Node, ObjectiveNormativeOrder triRealizableS Aligned n := by
     intro n w₁ w₂ _ _ hNe ⟨hA₁, hA₂⟩
-    cases n
     exact hNe (hA₁.trans hA₂.symm)
-  have hRealHarm : RealEvilRequiresPossibleSuffering dualWorldS Aligned Suffers :=
+  have hRealHarm : RealEvilRequiresPossibleSuffering triRealizableS Aligned Suffers :=
     fun _ n _ hPriv => ⟨n, hPriv.2⟩
   let M : RetorsiveBridgeInvestigation.ModalEpistemicContext Unit := {
     World := Bool
@@ -4156,12 +4677,12 @@ theorem final_fork_non_vacuity_witness :
       · exact Or.inl ⟨rfl, rfl⟩
       · exact False.elim (hNe rfl)
   }
-  let anchor : ConcreteEpistemicAnchor dualWorldS M () True := {
-    judgeNode := ()
-    mapWorld := fun w => w
+  let anchor : ConcreteEpistemicAnchor triRealizableS M () True := {
+    judgeNode := true
+    mapWorld := fun w => if w then TriWorld.w0 else TriWorld.w1
     actual_maps := rfl
     actual_instantiated := trivial
-    accessible_maps := fun _ _ => trivial
+    accessible_maps := fun w' _ => by cases w' <;> simp [triRealizableS]
     instantiated_maps := fun _ _ => trivial
     polar_reflects_state := by
       intro w₁ w₂ hPolar
@@ -4170,53 +4691,53 @@ theorem final_fork_non_vacuity_witness :
       · subst h1; subst h2; decide
   }
   have hFork := the_final_fork_god_or_refusal_of_intelligibility
-    unitActionFrame dualWorldS witnessPriority (fun T => T = dualWorldT) Aligned Suffers
-    witnessPriority_wf (fun Ext => witnessPriority_trans Ext) witness_node_totality
+    triActionFrame triRealizableS richPriority
+    (fun T => T = triRichT ∨ T = triImpersonalBlindT) Aligned Suffers
+    richPriority_wf (fun Ext => richPriority_trans Ext) richPriority_node_totality
     J_act anchor
-    (fun _ => ⟨dualWorldT, rfl, rfl, fun _ _ _ => trivial⟩)
-    (by intro T hT n hn; subst hT; cases hn)
-    (by intro T hT e _; subst hT; exact witnessPriority.candidate_totality e)
-    (by intro T hT e w₀ _ _ _ hNotEx; subst hT; exact False.elim (hNotEx trivial))
-    (by intro T hT hImp _; subst hT; exact False.elim (hImp dualWorldT_personal))
-    (by intro T hT e _ hImp _ _ _; subst hT; exact False.elim (hImp dualWorldT_personal))
+    triWitness_hNonBruteDiff
+    (by intro T hT n hn; rcases hT with rfl | rfl <;> cases hn)
+    (by intro T hT e he; rcases hT with rfl | rfl <;> cases he <;> exact richPriority.apex_totality)
+    (by intro T hT e w₀ _ _ _ hNotEx; rcases hT with rfl | rfl <;> exact False.elim (hNotEx trivial))
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hSymm
+    (by intro T hT; rcases hT with rfl | rfl <;> exact ⟨rfl, fun e he ⟨hCond, _⟩ => by cases he; cases hCond⟩)
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hCond
     (by
-      intro T hT; subst hT
-      refine ⟨rfl, ?_⟩
-      intro e _ ⟨hCond, _⟩
-      cases hCond)
-    (by intro T hT _ _; subst hT; exact dualWorldT_nature_invariant)
+      intro T hT
+      rcases hT with rfl | rfl <;>
+        exact ⟨fun a b h => False.elim h,
+          fun e he b _ => by cases he; exact richPriority.apex_node b,
+          fun e he => by cases he; exact richPriority.apex_totality⟩)
+    (fun w_alt hAcc => ⟨triRichT, triRichT_explains_w01 w_alt hAcc⟩)
+    triWitness_hMed
+    triWitness_hTrans
     (by
-      intro T hT hCRD; subst hT
-      rcases hCRD with h1 | h2
-      · have hChoice := h1.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩)
-      · have hChoice := h2.rational_governance.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩))
+      intro T hT
+      rcases hT with rfl | rfl
+      · exact triRichT_reason_guided_bridge
+      · intro hAgent _; exact False.elim (triImpersonalBlindT_impersonal hAgent))
     (by
-      intro T hT; subst hT
-      refine ⟨fun a b h => False.elim h, ?_, ?_⟩
-      · intro e _ b; cases b; intro _; exact witnessPriority.candidate_node e
-      · intro e _; exact witnessPriority.candidate_totality e)
-    (fun w_alt _ => ⟨dualWorldT, dualWorldT_witness_explains w_alt⟩)
-    (by
-      intro T hT _ _ _ w_alt _ T' hExpT'
-      subst hT
-      obtain ⟨e', hExt', hCandTot⟩ := hExpT'.2.2.2.1
-      obtain ⟨he, heUnit⟩ := witnessPriority_cand_tot_unit hCandTot
-      refine ⟨he, e', (), hExt', rfl, hCandTot, ?_, Or.inl heUnit⟩
-      intro x hx
-      cases hx)
-    (by
-      intro T hT _ w_alt _ _
-      subst hT
-      exact dualWorldT_witness_explains w_alt)
-    (by intro T hT _ _ _ _; subst hT; trivial)
-    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
+      intro T hT hAgent
+      rcases hT with rfl | rfl
+      · exact triRichT_frame_correspondence
+      · exact False.elim (triImpersonalBlindT_impersonal hAgent))
+    (by intro T hT e q he hPrio; rcases hT with rfl | rfl <;> (cases he; cases hPrio))
+    (by intro T hT; rcases hT with rfl | rfl <;> exact richPriority_indiv)
     hObj hRealHarm
   obtain ⟨⟨_hNF, _hNC, _hLF, hCF, hLife, hEvil, hSuff⟩, hBranch⟩ := hFork
-  rcases hBranch with ⟨_hOntic, T, e, _hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, _hParts, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
-  · exact ⟨T, e, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hLife, hCF, hEvil, hSuff, hNoCollapse, hNoDeism⟩
-  · exact False.elim (hNotOntic dualDialecticalEngagement.upholds_explanation)
+  rcases hBranch with ⟨_hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
+  · have hStrict02 : StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 := by
+      rcases hOnticT with rfl | rfl
+      · exact triRichT_strict_favor_w0_w2
+      · exact False.elim (triImpersonalBlindT_impersonal hFPS.is_agent)
+    exact ⟨triActionFrame_non_degenerate, triActionFrame_rejects_inferior,
+      T, e, hExt, hFPS, hPureDiv, hStrict02, hSimple, hUnicity, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice,
+      hLife, hCF, hEvil, hSuff, hNoCollapse, hNoDeism⟩
+  · exact False.elim (hNotOntic triDialecticalEngagement.upholds_explanation)
 
 /-- DIRECT COSMOLOGICAL FINAL FORK — ZERO CREATURELY LIBERTARIAN FREEDOM AND ZERO
     NORMATIVE/MORAL PREMISES REQUIRED (0 AXIOMS):
@@ -4228,8 +4749,9 @@ theorem final_fork_non_vacuity_witness :
     - No intra-systemic `State A → State B` calculation can ever ground the arena `S` or its
       rules (`∀ _, False`, C16);
     - **Branch A (`OnticModalityPrinciple` holds):** The Necessary Free Personal Source MUST
-      exist (`FreePersonalSource`, `PureClassicalDivineReality` with all 14 classical attributes,
-      `DivineSimplicity`, `FoundationalGroundUnicity`, `¬ ModalCollapse`, `¬ DeisticWithdrawal`,
+      exist (`FreePersonalSource`, `PureClassicalDivineReality` with all 14 classical attributes
+      including `PerfectRationalGoodness`, unconditional simplicity, unconditional unicity,
+      unconditional anti-privation & anti-malice, `¬ ModalCollapse`, `¬ DeisticWithdrawal`,
       and `¬ BlindChanceSelection` — luck is excluded by intentional reason-guided selection);
     - **Branch B (`¬ OnticModalityPrinciple`):** Explicitly refuses ultimate ontic explanation
       of the cosmos and its rules (`∀ _ : DialecticalEngagement, False`). -/
@@ -4284,7 +4806,11 @@ theorem direct_cosmological_fork_without_creaturely_freedom
       ReasonGuidedAgencyBridge S T)
     (hFrameCorr : ∀ T : CandidateGround S, IsOnticGround T →
       IsPersonalAgent S T →
-      FrameAgentialActionCorrespondence F S T) :
+      FrameAgentialActionCorrespondence F S T)
+    (hTrilemma : ∀ T : CandidateGround S, IsOnticGround T →
+      CompositeAgencyTrilemma S T ConstitutivePriority)
+    (hIndiv : ∀ T : CandidateGround S, IsOnticGround T →
+      ContrastiveIndividuationPrinciple S.Node T.ExtEntity ConstitutivePriority) :
     (∀ _ : IntraSystemicRuleAndArenaExplanationClaim S ConstitutivePriority, False) ∧
     ((OnticModalityPrinciple S ConstitutivePriority ∧
       ∃ (T : CandidateGround S) (e : T.ExtEntity),
@@ -4296,10 +4822,12 @@ theorem direct_cosmological_fork_without_creaturely_freedom
         FoundationalGroundUnicity S T ∧
         ¬ BlindChanceSelection S T ∧
         (∀ n : S.Node, ¬ CreaturelyAutonomousSufficiency S ConstitutivePriority T.ExtEntity n) ∧
-        (CompositeAgencyTrilemma S T ConstitutivePriority →
-          ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
-          IsMereologicallySimple ConstitutivePriority e ∧
-          IsUngroundedInPriority ConstitutivePriority e) ∧
+        ¬ HasProperConstitutivePart S T ConstitutivePriority ∧
+        IsMereologicallySimple ConstitutivePriority e ∧
+        IsUngroundedInPriority ConstitutivePriority e ∧
+        (∀ e' : T.ExtEntity, IsUngroundedInPriority ConstitutivePriority e' → e' = e) ∧
+        ¬ OntologicalPrivationInGround S T ConstitutivePriority e ∧
+        ¬ DefectiveOrMaliciousGround S T ConstitutivePriority e ∧
         ¬ ModalCollapse S ∧
         ¬ DeisticWithdrawal S ConstitutivePriority) ∨
      (¬ OnticModalityPrinciple S ConstitutivePriority ∧
@@ -4308,86 +4836,97 @@ theorem direct_cosmological_fork_without_creaturely_freedom
       S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality claim, ?_⟩
   by_cases hOntic : OnticModalityPrinciple S ConstitutivePriority
   · left
-    obtain ⟨T, e, hOnticT, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto, hParts⟩ :=
+    obtain ⟨T, e, hOnticT, hExt, hGrounds, hFPS, hPureDiv, hSimple, hUnicity, hNoAuto,
+        hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice⟩ :=
       pure_frame_contingent_system_derives_free_personal_source
         F S ConstitutivePriority IsOnticGround
         prior_wf prior_trans hConstitutiveOfTotality hCont hOntic hNonBruteDiff
         hInternalGroundsTotality hGroundsTotality hContCond hAseityNature
         hSymmPrinciple hUlt hPersonalNature hCond hCausal
-        hUniversalPSR hMed hTrans hReasons hFrameCorr
+        hUniversalPSR hMed hTrans hReasons hFrameCorr hTrilemma hIndiv
     have hNoLuck : ¬ BlindChanceSelection S T :=
       fun hChance => blind_chance_is_not_free_personal_life S T hChance hFPS.selects_intentionally
     have hNoDeism : ¬ DeisticWithdrawal S ConstitutivePriority :=
       fun hDeism => (deistic_withdrawal_reduces_to_cosmic_bruteness
         S ConstitutivePriority prior_wf prior_trans hConstitutiveOfTotality hDeism).2 ⟨T, e, hExt, hGrounds⟩
-    exact ⟨hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, hNoAuto, hParts,
+    exact ⟨hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice,
       free_personal_source_escapes_modal_collapse S T hFPS, hNoDeism⟩
   · right
     exact ⟨hOntic, fun D => abandoning_explanation_forfeits_argumentation S ConstitutivePriority D hOntic⟩
 
 /-- CONSTRUCTIVE 0-AXIOM NON-VACUITY WITNESS FOR THE DIRECT COSMOLOGICAL FORK:
-    Invokes `direct_cosmological_fork_without_creaturely_freedom` directly on `dualWorldS`
-    (WITHOUT constructing any `ActualRationalJudgment`, human libertarian agent, or
-    creaturely `ObjectiveNormativeOrder`), proving that the Direct Cosmological Fork is
-    non-vacuously inhabited with ZERO declared axioms. -/
+    Invokes `direct_cosmological_fork_without_creaturely_freedom` directly on `triRealizableS`
+    with `triActionFrame`, 2-element `ExtCarrier` (`richPriority`), and active impersonal
+    candidate `triImpersonalBlindT` (WITHOUT constructing any `ActualRationalJudgment`, human
+    libertarian agent, or creaturely `ObjectiveNormativeOrder`), proving that the Direct
+    Cosmological Fork is non-vacuously inhabited with ZERO declared axioms. -/
 theorem direct_cosmological_fork_non_vacuity_witness :
-    ∃ (T : CandidateGround dualWorldS) (e : T.ExtEntity),
+    triActionFrame.NonDegenerateFrame ∧
+    (¬ triActionFrame.Means () (fun w => w = TriWorld.w2)) ∧
+    ∃ (T : CandidateGround triRealizableS) (e : T.ExtEntity),
       T.ground = GroundIdentity.external e ∧
-      FreePersonalSource dualWorldS T ∧
-      PureClassicalDivineReality unitActionFrame dualWorldS T ∧
-      DivineSimplicity dualWorldS T ∧
-      FoundationalGroundUnicity dualWorldS T ∧
-      ¬ BlindChanceSelection dualWorldS T ∧
-      ¬ ModalCollapse dualWorldS ∧
-      ¬ DeisticWithdrawal dualWorldS witnessPriority := by
-  have hCont : ContingentSystem dualWorldS :=
-    dialectical_engagement_entails_contingent_system dualWorldS witnessPriority dualDialecticalEngagement
+      FreePersonalSource triRealizableS T ∧
+      PureClassicalDivineReality triActionFrame triRealizableS T ∧
+      StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 ∧
+      DivineSimplicity triRealizableS T ∧
+      FoundationalGroundUnicity triRealizableS T ∧
+      ¬ BlindChanceSelection triRealizableS T ∧
+      ¬ HasProperConstitutivePart triRealizableS T richPriority ∧
+      IsMereologicallySimple richPriority e ∧
+      IsUngroundedInPriority richPriority e ∧
+      (∀ e' : T.ExtEntity, IsUngroundedInPriority richPriority e' → e' = e) ∧
+      ¬ OntologicalPrivationInGround triRealizableS T richPriority e ∧
+      ¬ DefectiveOrMaliciousGround triRealizableS T richPriority e ∧
+      ¬ ModalCollapse triRealizableS ∧
+      ¬ DeisticWithdrawal triRealizableS richPriority := by
+  have hCont : ContingentSystem triRealizableS :=
+    dialectical_engagement_entails_contingent_system triRealizableS richPriority triDialecticalEngagement
   have hFork := direct_cosmological_fork_without_creaturely_freedom
-    unitActionFrame dualWorldS witnessPriority (fun T => T = dualWorldT)
-    witnessPriority_wf (fun Ext => witnessPriority_trans Ext) witness_node_totality
+    triActionFrame triRealizableS richPriority
+    (fun T => T = triRichT ∨ T = triImpersonalBlindT)
+    richPriority_wf (fun Ext => richPriority_trans Ext) richPriority_node_totality
     hCont
-    (fun _ => ⟨dualWorldT, rfl, rfl, fun _ _ _ => trivial⟩)
-    (by intro T hT n hn; subst hT; cases hn)
-    (by intro T hT e _; subst hT; exact witnessPriority.candidate_totality e)
-    (by intro T hT e w₀ _ _ _ hNotEx; subst hT; exact False.elim (hNotEx trivial))
-    (by intro T hT hImp _; subst hT; exact False.elim (hImp dualWorldT_personal))
-    (by intro T hT e _ hImp _ _ _; subst hT; exact False.elim (hImp dualWorldT_personal))
+    triWitness_hNonBruteDiff
+    (by intro T hT n hn; rcases hT with rfl | rfl <;> cases hn)
+    (by intro T hT e he; rcases hT with rfl | rfl <;> cases he <;> exact richPriority.apex_totality)
+    (by intro T hT e w₀ _ _ _ hNotEx; rcases hT with rfl | rfl <;> exact False.elim (hNotEx trivial))
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hSymm
+    (by intro T hT; rcases hT with rfl | rfl <;> exact ⟨rfl, fun e he ⟨hCond, _⟩ => by cases he; cases hCond⟩)
+    (by intro T hT _ _; rcases hT with rfl | rfl <;> exact fun _ _ => rfl)
+    triWitness_hCond
     (by
-      intro T hT; subst hT
-      refine ⟨rfl, ?_⟩
-      intro e _ ⟨hCond, _⟩
-      cases hCond)
-    (by intro T hT _ _; subst hT; exact dualWorldT_nature_invariant)
+      intro T hT
+      rcases hT with rfl | rfl <;>
+        exact ⟨fun a b h => False.elim h,
+          fun e he b _ => by cases he; exact richPriority.apex_node b,
+          fun e he => by cases he; exact richPriority.apex_totality⟩)
+    (fun w_alt hAcc => ⟨triRichT, triRichT_explains_w01 w_alt hAcc⟩)
+    triWitness_hMed
+    triWitness_hTrans
     (by
-      intro T hT hCRD; subst hT
-      rcases hCRD with h1 | h2
-      · have hChoice := h1.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩)
-      · have hChoice := h2.rational_governance.2.2 false trivial (fun h => Bool.noConfusion h) trivial
-        exact False.elim (hChoice ⟨SystemOutcomeAt dualWorldS false, rfl⟩))
+      intro T hT
+      rcases hT with rfl | rfl
+      · exact triRichT_reason_guided_bridge
+      · intro hAgent _; exact False.elim (triImpersonalBlindT_impersonal hAgent))
     (by
-      intro T hT; subst hT
-      refine ⟨fun a b h => False.elim h, ?_, ?_⟩
-      · intro e _ b; cases b; intro _; exact witnessPriority.candidate_node e
-      · intro e _; exact witnessPriority.candidate_totality e)
-    (fun w_alt _ => ⟨dualWorldT, dualWorldT_witness_explains w_alt⟩)
-    (by
-      intro T hT _ _ _ w_alt _ T' hExpT'
-      subst hT
-      obtain ⟨e', hExt', hCandTot⟩ := hExpT'.2.2.2.1
-      obtain ⟨he, heUnit⟩ := witnessPriority_cand_tot_unit hCandTot
-      refine ⟨he, e', (), hExt', rfl, hCandTot, ?_, Or.inl heUnit⟩
-      intro x hx
-      cases hx)
-    (by
-      intro T hT _ w_alt _ _
-      subst hT
-      exact dualWorldT_witness_explains w_alt)
-    (by intro T hT _ _ _ _; subst hT; trivial)
-    (by intro T hT _; subst hT; exact dualWorldT_frame_correspondence)
-  rcases hFork.2 with ⟨_hOntic, T, e, _hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, _hNoAuto, _hParts, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
-  · exact ⟨T, e, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, hNoCollapse, hNoDeism⟩
-  · exact False.elim (hNotOntic dualDialecticalEngagement.upholds_explanation)
+      intro T hT hAgent
+      rcases hT with rfl | rfl
+      · exact triRichT_frame_correspondence
+      · exact False.elim (triImpersonalBlindT_impersonal hAgent))
+    (by intro T hT e q he hPrio; rcases hT with rfl | rfl <;> (cases he; cases hPrio))
+    (by intro T hT; rcases hT with rfl | rfl <;> exact richPriority_indiv)
+  rcases hFork.2 with ⟨_hOntic, T, e, hOnticT, hExt, hFPS, hPureDiv, hSimple, hUnicity, hNoLuck, _hNoAuto,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hNoCollapse, hNoDeism⟩ | ⟨hNotOntic, _⟩
+  · have hStrict02 : StrictReasonsFavor triRealizableS T TriWorld.w0 TriWorld.w2 := by
+      rcases hOnticT with rfl | rfl
+      · exact triRichT_strict_favor_w0_w2
+      · exact False.elim (triImpersonalBlindT_impersonal hFPS.is_agent)
+    exact ⟨triActionFrame_non_degenerate, triActionFrame_rejects_inferior,
+      T, e, hExt, hFPS, hPureDiv, hStrict02, hSimple, hUnicity, hNoLuck,
+      hNoPart, hSimpleE, hUngE, hUniqueE, hNoPriv, hNoMalice, hNoCollapse, hNoDeism⟩
+  · exact False.elim (hNotOntic triDialecticalEngagement.upholds_explanation)
 
 /-!
 ================================================================================

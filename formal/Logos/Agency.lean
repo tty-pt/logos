@@ -2355,30 +2355,36 @@ the global `Logos.Agency.Subject` / `Logos.Agency.Means` axioms. This achieves T
 ================================================================================
 -/
 
-/-- Parameterized Action-Theoretic Realization over `F : Logos.ActionFrame`: -/
+/-- Parameterized Intensional Action-Theoretic Realization over `F : Logos.ActionFrame`:
+    Maps system outcomes into `F.Content` via an incompatibility-preserving intensional embedding
+    `embed : Option (S.Node → Bool) → F.Content`, avoiding `propext` collapse of counterfactual
+    outcomes to `False`. -/
 structure FrameAgentialActionRealization
     (F : Logos.ActionFrame.{v})
     (S : ConcreteSystem.{u})
     (T : CandidateGround S)
     (s : F.Subject) where
+  embed : Option (S.Node → Bool) → F.Content
+  embed_incompatible : ∀ (out₁ out₂ : Option (S.Node → Bool)),
+    out₁ ≠ out₂ → F.Incompatible (embed out₁) (embed out₂)
   originating_act : ∀ (w : S.World) (out : Option (S.Node → Bool)),
     T.DeterminesOutcomeAt T.ground w out →
-    F.Act s (OutcomeAt S w out)
+    F.Act s (embed out)
   contrastive_alternative : ∀ (w_alt : S.World) (out_alt out_act : Option (S.Node → Bool)),
     S.Accessible S.actualWorld w_alt →
     out_alt ≠ out_act →
     out_act = SystemOutcomeAt S S.actualWorld →
     T.DeterminesOutcomeAt T.ground w_alt out_alt →
-    F.Means s (OutcomeAt S w_alt out_act)
+    F.Means s (embed out_act)
   actual_contrastive_alternative : ∀ (w_alt : S.World),
     S.Accessible S.actualWorld w_alt →
     SystemOutcomeAt S w_alt ≠ SystemOutcomeAt S S.actualWorld →
-    F.Means s (OutcomeAt S S.actualWorld (SystemOutcomeAt S w_alt))
-  choice_reflection : ∀ (w : S.World) (out out' : Option (S.Node → Bool)) (q : Prop),
+    F.Means s (embed (SystemOutcomeAt S w_alt))
+  choice_reflection : ∀ (w : S.World) (out out' : Option (S.Node → Bool)),
+    SystemOutcomeAt S w = out →
     out ≠ out' →
-    RepresentsAlternativeOutcome S w out' q →
-    F.Act s (OutcomeAt S w out) →
-    F.Chooses s (OutcomeAt S w out) q →
+    F.Act s (embed out) →
+    F.Chooses s (embed out) (embed out') →
     T.ChoosesOutcomeAt T.ground w out
 
 /-- Zero-Axiom Parameterized Agential Action Correspondence over `F : Logos.ActionFrame`:
@@ -2389,29 +2395,46 @@ inductive FrameAgentialActionCorrespondence
     (F : Logos.ActionFrame.{v})
     (S : ConcreteSystem.{u})
     (T : CandidateGround S) : Prop
-  | mk : ∀ (agent : F.Subject),
+  | mk : ∀ (agent : F.Subject)
+      (hReal : FrameAgentialActionRealization F S T agent),
       F.Person agent →
       (∀ (w : S.World) (out : Option (S.Node → Bool)),
         T.DeterminesOutcomeAt T.ground w out ↔
-          (out = SystemOutcomeAt S w ∧ F.Act agent (OutcomeAt S w out))) →
-      FrameAgentialActionRealization F S T agent →
+          (out = SystemOutcomeAt S w ∧ F.Act agent (hReal.embed out))) →
       T.DeterminesOutcomeAt T.ground S.actualWorld (some (S.ConfigurationIn S.actualWorld)) →
       FrameAgentialActionCorrespondence F S T
 
 /-- Explicit Guarded Reason-Guidance Bridge (Unbundled from `FrameAgentialActionCorrespondence`):
     For an already-proved personal agent (`IsPersonalAgent S T`) operating in a mode guided
-    by contrastive justification (`GuidedByJustificationMode S T`), contrastive justification
-    constitutes rational favoring (`T.ReasonsFavor`) of `S.actualWorld` over accessible worlds.
-    Explicitly exposed as a standalone, guarded bridge premise rather than bundled inside
-    `FrameAgentialActionCorrespondence`. (0 axioms). -/
+    by contrastive justification (`GuidedByJustificationMode S T`):
+    (1) Contrastive justification constitutes rational favoring (`T.ReasonsFavor`) of
+        `S.actualWorld` over accessible worlds; and
+    (2) Rational agency is optimific (`¬ StrictReasonsFavor S T w_alt w` whenever `T` chooses
+        an outcome at `w` and `w_alt` is accessible from `w`), banning inferior choices while
+        preserving unforced choice between equally maximal goods. (0 axioms). -/
 def ReasonGuidedAgencyBridge
     (S : ConcreteSystem.{u})
     (T : CandidateGround S) : Prop :=
   IsPersonalAgent S T →
   GuidedByJustificationMode S T →
-  ∀ (w_alt : S.World),
+  (∀ (w_alt : S.World),
     S.Accessible S.actualWorld w_alt →
-    T.ReasonsFavor T.ground S.actualWorld w_alt
+    T.ReasonsFavor T.ground S.actualWorld w_alt) ∧
+  (∀ (w : S.World) (out : Option (S.Node → Bool)),
+    T.ChoosesOutcomeAt T.ground w out →
+    ∀ (w_alt : S.World), S.Accessible w w_alt →
+      ¬ StrictReasonsFavor S T w_alt w)
+
+/-- Zero-Axiom Derivation of `PerfectRationalGoodness` from `ReasonGuidedAgencyBridge`: (0 axioms). -/
+theorem frame_agential_action_derives_perfect_rational_goodness
+    (S : ConcreteSystem.{u})
+    (T : CandidateGround S)
+    (hNature : NatureInvariant S T)
+    (hAgent : IsPersonalAgent S T)
+    (hGuided : GuidedByJustificationMode S T)
+    (hReasons : ReasonGuidedAgencyBridge S T) :
+    PerfectRationalGoodness S T :=
+  ⟨hNature, (hReasons hAgent hGuided).2⟩
 
 /-- Zero-Axiom Derivation of Counterfactual Choice Entailment over `F : ActionFrame`:
     (0 declared axioms — pure core logic). -/
@@ -2421,7 +2444,7 @@ theorem frame_agential_determination_entails_choice
     (T : CandidateGround S)
     (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
     AgentialDeterminationEntailsChoice S T := by
-  obtain ⟨agent, _hPers, hActIff, hReal, _hDetAct⟩ := hFrameCorr
+  obtain ⟨agent, hReal, _hPers, hActIff, _hDetAct⟩ := hFrameCorr
   intro _hAgent _hNature w_alt hAcc hDiff out hDet
   have hOutEq : out = SystemOutcomeAt S w_alt := (hActIff w_alt out).mp hDet |>.1
   subst hOutEq
@@ -2429,11 +2452,10 @@ theorem frame_agential_determination_entails_choice
   let out_act := SystemOutcomeAt S S.actualWorld
   have hAct := hReal.originating_act w_alt out_alt hDet
   have hMeansAct := hReal.contrastive_alternative w_alt out_alt out_act hAcc hDiff rfl hDet
-  have hIncomp := incompatible_outcomes_at_world S w_alt out_alt out_act hDiff
-  have hChooses : F.Chooses agent (OutcomeAt S w_alt out_alt) (OutcomeAt S w_alt out_act) :=
+  have hIncomp := hReal.embed_incompatible out_alt out_act hDiff
+  have hChooses : F.Chooses agent (hReal.embed out_alt) (hReal.embed out_act) :=
     ⟨hAct.1, hMeansAct, hIncomp⟩
-  have hRep : RepresentsAlternativeOutcome S w_alt out_act (OutcomeAt S w_alt out_act) := fun h => h
-  exact hReal.choice_reflection w_alt out_alt out_act (OutcomeAt S w_alt out_act) hDiff hRep hAct hChooses
+  exact hReal.choice_reflection w_alt out_alt out_act rfl hDiff hAct hChooses
 
 /-- Zero-Axiom Derivation of `SelectsIntentionally` over `F : ActionFrame`:
     Combines actual-world choice from `FrameAgentialActionCorrespondence` with explicit
@@ -2450,8 +2472,8 @@ theorem frame_agential_action_derives_selects_intentionally
     (hReasons : ReasonGuidedAgencyBridge S T)
     (hFrameCorr : FrameAgentialActionCorrespondence F S T) :
     SelectsIntentionally S T := by
-  obtain ⟨agent, _hPers, hActIff, hReal, hDetAct⟩ := hFrameCorr
-  have hFavor := hReasons hAgent hGuided
+  obtain ⟨agent, hReal, _hPers, hActIff, hDetAct⟩ := hFrameCorr
+  have hFavor := (hReasons hAgent hGuided).1
   have hInstAct := hCont.1
   obtain ⟨w_alt, hAcc, _hEss, hDiff⟩ :=
     contingent_system_yields_divergent_accessible_world_under_invariant_nature S T hCont hNature
@@ -2468,17 +2490,13 @@ theorem frame_agential_action_derives_selects_intentionally
     have h1 : SystemOutcomeAt S S.actualWorld = SystemOutcomeAt S w_alt := by
       rw [hActOut]; exact hEq
     exact hDiff h1.symm
-  have hMeansAltW : F.Means agent (OutcomeAt S S.actualWorld out_alt) :=
+  have hMeansAltW : F.Means agent (hReal.embed out_alt) :=
     hReal.actual_contrastive_alternative w_alt hAcc hDiff
-  have hIncomp : Logos.Alternatives.Incompatible
-      (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
-    incompatible_outcomes_at_world S S.actualWorld out_act out_alt hDiffSymm
-  have hChooses : F.Chooses agent (OutcomeAt S S.actualWorld out_act) (OutcomeAt S S.actualWorld out_alt) :=
+  have hIncomp : F.Incompatible (hReal.embed out_act) (hReal.embed out_alt) :=
+    hReal.embed_incompatible out_act out_alt hDiffSymm
+  have hChooses : F.Chooses agent (hReal.embed out_act) (hReal.embed out_alt) :=
     ⟨hAct.1, hMeansAltW, hIncomp⟩
-  have hRep : RepresentsAlternativeOutcome S S.actualWorld out_alt (OutcomeAt S S.actualWorld out_alt) :=
-    fun h => h
-  have hChoiceAct := hReal.choice_reflection S.actualWorld out_act out_alt
-    (OutcomeAt S S.actualWorld out_alt) hDiffSymm hRep hAct hChooses
+  have hChoiceAct := hReal.choice_reflection S.actualWorld out_act out_alt hActOut hDiffSymm hAct hChooses
   intro w_alt' hAcc'
   exact ⟨hFavor w_alt' hAcc', hChoiceAct⟩
 

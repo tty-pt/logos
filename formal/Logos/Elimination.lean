@@ -1273,6 +1273,7 @@ def ExplanatoryTransmission
     (T : CandidateGround S)
     (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop) : Prop :=
   ∀ (T' : CandidateGround S) (w_alt : S.World),
+    S.Accessible S.actualWorld w_alt →
     ExplainsOutcomeAt S T' ConstitutivePriority w_alt (SystemOutcomeAt S w_alt) →
     CompleteExplanatoryChain S ConstitutivePriority T' T →
     ExplainsOutcomeAt S T ConstitutivePriority w_alt (SystemOutcomeAt S w_alt)
@@ -1291,7 +1292,7 @@ theorem mediated_scope_to_ultimate_scope_under_transmission
   intro hAgent hUlt hNec w_alt hAcc hExSome
   obtain ⟨T', hExpT'⟩ := hExSome
   have hChain := hMed hAgent hUlt hNec w_alt hAcc T' hExpT'
-  exact hTrans T' w_alt hExpT' hChain
+  exact hTrans T' w_alt hAcc hExpT' hChain
 
 /-- Candidate Ground has external identity matching the universal modal ground g: -/
 def IsUniversalGroundCandidate (S : ConcreteSystem.{0}) (g : Logos.Entity.Entity) (T : CandidateGround S) : Prop :=
@@ -2566,11 +2567,29 @@ theorem malicious_ground_hypothesis_incoherent
     · exact acts_freely_excludes_necessitating_mode S T hNec hFree hRigid
   · exact hNoInst (T.grounding_binds_actuality S.actualWorld hGrounds).2.1
 
+/-- Strict Reasons Favoring:
+    Reasons favor `wa` over `wb`, but do not favor `wb` over `wa`. -/
+def StrictReasonsFavor (S : ConcreteSystem.{u}) (T : CandidateGround S) (wa wb : S.World) : Prop :=
+  T.ReasonsFavor T.ground wa wb ∧ ¬ T.ReasonsFavor T.ground wb wa
+
+/-- Perfect Rational Goodness (Optimific Rational Agency):
+    The personal ground chooses ONLY outcomes that are evaluatively maximal (or optimal):
+    it can never choose an outcome at a world if there is an accessible world whose outcome
+    is strictly favored by its reasons.
+    Crucially, this does NOT forbid choosing between two equally maximal outcomes. -/
+def PerfectRationalGoodness (S : ConcreteSystem.{u}) (T : CandidateGround S) : Prop :=
+  NatureInvariant S T ∧
+  ∀ w : S.World, ∀ out : Option (S.Node → Bool),
+    T.ChoosesOutcomeAt T.ground w out →
+    ∀ w_alt : S.World, S.Accessible w w_alt →
+      ¬ StrictReasonsFavor S T w_alt w
+
 /-- Divine Supreme Goodness (Derived from Simplicity, Aseity, Unicity & Gratuitous Creation):
     Replaces thin contrastive preference with substantive ontological and moral goodness:
     (1) Imparts and sustains concrete actuality (`S.InstantiatedIn S.actualWorld`) freely (`ActsFreely S T`),
         without rigid compulsion (`¬ NecessitatingMode S T`) or part-fixation (`¬ OutcomeFixedByGroundBasis S T`),
-        guided by complete rational comprehension (`IsPersonalAgent S T`) and contrastive reasons (`SelectsIntentionally S T`);
+        guided by complete rational comprehension (`IsPersonalAgent S T`) and contrastive reasons (`SelectsIntentionally S T`),
+        with no accessible alternative strictly favored over `S.actualWorld` (`¬ StrictReasonsFavor`);
     (2) Receives zero ontological completion from the cosmos or any creature (`creation_adds_nothing_to_ground`)
         while gratuitously sustaining wholly dependent creatures (`candidate e ≺ node n`, `¬ CreaturelyAutonomousSufficiency`);
     (3) Admits no external standard prior to `e` (`IsUngroundedInPriority`), no internal ontological
@@ -2584,7 +2603,8 @@ def DivineSupremeGoodness (S : ConcreteSystem.{u}) (T : CandidateGround S) : Pro
   IsPersonalAgent S T ∧
   SelectsIntentionally S T ∧
   (∀ w_alt : S.World, S.Accessible S.actualWorld w_alt →
-    T.ReasonsFavor T.ground S.actualWorld w_alt) ∧
+    T.ReasonsFavor T.ground S.actualWorld w_alt ∧
+    ¬ StrictReasonsFavor S T w_alt S.actualWorld) ∧
   (∀ (ConstitutivePriority : (Ext : Type u) → CandidateOnticItem S.Node Ext → CandidateOnticItem S.Node Ext → Prop),
     (∀ Ext, WellFounded (ConstitutivePriority Ext)) →
     (∀ Ext {a b c : CandidateOnticItem S.Node Ext},
@@ -2628,7 +2648,7 @@ theorem free_ground_instantiates_supreme_goodness
     acts_freely_refutes_part_fixed_determination S T hGrounds hFree,
     hAgent,
     hSel,
-    fun w_alt hAcc => (hSel w_alt hAcc).1,
+    fun w_alt hAcc => ⟨(hSel w_alt hAcc).1, fun hStrict => hStrict.2 (hSel w_alt hAcc).1⟩,
     ?_⟩
   intro ConstitutivePriority prior_wf prior_trans hDetPrio hGroundsTerminal hGroundsTotality e hExt
   refine ⟨creation_adds_nothing_to_ground S T ConstitutivePriority prior_wf prior_trans
